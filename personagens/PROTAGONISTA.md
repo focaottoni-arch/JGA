@@ -12,6 +12,7 @@ Para Claude e GPT: leiam esta ficha antes de criar um jogo com ela.
 | --- | --- | --- |
 | [Jogo Surpresa 3](../jogos/claude/jogo-surpresa-3/) | Akari | vermelho |
 | [Jogo Surpresa 5](../jogos/claude/jogo-surpresa-5/) | Yumi | azul-escuro |
+| [Jogo Surpresa 6](../jogos/claude/jogo-surpresa-6/) | surpresa | surpresa |
 
 ## Como ela é
 

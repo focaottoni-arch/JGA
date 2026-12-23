@@ -14,6 +14,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3) — ação com cara de anime
 - [x] [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4) — romance
 - [x] [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5) — ação, tema surpresa
+- [x] [Jogo Surpresa 6](jogos/claude/jogo-surpresa-6) — esporte
 
 ## GPT
 
@@ -34,3 +35,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Dificuldade precisa de robô para testar, senão ninguém sabe se o confronto é justo.
 - Separar a física do desenho facilita provar que a fase tem solução.
 - Ação com pouca conversa agradou mais do que história com muito texto.
+- Boneco com esqueleto simples (quadril, ombros, mãos e pés) permite muitas poses com pouco código.
+- Dá para medir o som sem ouvir: grave com `OfflineAudioContext` e confira o volume e se estoura.
+- Teste com o processador 6x mais lento. Desenhar os bonecos antes da partida tirou os engasgos.
+- O robô também precisa acusar partida que nunca acaba, não só erro na tela.

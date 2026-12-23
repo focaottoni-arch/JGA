@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Jogo surpresa 6</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#2848a8 radial-gradient(#3860c8 2.5px,transparent 3px) 0 0/14px 14px;color:#fff;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#palco{flex:1;display:grid;place-items:center;min-height:0}
+#caixa{line-height:0;background:#141834;padding:4px;border-radius:4px;box-shadow:0 0 0 4px #fff,0 0 0 7px #141834}
+canvas{image-rendering:pixelated;display:block;outline:0}
+canvas:focus-visible{box-shadow:0 0 0 2px #ffffff}
+#teclas{margin:0;padding:8px 16px 12px;text-align:center}
+#toque{display:none}
+@media(pointer:coarse){
+ #teclas{display:none}#caixa{padding:0;box-shadow:none;border-radius:0}#toque{display:block}
+ #joy{position:fixed;left:0;bottom:0;width:42%;height:78%;touch-action:none}
+ #anel{position:absolute;left:84px;top:calc(100% - 84px);width:104px;height:104px;margin:-52px;border:2px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(20,24,52,.25);pointer-events:none}
+ #pino{position:absolute;left:28px;top:28px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.6);pointer-events:none}
+ #toque button{position:fixed;border:2px solid #ffffff;border-radius:50%;background:#e8205c;color:#ffffff;font:700 10px/1 ui-monospace,monospace;opacity:.72;padding:0;touch-action:none;width:62px;height:62px}
+ #toque button.on{background:#ffffff;color:#e8205c;opacity:.95}
+ #ba{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:92px!important;height:92px!important;font-size:14px!important}
+ #bd{right:calc(98px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:70px!important;height:70px!important;font-size:11px!important}
+ #bx{right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));width:42px!important;height:42px!important;border-radius:10px!important}
+ .emmenu #toque{display:none}
+}
+@media(pointer:coarse) and (orientation:portrait){#palco{flex:none;height:50%}#joy{width:50%;height:48%}#ba{bottom:70px}#bd{bottom:150px}#bx{top:auto;bottom:240px}#toque button{opacity:1}}
+</style></head>
+<body class="emmenu">
+<main id="palco"><div id="caixa"><canvas id="jogo" tabindex="0" role="application" aria-label="Jogo. Setas movem, X usa a bola, espaço esquiva, Esc pausa."></canvas></div></main>
+<p id="teclas">Setas · X bola · Espaço esquiva · Esc pausa · M som</p>
+<div id="toque"><div id="joy"><div id="anel"><div id="pino"></div></div></div>
+<button id="ba" data-a="a">BOLA</button><button id="bd" data-a="d">ESQUIVA</button><button id="bx" data-a="pausa" aria-label="Pausar">II</button></div>
+<script src="js/base.js"></script><script src="js/som.js"></script><script src="js/arte.js"></script><script src="js/atletas.js"></script><script src="js/textos.js"></script><script src="js/jogo.js"></script><script src="js/telas.js"></script>
+</body></html>
