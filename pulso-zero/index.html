@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1115">
+<title>Pulso Zero</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <span class="logo"><b aria-hidden="true">▰</b> PULSO<span>ZERO</span></span>
+    <div class="utilities"><button id="sound" type="button" aria-label="Ativar som" aria-pressed="false">SOM OFF</button><button id="pause" type="button" aria-label="Pausar" disabled>Ⅱ</button></div>
+  </header>
+  <section class="meters" aria-label="Painel da partida">
+    <div><small>CASCO</small><output id="health" aria-label="Casco">▰▰▰▰▰</output></div>
+    <div><small>SETOR</small><output id="sector">01 / 05</output></div>
+    <div><small>PONTOS</small><output id="score">000000</output></div>
+  </section>
+  <div class="bezel">
+    <div class="screen">
+      <canvas width="240" height="280" aria-label="Arena"></canvas>
+      <div id="signal" class="signal" role="status" hidden></div>
+      <section id="overlay" aria-labelledby="overlay-title">
+        <div class="message">
+          <p id="tag" class="tag">DEFESA ORBITAL</p>
+          <h1 id="overlay-title">PULSO<br><em>ZERO</em></h1>
+          <p id="caption">Sobreviva aos cinco setores. Rebata disparos com o pulso e deslize entre os drones.</p>
+          <div id="choices" hidden></div>
+          <button id="launch" type="button">Iniciar missão <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </div>
+    <span class="rail" aria-hidden="true"></span>
+  </div>
+  <div class="controls" aria-label="Controles">
+    <div id="pad" aria-label="Direcional de movimento"><div class="cross"></div><span id="stick"></span></div>
+    <div class="actions">
+      <button type="button" id="dash"><b>IMPULSO</b><small id="dash-state">PRONTO</small><i id="dash-meter"></i></button>
+      <button type="button" id="pulse"><b>PULSO</b><small id="pulse-state">PRONTO</small><i id="pulse-meter"></i></button>
+    </div>
+  </div>
+  <footer><span id="hint">Mova a nave. A mira e os disparos são automáticos.</span><span id="keys">WASD · Espaço · X</span><button id="notes-open" type="button">Anotações</button></footer>
+</main>
+<dialog id="notes" aria-labelledby="notes-title"><form method="dialog"><h2 id="notes-title">Anotações</h2><p>GPT</p><button>Fechar</button></form></dialog>
+</body>
+</html>
