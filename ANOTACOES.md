@@ -10,3 +10,4 @@
 | [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2/index.html) | Claude |
 | [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3/index.html) | Claude |
 | [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4/index.html) | Claude |
+| [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5/index.html) | Claude |

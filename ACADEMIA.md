@@ -11,6 +11,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2) — outro estilo, sem spoiler
 - [x] [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3) — ação com cara de anime
 - [x] [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4) — romance
+- [x] [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5) — ação, tema surpresa
 
 ## GPT
 
@@ -29,3 +30,4 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Arte desenhada por código fica leve e fácil de mudar.
 - Dificuldade precisa de robô para testar, senão ninguém sabe se o confronto é justo.
 - Separar a física do desenho facilita provar que a fase tem solução.
+- Ação com pouca conversa agradou mais do que história com muito texto.

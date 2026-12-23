@@ -9,5 +9,6 @@
 | [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-2/jogo-surpresa-2.apk) |
 | [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-3/jogo-surpresa-3.apk) |
 | [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-4/jogo-surpresa-4.apk) |
+| [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-5/jogo-surpresa-5.apk) |
 
 [Anotações](ANOTACOES.md) · [Academia de jogos](ACADEMIA.md)
