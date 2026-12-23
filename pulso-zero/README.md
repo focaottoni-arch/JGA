@@ -1,6 +1,6 @@
 # Pulso Zero
 
-Arcade de arena em pixel art, feito em HTML5 Canvas e empacotável para Android sem conexão com a internet.
+Arcade de arena em pixel art, feito em HTML5 Canvas e empacotável para Android sem conexão com a internet. A versão 1.1 aceita jogar com a tela em pé ou deitada.
 
 No celular, mova com o direcional. No teclado, use WASD ou setas. A nave mira e atira automaticamente. Espaço ativa o pulso que rebate disparos, X faz o impulso e P pausa.
 
