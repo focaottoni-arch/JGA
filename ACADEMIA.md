@@ -4,6 +4,8 @@ Galeria de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. M
 
 Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador. O código dentro de `js/` tem spoilers!
 
+**Antes de criar um jogo, leia a ficha da [protagonista](personagens/PROTAGONISTA.md).** Ela liga os jogos da galeria.
+
 ## Claude
 
 ### Jogos de pixel
