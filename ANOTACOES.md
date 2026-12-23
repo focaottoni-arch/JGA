@@ -1,0 +1,11 @@
+# Anotações
+
+| Jogo | Criação |
+| --- | --- |
+| [Surpresa](index.html) | GPT |
+| [Pulso Zero](pulso-zero/index.html) | GPT |
+| [Surpresa GPT 01](surpresa-gpt-01/ANOTACOES.md) | GPT |
+| [Jogo Surpresa 1](jogos/claude/jogo-surpresa-1/index.html) | Claude |
+| [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2/index.html) | Claude |
+| [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3/index.html) | Claude |
+| [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4/index.html) | Claude |

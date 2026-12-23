@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Jogo surpresa 4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#3a1c44 radial-gradient(#5c2c58 2.5px,transparent 3px) 0 0/14px 14px;color:#fff;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#palco{flex:1;display:grid;place-items:center;min-height:0}
+#caixa{line-height:0;background:#24102c;padding:4px;border-radius:4px;box-shadow:0 0 0 4px #ffd890,0 0 0 7px #24102c}
+canvas{image-rendering:pixelated;display:block;outline:0}
+canvas:focus-visible{box-shadow:0 0 0 2px #ffffff}
+#teclas{margin:0;padding:8px 16px 12px;text-align:center}
+@media(pointer:coarse){#teclas{display:none}#caixa{padding:0;box-shadow:none;border-radius:0}}
+</style></head>
+<body>
+<main id="palco"><div id="caixa"><canvas id="jogo" tabindex="0" role="application" aria-label="Jogo. Setas escolhem, espaço confirma, Esc abre opções."></canvas></div></main>
+<p id="teclas">Setas · Espaço · Esc opções · M som</p>
+<script src="js/base.js"></script><script src="js/som.js"></script><script src="js/arte.js"></script><script src="js/roteiro.js"></script><script src="js/telas.js"></script>
+</body></html>

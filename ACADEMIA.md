@@ -10,10 +10,13 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 1](jogos/claude/jogo-surpresa-1) — plataforma
 - [x] [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2) — outro estilo, sem spoiler
 - [x] [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3) — ação com cara de anime
+- [x] [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4) — romance
 
 ## GPT
 
-- [ ] (cole aqui os nomes ou links dos jogos feitos pelo GPT)
+- [x] [Surpresa](index.html)
+- [x] [Pulso Zero](pulso-zero)
+- [x] [Surpresa GPT 01](surpresa-gpt-01)
 
 ## Ideias
 

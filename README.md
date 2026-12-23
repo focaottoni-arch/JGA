@@ -1,1 +1,12 @@
 # JGA
+
+| Jogo | Android |
+| --- | --- |
+| [Pulso Zero](pulso-zero/) | [APK 1.1](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/pulso-zero/Pulso-Zero-1.1.apk) |
+| [Surpresa GPT 01](surpresa-gpt-01/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/surpresa-gpt-01/Surpresa-GPT-01.apk) |
+| [Jogo Surpresa 1](jogos/claude/jogo-surpresa-1/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-1/jogo-surpresa.apk) |
+| [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-2/jogo-surpresa-2.apk) |
+| [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-3/jogo-surpresa-3.apk) |
+| [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-4/jogo-surpresa-4.apk) |
+
+[Anotações](ANOTACOES.md) · [Academia de jogos](ACADEMIA.md)
