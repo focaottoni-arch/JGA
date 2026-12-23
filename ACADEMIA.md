@@ -13,7 +13,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 
 ## GPT
 
-- [ ] (cole aqui os nomes ou links dos jogos feitos pelo GPT)
+- [x] [Surpresa GPT 01](https://github.com/focaottoni-arch/JGA/tree/main/surpresa-gpt-01) · [APK](https://raw.githubusercontent.com/focaottoni-arch/JGA/main/surpresa-gpt-01/Surpresa-GPT-01.apk) · [Anotações GPT](https://github.com/focaottoni-arch/JGA/blob/main/surpresa-gpt-01/ANOTACOES.md)
 
 ## Ideias
 
