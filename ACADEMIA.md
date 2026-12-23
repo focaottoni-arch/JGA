@@ -17,6 +17,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Surpresa](index.html)
 - [x] [Pulso Zero](pulso-zero)
 - [x] [Surpresa GPT 01](surpresa-gpt-01)
+- [x] [Surpresa GPT 02](surpresa-gpt-02) — romance, Android 10+
 
 ## Ideias
 

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e151b">
+<title>Surpresa GPT</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/historia.js" defer></script>
+<script src="js/som.js" defer></script>
+<script src="js/jogo.js" defer></script>
+</head>
+<body>
+<main>
+<section id="capa" aria-labelledby="titulo-capa">
+  <div class="constelacao" aria-hidden="true"></div>
+  <div class="capa-conteudo">
+    <div class="selo" aria-hidden="true">?</div>
+    <h1 id="titulo-capa">Surpresa GPT</h1>
+    <div class="botoes-capa">
+      <button type="button" class="dourado" id="jogar">Jogar <span aria-hidden="true">▸</span></button>
+      <button type="button" class="borda" id="continuar" hidden>Continuar</button>
+    </div>
+  </div>
+  <button type="button" class="borda creditos" id="creditos">Anotações</button>
+</section>
+<section id="jogo" hidden aria-label="História">
+  <div id="cenario" aria-hidden="true"></div>
+  <div class="sombra" aria-hidden="true"></div>
+  <div id="elenco" aria-hidden="true">
+    <img id="esquerda" alt="" decoding="async" hidden>
+    <img id="direita" alt="" decoding="async" hidden>
+  </div>
+  <header>
+    <div class="capitulo">
+      <span id="capitulo-num"></span>
+      <div class="marcas" id="marcas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <nav aria-label="Controles">
+      <button type="button" class="borda" id="som" aria-pressed="false">Som off</button>
+      <button type="button" class="borda" id="pausa">Pausa</button>
+    </nav>
+  </header>
+  <article id="dialogo" aria-labelledby="fala">
+    <div class="nome"><span id="locutor"></span></div>
+    <div class="painel">
+      <p id="fala" aria-live="polite"></p>
+      <div id="acao">
+        <div id="escolhas" role="group" aria-label="Escolhas" hidden></div>
+        <div id="gravacao" hidden>
+          <div id="sinais" role="status"></div>
+          <div id="notas" role="group" aria-label="Teclas da vinheta"></div>
+        </div>
+        <button type="button" id="avancar" class="dourado">Avançar <span aria-hidden="true">▸</span></button>
+      </div>
+    </div>
+  </article>
+  <div id="fim" hidden>
+    <div class="cartao">
+      <span class="etiqueta">FIM</span>
+      <h2 id="titulo-fim"></h2>
+      <p id="eco"></p>
+      <button type="button" class="dourado" id="rever">Tela inicial</button>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="menu" aria-labelledby="menu-titulo">
+  <form method="dialog">
+    <h2 id="menu-titulo">Pausa</h2>
+    <button class="dourado" value="resume">Continuar</button>
+    <button class="borda" value="cover">Voltar à capa</button>
+  </form>
+</dialog>
+<dialog id="anotacoes" aria-labelledby="anotacoes-titulo">
+  <form method="dialog">
+    <h2 id="anotacoes-titulo">Anotações</h2>
+    <p>Criação · GPT</p>
+    <button class="borda">Fechar</button>
+  </form>
+</dialog>
+<dialog id="recomecar" aria-labelledby="recomecar-titulo">
+  <form method="dialog">
+    <h2 id="recomecar-titulo">Começar de novo?</h2>
+    <p>O progresso atual será substituído.</p>
+    <button class="dourado" value="start">Começar</button>
+    <button class="borda" value="cancel">Cancelar</button>
+  </form>
+</dialog>
+</body>
+</html>

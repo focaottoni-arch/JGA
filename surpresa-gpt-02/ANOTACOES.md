@@ -1,0 +1,3 @@
+# Anotações
+
+Criação · GPT
