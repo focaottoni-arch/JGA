@@ -25,6 +25,12 @@ button{touch-action:none;font:400 17px/1 Bangers,sans-serif;color:#fff;border:3p
  #joy{position:fixed;left:0;bottom:0;width:40%;height:74%;touch-action:none;z-index:2}
  #basej{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:26px;width:132px;height:132px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:rgba(10,8,30,.35);pointer-events:none}
  #bolinha{position:absolute;left:35px;top:35px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.72);pointer-events:none}
+ .setas #basej{display:none}body:not(.setas) #cruz{display:none}
+ #cruz{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));bottom:16px;width:174px;height:174px;pointer-events:none}
+ #cruz i{position:absolute;left:58px;top:58px;width:58px;height:58px;background:rgba(16,14,40,.72);border:3px solid rgba(255,255,255,.7);border-radius:14px}
+ #cruz i::after{content:'';position:absolute;left:14px;top:15px;border:12px solid transparent;border-top-width:0;border-bottom:20px solid #fff}
+ #cruz .cima{top:2px}#cruz .baixo{top:114px;transform:rotate(180deg)}#cruz .esq{left:2px;transform:rotate(-90deg)}#cruz .dir{left:114px;transform:rotate(90deg)}
+ #cruz i.on{background:#ff9a28;border-color:#fff;filter:brightness(1.15)}
  #toque button{position:fixed;width:78px;height:78px;opacity:.84;z-index:2}
  #bs{background:#e08a10;right:calc(94px + env(safe-area-inset-right,0px));bottom:96px}
  #bk{background:#d0342c;right:calc(94px + env(safe-area-inset-right,0px));bottom:10px}
@@ -33,15 +39,15 @@ button{touch-action:none;font:400 17px/1 Bangers,sans-serif;color:#fff;border:3p
  #toque #bp{width:44px;height:44px;border-radius:12px;background:rgba(10,8,30,.6);left:50%;margin-left:-22px;top:66px;font-size:18px;border-width:2px}
  .emmenu #toque{display:none}
 }
-@media(pointer:coarse) and (orientation:portrait){#palco{flex:none;height:46%}#joy{width:52%;height:50%}#basej{bottom:90px}#toque button{width:86px;height:86px}#bs{right:102px;bottom:176px}#bk{right:102px;bottom:80px}#be{right:8px;bottom:176px}#bd{right:8px;bottom:80px}#toque #bp{top:auto;bottom:16px}.cheat:not(.emmenu) #cheats{bottom:calc(52% - 46px)}#cheats button{font-size:14px;padding:0 9px}}
+@media(pointer:coarse) and (orientation:portrait){#palco{flex:none;height:46%}#joy{width:52%;height:50%}#basej{bottom:90px}#cruz{bottom:76px;width:174px}#toque button{width:86px;height:86px}#bs{right:102px;bottom:176px}#bk{right:102px;bottom:80px}#be{right:8px;bottom:176px}#bd{right:8px;bottom:80px}#toque #bp{top:auto;bottom:16px}.cheat:not(.emmenu) #cheats{bottom:calc(52% - 46px)}#cheats button{font-size:14px;padding:0 9px}}
 @media(pointer:coarse) and (max-height:350px){#toque button{width:68px;height:68px}#bs{right:84px;bottom:82px}#bk{right:84px}#be{bottom:82px}}
 @media(max-width:760px){#cheats button{font-size:13px;padding:0 8px}.cheat:not(.emmenu) #cheats{gap:4px}}
 </style></head>
 <body class="emmenu">
 <main id="palco"><canvas id="jogo" tabindex="0" role="application" aria-label="Jogo de luta. Setas movem, J soco, K chute, L especial, I defesa, Esc pausa."></canvas></main>
 <p id="teclas">Setas ou WASD · J soco · K chute · L especial · I ou espaço defesa · Esc pausa · M som</p>
-<div id="toque"><div id="joy"><div id="basej"><div id="bolinha"></div></div></div>
+<div id="toque"><div id="joy"><div id="basej"><div id="bolinha"></div></div><div id="cruz"><i class="cima"></i><i class="dir"></i><i class="baixo"></i><i class="esq"></i></div></div>
 <button id="bs" data-a="s">SOCO</button><button id="bk" data-a="k">CHUTE</button><button id="be" data-a="e">ESPECIAL</button><button id="bd" data-a="d">DEFESA</button><button id="bp" data-a="pausa" aria-label="Pausar">II</button></div>
 <div id="cheats"><button data-a="c1">MAGIA</button><button data-a="c2">SOBE</button><button data-a="c3">AVANÇA</button><button data-a="c4">RAIO-X</button><button data-a="c5">FIM</button></div>
-<script src="js/base.js"></script><script src="js/som.js"></script><script src="js/dados.js"></script><script src="js/atlas.js"></script><script src="js/luta.js"></script><script src="js/arte.js"></script><script src="js/telas.js"></script>
+<script src="js/base.js"></script><script src="js/som.js"></script><script src="js/dados.js"></script><script src="js/atlas.js"></script><script src="js/corpo.js"></script><script src="js/poses.js"></script><script src="js/luta.js"></script><script src="js/clipes.js"></script><script src="js/anima.js"></script><script src="js/arte.js"></script><script src="js/telas.js"></script>
 </body></html>

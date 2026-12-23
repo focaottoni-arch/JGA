@@ -8,7 +8,7 @@ export SENHA
 saida=$(realpath -m "${1:-jogo-surpresa.apk}"); aqui=$(cd "$(dirname "$0")" && pwd); raiz=$(dirname "$aqui")
 jar=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
-mkdir -p "$t/assets" "$t/cls"; cp -r "$raiz/index.html" "$raiz/js" "$raiz/img" "$raiz/fonte" "$t/assets/"
+mkdir -p "$t/assets" "$t/cls"; cp -r "$raiz/index.html" "$raiz/js" "$raiz/img" "$raiz/modelos" "$raiz/fonte" "$t/assets/"
 javac -nowarn -source 8 -target 8 -bootclasspath "$jar" -d "$t/cls" "$aqui/src/jogo/surpresa/Principal.java"
 dalvik-exchange --dex --min-sdk-version=24 --output="$t/classes.dex" "$t/cls"
 aapt package -f -M "$aqui/AndroidManifest.xml" -S "$aqui/res" -A "$t/assets" -I "$jar" -F "$t/a.apk"

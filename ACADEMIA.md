@@ -46,3 +46,9 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Em jogo de luta, conte o braço inteiro no acerto, não só a mão: de perto o punho passa do corpo.
 - Continue lendo os botões na pausa do impacto, senão os combos falham.
 - Ponha robôs para lutar milhares de vezes e ajuste força e vida até todos vencerem perto da metade.
+- Animação fluida: em vez de trocar imagens, leve o modelo 3D para o jogo (WebGL) e mova o esqueleto a 60 quadros por segundo. Deixe as imagens como reserva.
+- Golpe com peso: o quadril começa, o tronco vem depois e a mão chega por último. O punho precisa estar no alvo no instante do acerto.
+- Misture a pose atual com a próxima ao trocar de movimento. Sem isso o boneco dá um pulo.
+- Pausa de impacto curta (4 a 7 quadros). Mais do que isso parece que travou.
+- No celular, ofereça setas e analógico, e deixe o dedo escorregar entre duas setas para fazer a diagonal.
+- Veja cada golpe em tira de quadros antes de aprovar. Muito defeito só aparece no meio do movimento.

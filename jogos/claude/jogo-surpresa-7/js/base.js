@@ -8,7 +8,7 @@ const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random(
 const suave = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 // ---------- progresso ----------
 const CHAVE = 'surpresa-7';
-const novoSave = () => ({ v: 1, hist: 0, fim: 0, abertos: ['rin', 'dandara'], viu: {}, vit: 0, op: { mus: 7, sfx: 8, dif: 1, cheat: 0, barra: 0, tremor: 1, flash: 1 } });
+const novoSave = () => ({ v: 1, hist: 0, fim: 0, abertos: ['rin', 'dandara'], viu: {}, vit: 0, op: { mus: 7, sfx: 8, dif: 1, cheat: 0, barra: 0, tremor: 1, flash: 1, setas: 1 } });
 let S = novoSave();
 try { const q = JSON.parse(localStorage.getItem(CHAVE)); if (q && q.v === 1) { S = { ...S, ...q, op: { ...S.op, ...q.op } }; } } catch (e) { /* começa do zero */ }
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) { /* sem espaço */ } };
@@ -38,10 +38,14 @@ addEventListener('keydown', e => { Som.acordar(); if (e.code === 'KeyM' && !e.re
 addEventListener('keyup', e => _k.delete(SETA[e.code] || TEC[e.code])); addEventListener('blur', () => { _k.clear(); _tq.clear(); _joy.x = _joy.y = 0; });
 cv.addEventListener('pointerdown', e => { Som.acordar(); if (e.pointerType === 'touch') I.disp = 'toque'; const b = cv.getBoundingClientRect(); _toque = { x: (e.clientX - b.left) / b.width * W, y: (e.clientY - b.top) / b.height * H }; });
 const elJoy = document.getElementById('joy'), elBola = document.getElementById('bolinha'), elBase = document.getElementById('basej');
-function moveJoy(e) { const b = elBase.getBoundingClientRect(), r = b.width / 2; let x = (e.clientX - b.left - r) / r, y = (e.clientY - b.top - r) / r; const q = Math.hypot(x, y); if (q > 1) { x /= q; y /= q; } _joy.x = x; _joy.y = y; elBola.style.transform = `translate(${x * r * .55}px,${y * r * .55}px)`; }
+const elCruz = document.getElementById('cruz'), SETAS4 = [...elCruz.children];
+// setas de manete: vale deslizar o dedo; entre duas setas sai a diagonal
+function moveSetas(e) { const b = elCruz.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 2 - 1, y = (e.clientY - b.top) / b.height * 2 - 1; if (Math.hypot(x, y) < .2) { _joy.x = _joy.y = 0; } else { const a = Math.round(Math.atan2(y, x) / (Math.PI / 4)) * Math.PI / 4; _joy.x = Math.cos(a); _joy.y = Math.sin(a); } acendeSetas(); }
+function acendeSetas() { const q = { cima: _joy.y < -.3, baixo: _joy.y > .3, esq: _joy.x < -.3, dir: _joy.x > .3 }; for (const i of SETAS4) i.classList.toggle('on', q[i.classList[0]]); }
+function moveJoy(e) { if (S.op.setas) return moveSetas(e); const b = elBase.getBoundingClientRect(), r = b.width / 2; let x = (e.clientX - b.left - r) / r, y = (e.clientY - b.top - r) / r; const q = Math.hypot(x, y); if (q > 1) { x /= q; y /= q; } _joy.x = x; _joy.y = y; elBola.style.transform = `translate(${x * r * .55}px,${y * r * .55}px)`; }
 elJoy.addEventListener('pointerdown', e => { e.preventDefault(); Som.acordar(); I.disp = 'toque'; _joy.id = e.pointerId; try { elJoy.setPointerCapture(e.pointerId); } catch (x) { /* toque simulado */ } moveJoy(e); });
 elJoy.addEventListener('pointermove', e => { if (e.pointerId === _joy.id) moveJoy(e); });
-for (const n of ['pointerup', 'pointercancel']) elJoy.addEventListener(n, e => { if (e.pointerId === _joy.id) { _joy.id = null; _joy.x = _joy.y = 0; elBola.style.transform = ''; } });
+for (const n of ['pointerup', 'pointercancel']) elJoy.addEventListener(n, e => { if (e.pointerId === _joy.id) { _joy.id = null; _joy.x = _joy.y = 0; elBola.style.transform = ''; acendeSetas(); } });
 document.querySelectorAll('#toque button, #cheats button').forEach(b => { const a = b.dataset.a; b.addEventListener('pointerdown', e => { e.preventDefault(); Som.acordar(); I.disp = 'toque'; _tq.add(a); _fila.add(a); b.classList.add('ap'); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { _tq.delete(a); b.classList.remove('ap'); }); });
 addEventListener('contextmenu', e => e.preventDefault());
 let lerEntrada = () => {
