@@ -1,0 +1,63 @@
+:root{color-scheme:dark;--tinta:#fff0d7;--suave:#c8bac3;--borda:#805f80;--amber:#ffd48b;--painel:#28253b;--mono:ui-monospace,Consolas,monospace;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#151a26;color:var(--tinta);min-height:100dvh}
+main{min-height:100dvh}
+button{min-height:42px;border:1px solid var(--borda);border-radius:1px;background:#322b43;color:var(--tinta);font:700 13px/1.1 var(--mono);padding:5px 10px;touch-action:manipulation;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):active{translate:0 2px}
+button:focus-visible,canvas:focus-visible{outline:2px solid #f9d28c;outline-offset:2px}
+.principal{background:var(--amber);color:#351f2d;border-color:#fff2c5;box-shadow:0 3px #85524f}
+.principal span{margin-left:5px}
+#capa{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:20px 15px 72px;background:radial-gradient(ellipse at 50% 42%,#5e4558,#241f36 55%,#141929 100%);isolation:isolate}
+#capa::before{content:"";position:absolute;inset:13px;border:1px solid #b28c8d63;background:radial-gradient(circle,#e8c29057 1px,transparent 2px) 4px 4px/19px 19px;z-index:-1;pointer-events:none}
+.selo{width:clamp(63px,23vh,116px);aspect-ratio:1;display:grid;place-items:center;background:#905056;border:3px solid #f5c072;box-shadow:6px 6px #2c2033,inset 0 0 0 5px #a66a64;font:900 clamp(43px,15vh,77px)/1 var(--mono);color:#ffe4a0;text-shadow:4px 4px #5c3a58}
+#capa h1{font:900 clamp(32px,8vw,59px)/.98 var(--mono);letter-spacing:-.082em;margin:0;text-shadow:4px 4px #56384f}
+#abrir{min-width:138px;font-size:15px}
+.discreto{position:absolute;bottom:max(19px,env(safe-area-inset-bottom));right:max(19px,env(safe-area-inset-right))}
+#jogo{max-width:1250px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+header h1{font:900 clamp(18px,4.5vw,28px)/1 var(--mono);letter-spacing:-.055em;margin:0 0 3px}
+.suave{font:650 10px/1.2 var(--mono);color:var(--suave)}
+nav{display:flex;gap:5px}
+.partida{display:grid;gap:7px;align-items:stretch}
+.moldura{position:relative;align-self:center;min-width:0;border:1px solid #a57588;background:#293344;box-shadow:0 4px #0b101a}
+canvas{width:100%;height:auto;aspect-ratio:320 / 190;display:block;image-rendering:pixelated;touch-action:none}
+aside{display:flex;flex-direction:column;gap:7px;background:var(--painel);border:1px solid #946e87;padding:9px;min-width:0}
+.rota strong{font:800 15px/1.1 var(--mono);color:#ffdb98}
+p{margin:0}
+.rota p,#estado{font-size:12px;line-height:1.25;margin:3px 0 0}
+.medidor{display:flex;justify-content:space-between;gap:5px;background:#1d2234;border:1px solid #716685;padding:4px 7px;font-size:12px}
+.medidor strong{color:#a5e6ce}
+#estado{color:var(--suave);min-height:2.4em}
+.comandos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.comandos button{white-space:nowrap;padding-inline:4px}
+#resultado{position:absolute;inset:0;display:grid;place-items:center;background:#181a2ccc;padding:8px}
+.janela,dialog{padding:12px 16px;background:#28223b;border:2px solid #ffd391;box-shadow:4px 4px #161624;color:var(--tinta)}
+.janela{width:min(94%,385px);text-align:center}
+.janela h2,dialog h2{font:900 clamp(17px,5vw,29px)/1 var(--mono);margin:0 0 7px}
+.janela p,dialog p{font-size:14px;margin-bottom:8px;color:var(--suave)}
+dialog::backdrop{background:#131526cc}
+dialog form button{margin:2px 0}
+@media(orientation:landscape){
+ .partida{grid-template-columns:minmax(0,1fr) minmax(146px,21%);align-items:center}
+ .moldura{width:min(100%,calc((100dvh - 76px) * 320 / 190));justify-self:end}
+ aside{align-self:center;max-width:222px}
+ .comandos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #partir{grid-column:1/-1}
+}
+@media(orientation:portrait){
+ #jogo{max-width:630px}
+ aside{gap:8px}
+}
+@media(orientation:landscape) and (max-height:330px){
+ header button{min-height:36px}
+ header h1{font-size:21px}
+ .partida{grid-template-columns:minmax(0,1fr) minmax(190px,29%)}
+ .moldura{width:min(100%,calc((100dvh - 74px) * 320 / 190))}
+ aside{gap:5px;padding:7px}
+ .rota p,#estado{font-size:11px;line-height:1.2}
+ #estado{min-height:0}
+ .comandos{gap:4px}
+ .comandos button{min-height:37px}
+}

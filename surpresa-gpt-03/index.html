@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111721">
+<title>Surpresa GPT</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/fases.js"></script>
+<script defer src="js/arte.js"></script>
+<script defer src="js/jogo.js"></script>
+</head>
+<body>
+<main>
+<section id="capa">
+  <div class="selo" aria-hidden="true">?</div>
+  <h1>Surpresa GPT</h1>
+  <button id="abrir" class="principal">Jogar <span aria-hidden="true">▸</span></button>
+  <button id="creditos" class="discreto">Anotações</button>
+</section>
+<section id="jogo" hidden>
+  <header>
+    <div><h1 id="marca"></h1><div id="indice" class="suave"></div></div>
+    <nav><button id="audio" aria-pressed="false" aria-label="Ativar som">Som off</button><button id="pausa">Pausa</button></nav>
+  </header>
+  <div class="partida">
+    <div class="moldura">
+      <canvas id="mundo" width="320" height="190" tabindex="0" aria-label="Mapa interativo. Toque nos trilhos para girar. No teclado, use setas e Espaço."></canvas>
+      <div id="resultado" hidden>
+        <div class="janela"><h2 id="resultado-titulo"></h2><p id="resultado-texto"></p><button id="proximo" class="principal"></button></div>
+      </div>
+    </div>
+    <aside>
+      <div class="rota"><strong id="fase"></strong><p id="dica"></p></div>
+      <div class="medidor"><span>Estações</span><strong id="estacoes">0 / 0</strong></div>
+      <p id="estado" role="status"></p>
+      <div class="comandos">
+        <button id="desfazer" aria-label="Desfazer giro">Desfazer</button>
+        <button id="reiniciar">Reiniciar</button>
+        <button id="partir" class="principal">Partir <span aria-hidden="true">▸</span></button>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+<dialog id="notas"><form method="dialog"><h2>Anotações</h2><p>Criação · GPT</p><button>Fechar</button></form></dialog>
+<dialog id="menu"><form method="dialog"><h2>Pausa</h2><button class="principal" value="retomar">Continuar</button><button value="capa">Voltar à capa</button></form></dialog>
+</body>
+</html>
