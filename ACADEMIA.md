@@ -1,17 +1,16 @@
 # Academia de jogos
 
-Lista de jogos para fazer, ideias e o que aprendemos em cada um. Marque conforme avança.
+Lista de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. Marque conforme avança.
 
-## Jogos de pixel
+## Claude
 
-- [x] Jogo Surpresa (plataforma, mergulho e farol) — primeiro jogo, APK pronto
-- [x] Jogo Surpresa 2 — segundo jogo, outro visual e outra música, APK pronto
-- [ ] Jogo de pixel ideia 3 (a definir)
-- [ ] Jogo de pixel ideia 4 (a definir)
+### Jogos de pixel
+- [x] Jogo Surpresa (plataforma, mergulho e farol) — APK pronto
+- [x] Jogo Surpresa 2 (outro visual e outra música) — APK pronto
 
-## Outros jogos
+## GPT
 
-- [ ] (a definir)
+- [ ] (cole aqui os nomes ou links dos jogos feitos pelo GPT)
 
 ## Ideias
 
