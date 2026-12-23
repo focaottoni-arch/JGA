@@ -15,6 +15,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4) — romance
 - [x] [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5) — ação, tema surpresa
 - [x] [Jogo Surpresa 6](jogos/claude/jogo-surpresa-6) — esporte
+- [x] [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7) — luta, visual detalhado (não é pixel art)
 
 ## GPT
 
@@ -39,3 +40,9 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Dá para medir o som sem ouvir: grave com `OfflineAudioContext` e confira o volume e se estoura.
 - Teste com o processador 6x mais lento. Desenhar os bonecos antes da partida tirou os engasgos.
 - O robô também precisa acusar partida que nunca acaba, não só erro na tela.
+- Para visual detalhado: modele em 3D, renderize cada pose em imagem e use como figura no jogo 2D. O código fica no `atelie` do Jogo Surpresa 7.
+- Renderize só a área do boneco, não a tela inteira: de 12 para 3 segundos por quadro.
+- Exporte a posição das juntas junto com a imagem. Serve para acertar golpes, soltar efeitos e desenhar por cima.
+- Em jogo de luta, conte o braço inteiro no acerto, não só a mão: de perto o punho passa do corpo.
+- Continue lendo os botões na pausa do impacto, senão os combos falham.
+- Ponha robôs para lutar milhares de vezes e ajuste força e vida até todos vencerem perto da metade.

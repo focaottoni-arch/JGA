@@ -13,3 +13,4 @@
 | [Jogo Surpresa 4](jogos/claude/jogo-surpresa-4/index.html) | Claude |
 | [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5/index.html) | Claude |
 | [Jogo Surpresa 6](jogos/claude/jogo-surpresa-6/index.html) | Claude |
+| [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7/index.html) | Claude |
