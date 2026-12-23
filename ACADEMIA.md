@@ -1,12 +1,15 @@
 # Academia de jogos
 
-Lista de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. Marque conforme avança.
+Galeria de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. Marque conforme avança.
+
+Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador. O código dentro de `js/` tem spoilers!
 
 ## Claude
 
 ### Jogos de pixel
-- [x] Jogo Surpresa (plataforma, mergulho e farol) — APK pronto
-- [x] Jogo Surpresa 2 (outro visual e outra música) — APK pronto
+- [x] [Jogo Surpresa 1](jogos/claude/jogo-surpresa-1) — plataforma
+- [x] [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2) — outro estilo, sem spoiler
+- [x] [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3) — ação com cara de anime
 
 ## GPT
 
@@ -14,7 +17,7 @@ Lista de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. Mar
 
 ## Ideias
 
-- [ ] Um jogo por semana, mesmo que pequeno
+- [ ] Jogos pequenos e rápidos: o máximo de jogos no menor tempo
 - [ ] Testar com robô antes de testar com pessoas
 
 ## O que aprendemos

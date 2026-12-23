@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Jogo surpresa</title>
+<meta name="claude:search" content="Jogo de plataforma em pixel art, em português: um pão de queijo balança em fios de queijo para salvar os amigos do café da tarde. Tem 9 fases, 4 chefes, mapa, loja de chapéus e segredos. Joga-se com teclado, controle ou toque. Estilo Mario ou Celeste, colorido e retrô.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#b93a48 repeating-conic-gradient(#b93a48 0 25%,#cc5257 0 50%) 0 0/64px 64px;color:#fff6ea;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#palco{flex:1;display:grid;place-items:center;min-height:0}
+#caixa{line-height:0;background:#3a1c2c;padding:4px;border-radius:6px;box-shadow:0 0 0 4px #ffd9a0,0 0 0 8px #a65c40,0 0 0 10px #3a1c2c,0 14px 0 6px #7a2436}
+canvas{image-rendering:pixelated;display:block;outline:0}
+canvas:focus-visible{box-shadow:0 0 0 2px #ffe768}
+#teclas{margin:0;padding:6px 16px 12px;text-align:center;background:#7a2436}
+#toque{display:none}
+@media(pointer:coarse){
+ #teclas{display:none}#caixa{padding:0;border-radius:0;box-shadow:0 0 0 3px #3a1c2c}
+ #toque{display:block}
+ #toque button{position:fixed;border:3px solid #3a1c2c;border-radius:14px;background:#fff3d6;color:#3a1c2c;font:700 15px/1 ui-monospace,monospace;opacity:.72;padding:0;touch-action:none}
+ #toque button.on{background:#ffc22e;opacity:.95}
+ #dpad{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:148px;height:92px;touch-action:none}
+ #dpad button{position:absolute!important;top:10px;width:70px;height:72px;font-size:28px;pointer-events:none}
+ #dpad button+button{right:0}
+ #bp,#bf,#bd{width:70px;height:70px;border-radius:50%!important}
+ #bp{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ #bf{right:calc(92px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ #bd{right:calc(52px + env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+ #bx{right:calc(10px + env(safe-area-inset-right,0px));top:calc(34px + env(safe-area-inset-top,0px));width:44px;height:44px}
+}
+@media(pointer:coarse) and (orientation:portrait){#palco{flex:none;height:55%}#toque button{opacity:1}#bp,#bf,#bd{width:80px;height:80px}#bf{right:102px}#bd{right:56px;bottom:112px}#dpad{bottom:44px}#bx{top:auto;bottom:210px;right:14px}}
+</style></head>
+<body>
+<main id="palco"><div id="caixa"><canvas id="jogo" tabindex="0" role="application" aria-label="Jogo de plataforma. Setas andam, espaço pula, X lança o fio, C rola, Esc pausa."></canvas></div></main>
+<p id="teclas">Setas andam · Espaço pula · X fio · C rola · Esc pausa · M som</p>
+<div id="toque">
+ <div id="dpad"><button data-a="esq" aria-label="Esquerda">◀</button><button data-a="dir" aria-label="Direita">▶</button></div>
+ <button id="bp" data-a="pulo">PULO</button><button id="bf" data-a="fio">FIO</button><button id="bd" data-a="dash">ROLA</button>
+ <button id="bx" data-a="pausa" aria-label="Pausar">II</button>
+</div>
+<script src="js/fisica.js"></script><script src="js/fases.js"></script><script src="js/falas.js"></script><script src="js/nucleo.js"></script><script src="js/som.js"></script>
+<script src="js/arte.js"></script><script src="js/jogo.js"></script><script src="js/chefes.js"></script><script src="js/telas.js"></script>
+</body></html>
