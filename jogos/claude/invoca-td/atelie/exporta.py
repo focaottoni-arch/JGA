@@ -1,0 +1,15 @@
+# Exporta as folhas de desenho usadas pelo jogo.
+import json, herois, bichos, chibi; from pixel import *
+ORD = ['luma', 'taro', 'bia', 'pipo', 'nina', 'ze', 'goro', 'cicuta', 'raiko', 'cacau', 'neko', 'tuca', 'ignis', 'hana', 'kage', 'cofre', 'akari', 'yumi', 'tic', 'ossa', 'nulo', 'sol']; PL = dict(cacau='#b87850', ossa='#f0e8f4', nulo='#c8a8d8', sol=chibi.PELE3); L = []
+for n in ORD:
+    for e in (0, 1):
+        for i in range(5): s = chibi.Chibi(i, PL.get(n, chibi.PELE)); herois.G[n](s, e); L.append(s.fim())
+folha(L, 10, '../img/herois.png', 56, 56); L = []
+for f in bichos.B.values():
+    for i in range(4): s = bichos.Bicho(i); f(s); L.append(s.fim())
+folha(L, 4, '../img/bichos.png', 36, 36); L = []
+for f in bichos.C.values():
+    for i in range(4): s = bichos.Chefe(i); f(s); L.append(s.fim())
+folha(L, 4, '../img/chefes.png', 96, 96); L = []
+for f in bichos.I.values(): s = Des(16, 16); s.lim = 100; f(s); L.append(s.fim())
+folha(L, 20, '../img/icones.png', 16, 16); print(list(bichos.B), list(bichos.C), list(bichos.I))

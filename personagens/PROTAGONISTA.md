@@ -15,6 +15,7 @@ Para Claude e GPT: leiam esta ficha antes de criar um jogo com ela.
 | [Jogo Surpresa 6](../jogos/claude/jogo-surpresa-6/) | surpresa | surpresa |
 | [Jogo Surpresa 7](../jogos/claude/jogo-surpresa-7/) | surpresa | surpresa |
 | [Jogo Surpresa 8](../jogos/claude/jogo-surpresa-8/) | surpresa | surpresa |
+| [Invoca TD](../jogos/claude/invoca-td/) | Luma (Akari e Yumi também aparecem no portal) | rosa |
 
 ## Como ela é
 

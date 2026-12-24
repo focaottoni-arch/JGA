@@ -17,6 +17,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 6](jogos/claude/jogo-surpresa-6) — esporte
 - [x] [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7) — luta, visual detalhado (não é pixel art)
 - [x] [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8) — tema surpresa, anime em 3D (não é pixel art)
+- [x] [Invoca TD](jogos/claude/invoca-td) — tower defense com gacha, evolução e time de 6, personagens de anime originais
 
 ## GPT
 
@@ -60,3 +61,8 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Faixa com o rosto do personagem não pode tampar o que o jogador precisa ver. Embaixo, no chão, funciona.
 - Robô perfeito só prova que dá para ganhar. Ponha atraso e esquecimento nele para saber se o nível é justo.
 - Notas técnicas do Jogo Surpresa 8 em `jogos/claude/jogo-surpresa-8/atelie/NOTAS.md` (tem spoiler).
+- Tower defense: meça o dano por segundo a cada $1000 de cada personagem antes de mexer na dificuldade.
+- Robô que joga a campanha inteira, com sorteio e níveis, acha becos sem saída. Aqui um time só de lendários não tinha dinheiro para começar.
+- Gere o desenho do mapa e o caminho dos inimigos do mesmo dado.
+- Personagem de galeria pública é sempre original: nome, visual e poder próprios.
+- Notas técnicas do Invoca TD em `jogos/claude/invoca-td/atelie/NOTAS.md`.
