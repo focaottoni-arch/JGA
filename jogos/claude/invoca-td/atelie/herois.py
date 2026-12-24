@@ -256,6 +256,43 @@ def nulo(s, e):  # rei demônio
     s.cabeca(); s.rosto('#ff3c6c' if not e else '#ffffff', 'serio' if not e else 'vazio', 'sorriso' if not e else 'gato', sobr='#5c4c7c', blush=0, br='#ffffff'); s.topo(h); s.franja(h, 'meio'); s.brilhocab('#ffffff' if not e else '#8c5cd8', -5.4); s.chifres('#3c2454' if not e else '#c85cff', 9 if not e else 13, 6, 6)
     if e: s.coroa(o, '#ff3c6c', y=-11, w=5)
     X, Y = s.braco(c, 1, luva=k, manga=1); r = [3, 3.4, 4, 6, 4][s.i] * (1.2 if e else 1); s.eli(X + 4, Y - 3, r + 1.2, r + 1.2, k); s.eli(X + 4, Y - 3, r, r, '#0c0418', linha=0, luz=.3); s.px(X + 3, Y - 4, '#ff9cff'); s.brilho(X + 4, Y - 3, r * 2.2, '#c85cff', .55)
+@heroi
+def kaizen(s, e):  # imperador do abismo: o fundo do mar obedece a ele
+    c = '#2c4870' if not e else '#1c2c5c'; k = '#3cd8d0'; h = '#2c2c40'; p = '#dce4f0'; lat = '#e0a84c'
+    s.brilho(s.bx, 27, 20 if not e else 23, '#3ce0d8', .2 if not e else .36)
+    if e:  # manto de água com barbatanas e bolhas
+        o = -s.P['x'] - s.t; s.pol([(s.bx - 5, s.ty), (s.bx + 5, s.ty), (s.bx + 14 + o, 38), (s.bx + 9 + o, 45), (s.bx + 4 + o, 41), (s.bx - 1 + o, 46), (s.bx - 7 + o, 41), (s.bx - 13 + o, 45), (s.bx - 16 + o, 36)], '#2c94c8'); s.lin([(s.bx - 14 + o, 37), (s.bx - 8, s.ty + 6)], 1.2, '#a0fff0', linha=0); s.lin([(s.bx + 12 + o, 38), (s.bx + 7, s.ty + 6)], 1.2, '#a0fff0', linha=0)
+        [s.pol([(s.bx + q * 4, s.ty + 1), (s.bx + q * 13, s.ty - 7 + s.t), (s.bx + q * 11, s.ty - 1), (s.bx + q * 15, s.ty + 2 + s.t), (s.bx + q * 6, s.ty + 5)], '#4ce8d8') for q in (-1, 1)]; [s.eli(s.bx + x, y - (s.i % 2) * 1.6, r, r, '#c8fff8') for x, y, r in ((-18, 20, 1.8), (17, 13, 2.2), (-15, 9, 1.4), (19, 27, 1.3))]
+    else: s.capa(c, 10, 18)
+    s.braco(c, 0, luva='#18243c', manga=.8); s.pernas('#1c2438', '#6c4c3c', cano=3); s.tronco(c, 5.4, saia=2.4, h=12); s.pol([(s.bx - 1.6, s.ty), (s.bx + 2.2, s.ty), (s.bx + 3.4, s.ty + 12), (s.bx - 2.4, s.ty + 12)], '#141c30', linha=0); [s.lin([(s.bx + q * 2.4, s.ty + 1), (s.bx + q * 4, s.ty + 12)], 1, k, linha=0) for q in (-1, 1)]; s.ret(s.bx - 5, s.ty + 6, 10.4, 1.8, lat); s.pol([(s.bx - 6.6, s.ty + 3), (s.bx - 7, s.ty - 2.6), (s.bx, s.ty + 1), (s.bx + 7, s.ty - 2.6), (s.bx + 6.6, s.ty + 3), (s.bx, s.ty + 3.6)], c)
+    s.cabeca(); s.rosto('#3cf0e0', 'bravo' if e else 'serio', 'sorriso' if s.i != 3 else 'grito', sobr=h, blush=0); s.topo(h); s.franja(h, 'lado'); s.brilhocab('#646c88', -5.8)
+    s.cab([(-8.6, -3), (-9, 3.4), (-7, 2), (-6.4, -5)], p, linha=0); s.cab([(1, -7.6), (6.6, -4.6), (8, -.4), (5, -4), (0, -5.8)], p, linha=0); s.cab([(-8, 5), (-11.4, 9), (-10, 12 + s.t), (-7.4, 8)], h)
+    if not e: s.cab([(-10, -9.4), (10, -9.4), (10, -7.2), (-10, -7.2)], '#6c4c3c'); [s.eli(s.hx + x, s.hy - 8.6, 3.2, 2.9, lat) for x in (-3.4, 4)]; [s.eli(s.hx + x, s.hy - 8.6, 1.9, 1.7, '#8cfff0', linha=0) for x in (-3.4, 4)]
+    else: [s.lin([(s.hx + a, s.hy - 9), (s.hx + b, s.hy - 9 - L)], [2.4, 1.4], '#ff7c8c') for a, b, L in ((-6, -9, 6), (-3, -3.6, 9), (0, .6, 7), (3.6, 4.6, 10), (6.4, 9.4, 6), (-3.4, -6.4, 7.4), (4, 7.4, 8))]; s.cab([(-8, -8), (8, -8), (8, -10.4), (-8, -10.4)], lat); s.eli(s.hx + .4, s.hy - 9.2, 1.7, 1.7, '#8cfff0')
+    X, Y = s.braco(c, 1, luva='#18243c', manga=.8); r = [2.8, 3.2, 4, 5.6, 3.6][s.i] * (1.2 if e else 1); s.eli(X + 4, Y - 2, r, r, '#2cb8d0'); s.eli(X + 4, Y - 2, r * .55, r * .55, '#e0fffc', linha=0, luz=0, base=.6); s.lin([(X + 4 + math.cos(a + s.i) * (r + 1.6), Y - 2 + math.sin(a + s.i) * (r + 1.6) * .5) for a in np.arange(0, 4.4, .5)], 1, '#a0fff0', linha=0); s.brilho(X + 4, Y - 2, r * 2.4, '#3ce0d8', .55)
+@heroi
+def kryon(s, e, luva=0, pic=0, zero=0):  # nômade do norte: capuz de urso polar e aurora boreal
+    c = '#6c4cb0' if not e else '#e4e8ff'; pelo = '#fbfaff'; ve = '#4cf0a8'; ro = '#ff7cc8'; gl = '#a4ecff'; h = '#c8b8f4'
+    if zero: c = '#2c2c84'; pelo = '#5c7cf0'; gl = '#e0fcff'; h = '#ffffff'
+    s.brilho(s.bx, 27, 19 + e * 3 + zero * 3, ve if not zero else '#7cc8ff', .16 + e * .12 + zero * .1); o = -s.P['x'] - s.t
+    if e or zero:  # capa de aurora e chão de gelo
+        s.eli(s.bx, 43.4, 17, 3.4, '#c4f4ff', luz=.6); [s.pol([(s.bx + x, 43), (s.bx + x + d, 43 - L), (s.bx + x + 3.4, 43.6)], '#d8f8ff') for x, d, L in ((-17, -1, 6), (12.6, 4, 7), (-12, 0, 3.6))]
+        for k, (q, w, y) in enumerate(((ve, 15, 40), ('#5cb8ff', 11.4, 42), (ro, 7.6, 43))): s.pol([(s.bx - 5, s.ty), (s.bx + 5, s.ty), (s.bx + w + o, y - 3), (s.bx + w * .4 + o, y), (s.bx - w * .3 + o, y - 2.4), (s.bx - w + o * 1.2, y)], q, luz=.8)
+    s.braco(c, 0, 3.8, luva=gl, manga=1); s.pernas('#4c3c6c' if not zero else '#1c1c5c', pelo, cano=3.4); s.tronco(c, 6, saia=2.6, h=11); s.lin([(s.bx - 7.6, s.ty + 10.6), (s.bx, s.ty + 11.8), (s.bx + 7.6, s.ty + 10.6)], 3, pelo); s.lin([(s.bx + .4, s.ty + 2), (s.bx + .4, s.ty + 10)], 1.8, pelo, linha=0)
+    for y, q in ((5, ve), (7, ro)): s.lin([(s.bx - 6, s.ty + y), (s.bx - 3, s.ty + y + 1.4), (s.bx, s.ty + y), (s.bx + 3, s.ty + y + 1.4), (s.bx + 6, s.ty + y)], 1.1, q, linha=0)
+    s.cabeca(0); s.rosto('#34e09c' if not zero else '#ffffff', 'normal' if not zero else 'bravo', 'gato' if not e else 'sorriso', sobr='#8c78c8', br='#ffffff')
+    s.cab([(-11.4, -1), (-10.8, -8), (-6, -12.6), (0, -13.8), (6, -12.6), (10.8, -8), (11.4, -1), (11, 5), (8, 9), (8.4, 1), (7.4, -4.6), (3, -6.4), (-3, -6.4), (-7.4, -4.6), (-8.4, 1), (-8, 9), (-11, 5)], pelo, luz=1.1); s.franja(h, 'selv') if 0 else s.cab([(-7.6, -5), (-7.6, .4), (-5.4, -2.2), (-3.4, .2), (-1.6, -3), (1, -.8), (2.6, -3.2), (5, -.2), (7, -2.2), (7.8, .6), (7.6, -5), (0, -7)], h)
+    [(s.eli(s.hx + k * 8, s.hy - 11.4, 3.3, 3.3, pelo), s.eli(s.hx + k * 8, s.hy - 11, 1.6, 1.6, ro if not zero else '#c8f4ff', linha=0)) for k in (-1, 1)]; s.eli(s.hx + .4, s.hy - 9.6, 3.8, 2.5, '#ffffff' if not zero else '#8ca8ff'); s.eli(s.hx + .4, s.hy - 10.8, 1.4, 1, '#3c3058', linha=0); [s.px(s.hx + k * 4.6 + .4, s.hy - 11.4, '#3c3058' if not zero else '#ffffff') for k in (-1, 1)]
+    s.lin([(s.bx - 6, s.ty + .8), (s.bx, s.ty + 2.4), (s.bx + 6, s.ty + .8)], 3.6, pelo)
+    if e or zero:  # coroa de cristais flutuantes
+        for k in range(5): a = -math.pi / 2 + (k - 2) * .52; R = 18 + (s.i % 2) * .7; x, y = s.hx + math.cos(a) * R, s.hy + 1.5 + math.sin(a) * R; L = 5 if k == 2 else 3.8; s.pol([(x, y - L), (x + 2, y), (x, y + L * .7), (x - 2, y)], [ve, '#8ce8ff', '#ffffff', '#8ce8ff', ro][k] if not zero else '#d8f8ff')
+    X, Y = s.braco(c, 1, 3.8, luva=gl, manga=1)
+    if pic:  # picareta de gelo
+        a = s.P['br'] + 62; x, y = s.arma(X, Y, a, 11, 2, '#8c5c3c', tras=5); r = math.radians(a); d = np.array([math.sin(r), math.cos(r)]); n = np.array([d[1], -d[0]]); p = lambda u, v: tuple(np.array([x, y]) + d * u + n * v); s.pol([p(-3, -11), p(1.4, -6), p(3.4, 0), p(1.4, 6), p(-3, 11), p(-1.6, 4.6), p(-1.6, -4.6)], '#8ce8ff', luz=1.3); s.brilho(x, y, 9, '#a8f4ff', .4)
+    if luva: [(s.pol([(x - 4.2, y + 2), (x - 4.6, y - 2.6), (x - 1, y - 4.8), (x + 3.4, y - 3.6), (x + 5, y + .6), (x + 2, y + 4.4), (x - 2, y + 4.4)], gl, luz=1.3), s.pol([(x + 2, y - 3), (x + 5.6, y - 6.4), (x + 4.4, y - 1)], '#e8fcff'), s.pol([(x - 3, y - 3), (x - 4.4, y - 7.4), (x, y - 4.4)], '#e8fcff')) for x, y in ([(X, Y)] if pic else [(X, Y), s.mao(0)[2:]])]
+    else: s.eli(X, Y, 2.6, 2.6, gl)
+    if not pic: r = [2.4, 2.8, 3.8, 5, 3][s.i] * (1.15 if e else 1); x, y = X + 3.6, Y - 3.4; s.eli(x, y, r, r, '#c8f6ff'); s.eli(x - r * .3, y - r * .3, r * .4, r * .4, '#ffffff', linha=0); s.brilho(x, y, r * 2.4, '#a8f4ff', .5)
+    [s.px(s.bx + x + (s.i % 2) * 1.4, y + (s.i % 3) * 1.6, '#ffffff') for x, y in ((-17, 18), (16, 12), (-14, 30), (18, 27), (-19, 8))]
 if __name__ == '__main__':
     q = sys.argv[1].split(','); L = []
     for n in q:
