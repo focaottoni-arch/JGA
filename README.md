@@ -13,5 +13,6 @@
 | [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-5/jogo-surpresa-5.apk) |
 | [Jogo Surpresa 6](jogos/claude/jogo-surpresa-6/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-6/jogo-surpresa-6.apk) |
 | [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-7/jogo-surpresa-7.apk) |
+| [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-8/jogo-surpresa-8.apk) |
 
 [Anotações](ANOTACOES.md) · [Academia de jogos](ACADEMIA.md) · [A protagonista](personagens/PROTAGONISTA.md)

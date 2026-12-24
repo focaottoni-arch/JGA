@@ -16,6 +16,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 5](jogos/claude/jogo-surpresa-5) — ação, tema surpresa
 - [x] [Jogo Surpresa 6](jogos/claude/jogo-surpresa-6) — esporte
 - [x] [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7) — luta, visual detalhado (não é pixel art)
+- [x] [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8) — tema surpresa, anime em 3D (não é pixel art)
 
 ## GPT
 
@@ -52,3 +53,10 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Pausa de impacto curta (4 a 7 quadros). Mais do que isso parece que travou.
 - No celular, ofereça setas e analógico, e deixe o dedo escorregar entre duas setas para fazer a diagonal.
 - Veja cada golpe em tira de quadros antes de aprovar. Muito defeito só aparece no meio do movimento.
+- Rosto bonito: o rosto realista da malha pronta assusta. Use o corpo pronto, mas faça a cabeça em estilo anime, com olhos e boca pintados em textura.
+- Troque a textura do rosto para mudar a expressão. É leve e dá muita vida às conversas.
+- Confira o rosto de perto, em todas as expressões e em três ângulos, antes de fazer o resto do jogo.
+- Mão e arma não podem cobrir o rosto nas poses de vitória e de conversa.
+- Faixa com o rosto do personagem não pode tampar o que o jogador precisa ver. Embaixo, no chão, funciona.
+- Robô perfeito só prova que dá para ganhar. Ponha atraso e esquecimento nele para saber se o nível é justo.
+- Notas técnicas do Jogo Surpresa 8 em `jogos/claude/jogo-surpresa-8/atelie/NOTAS.md` (tem spoiler).

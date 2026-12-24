@@ -1,0 +1,60 @@
+// Rosto pintado: olhos, sobrancelha, nariz e boca. Vai por cima da cabeça 3D como uma folha transparente.
+// Medidas em centésimos da altura da cabeça: x do meio para fora, y do queixo para cima. A folha cobre x -45..45 e y 0..90.
+const ROSTO = (() => {
+  const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mis = (a, b, t) => { const p = hx(a), q = hx(b); return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  // olho: o = abertura, bravo = quanto a pálpebra desce por dentro, triste = por fora
+  const EX = {
+    normal: { o: 1, b: [0, 0], boca: 'leve' }, pisca: { fecha: 'baixo', b: [-.4, 0], boca: 'leve' }, meio: { o: .5, b: [-.3, 0], boca: 'leve' },
+    alegre: { o: 1, b: [1.6, -1], boca: 'sorri', cor: 1 }, feliz: { fecha: 'cima', b: [2, -1], boca: 'riso', cor: 1.3 }, brava: { o: .88, bravo: 2.6, b: [-3.2, 14], boca: 'firme' }, foco: { o: .92, bravo: 1.6, b: [-2.2, 9], boca: 'canto' },
+    grito: { o: .94, bravo: 2.2, b: [-2.8, 14], boca: 'grito' }, dor: { fecha: 'aperta', b: [-2, 8], boca: 'dor' }, triste: { o: .8, triste: 2.2, b: [1.2, -14], boca: 'triste', agua: 1 }, susto: { o: 1.12, pup: .62, b: [3.4, -5], boca: 'o' },
+    vazio: { o: .72, b: [-.6, 0], boca: 'reta', apaga: 1 }, canta: { o: .96, b: [1.4, -3], boca: 'canta', cor: .8 }, sorriso: { o: .96, b: [.6, -1], boca: 'canto', cor: .6 },
+  };
+  function olho(g, d, e, lado, olha) { // lado: 1 = direita de quem vê
+    const M = d.homem, sx = d.olhoL || (M ? 1.08 : 1.22), sy = d.olhoA || (M ? .98 : 1.24), cil = d.cilio || '#2a1424', o = e.o ?? 1; g.save(); g.translate(lado * (d.olhoX || 18), d.olhoY || 40.5); g.scale(lado * sx, sy);
+    const L = (x, y) => { if (y > -3) y = -3 + (y + 3) * o; y -= (e.bravo || 0) * Math.max(0, (3 - x) / 10) * Math.max(0, (y + 5) / 12); y -= (e.triste || 0) * Math.max(0, (x + 1) / 9) * Math.max(0, (y + 5) / 12); return [x, y]; };
+    const C = (a, b, c) => g.bezierCurveTo(...L(...a), ...L(...b), ...L(...c)), MV = (x, y) => g.moveTo(...L(x, y));
+    if (e.fecha) { g.lineCap = 'round'; g.strokeStyle = cil; g.fillStyle = cil;
+      if (e.fecha === 'aperta') { g.lineWidth = M ? 1.5 : 1.7; g.lineJoin = 'round'; g.beginPath(); g.moveTo(8.4, 4.6); g.quadraticCurveTo(2, 1.6, -5.6, -.6); g.quadraticCurveTo(1, -1.6, 7.4, -5); g.stroke(); }
+      else { const k = e.fecha === 'cima' ? 1 : -1, y0 = k > 0 ? -2.6 : -2.2; g.beginPath(); g.moveTo(-7.4, y0); g.bezierCurveTo(-4.4, y0 + 6.6 * k, 4.6, y0 + 7 * k, 8.6, y0 + .4 * k); g.bezierCurveTo(4.8, y0 + 5 * k, -3.6, y0 + 4.7 * k, -7.4, y0); g.closePath(); g.lineWidth = .7; g.fill(); g.stroke(); if (!M) { g.lineWidth = .8; g.beginPath(); for (const [x, y, a, b] of [[8.2, y0 + .8 * k, 11, y0 + (k > 0 ? -.6 : -1.6)], [6.4, y0 + 2.6 * k, 9.4, y0 + (k > 0 ? 3.4 : -4.4)]]) { g.moveTo(x, y); g.lineTo(a, b); } g.stroke(); } }
+      g.restore(); return; }
+    const forma = () => { g.beginPath(); MV(-7.6, 0); C([-6.8, 5], [-2.8, 7.6], [1.4, 7.5]); C([5.4, 7.3], [8.1, 4.6], [8.5, .8]); C([8.3, -2.6], [6.7, -5.4], [3.9, -6.5]); C([.9, -7.4], [-3.4, -7.2], [-5.5, -5.6]); C([-7, -4.3], [-7.7, -2.2], [-7.6, 0]); g.closePath(); };
+    g.save(); forma(); g.clip(); g.fillStyle = '#fffaf8'; g.fillRect(-12, -12, 24, 24); let q = g.createLinearGradient(0, 8, 0, -4); q.addColorStop(0, 'rgba(146,120,170,.75)'); q.addColorStop(.42, 'rgba(200,184,214,.35)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(-12, -12, 24, 24);
+    // íris (desfaz o espelho para o brilho ficar do mesmo lado nos dois olhos)
+    g.save(); g.scale(lado, 1); const ap = e.apaga, c1 = ap ? mis(d.olho[0], '#b8b6c4', .85) : d.olho[0], c2 = ap ? mis(d.olho[1], '#8a88a0', .85) : d.olho[1], c3 = ap ? mis(d.olho[2], '#4a4860', .8) : d.olho[2], ix = (olha ? olha[0] : 0) * 2.2 - lado * .25, iy = -.2 + (olha ? olha[1] : 0) * 1.6 - (1 - Math.min(1, o)) * 1.2, rx = M ? 4.9 : 5.7, ry = M ? 6.4 : 7; g.translate(ix, iy);
+    g.fillStyle = c3; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 7); g.fill(); q = g.createLinearGradient(0, ry, 0, -ry); q.addColorStop(0, mis(c3, '#000000', .25)); q.addColorStop(.34, mis(c2, c3, .45)); q.addColorStop(.62, c2); q.addColorStop(1, c1); g.fillStyle = q; g.beginPath(); g.ellipse(0, -.15, rx * .88, ry * .9, 0, 0, 7); g.fill();
+    if (!ap) { g.save(); g.beginPath(); g.ellipse(0, -.15, rx * .86, ry * .88, 0, 0, 7); g.clip(); g.strokeStyle = mis(c1, '#ffffff', .35); g.globalAlpha = .4; g.lineWidth = .3; for (let i = 0; i < 15; i++) { const a = Math.PI * (1.08 + i / 14 * .84); g.beginPath(); g.moveTo(Math.cos(a) * rx * .42, Math.sin(a) * ry * .46); g.lineTo(Math.cos(a) * rx * .82, Math.sin(a) * ry * (.74 + .1 * (i % 2))); g.stroke(); } g.globalAlpha = 1; q = g.createRadialGradient(0, -ry * .95, .5, 0, -ry * .95, ry * .95); q.addColorStop(0, mis(c1, '#ffffff', .55)); q.addColorStop(.5, c1 + '90'); q.addColorStop(1, c1 + '00'); g.fillStyle = q; g.fillRect(-9, -9, 18, 18); g.restore(); }
+    const pp = e.pup || 1; g.fillStyle = mis(c3, '#08040c', .72); g.beginPath(); g.ellipse(0, .3, rx * .4 * pp, ry * .46 * pp, 0, 0, 7); g.fill();
+    if (!ap) { g.fillStyle = mis(c2, '#ffffff', .25) + '99'; g.beginPath(); g.ellipse(0, -1.3 * pp, rx * .2 * pp, ry * .14 * pp, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-rx * .4, ry * .44, rx * .36, ry * .3, .35, 0, 7); g.fill(); g.beginPath(); g.ellipse(rx * .46, -ry * .46, rx * .19, ry * .14, .3, 0, 7); g.fill(); g.globalAlpha = .75; g.beginPath(); g.ellipse(rx * .3, ry * .5, rx * .1, ry * .08, 0, 0, 7); g.fill(); if (e.agua) { g.globalAlpha = .8; g.beginPath(); g.ellipse(-rx * .3, -ry * .66, rx * .42, ry * .14, 0, 0, 7); g.fill(); } g.globalAlpha = 1; }
+    g.restore(); // sombra da pálpebra
+    q = g.createLinearGradient(0, L(0, 7.6)[1], 0, L(0, 7.6)[1] - 5); q.addColorStop(0, 'rgba(40,14,50,.55)'); q.addColorStop(1, 'rgba(40,14,50,0)'); g.fillStyle = q; g.fillRect(-12, -12, 24, 24); g.restore();
+    // cílios
+    const gr = d.cilioG ?? (M ? .72 : 1), T = (x, y) => [x, 7.2 + (y - 7.2) * gr]; g.fillStyle = cil; g.beginPath(); MV(-8.3, -.6); C([-7.4, 5.8], T(-3, 8.9), T(1.5, 9.3)); C(T(5.6, 9.4), T(8.4, 7.4), [9.7, 4.7]); if (!M) { g.quadraticCurveTo(...L(10.8, 4.9), ...L(12, 5.8)); g.quadraticCurveTo(...L(11.6, 3.2), ...L(10, 1.6)); g.quadraticCurveTo(...L(10.8, 1.4), ...L(11.6, 1.7)); g.quadraticCurveTo(...L(10.4, -.4), ...L(8.6, -.9)); } else { g.quadraticCurveTo(...L(10.2, 3), ...L(9.4, .4)); }
+    C([8.4, 3.6], [5.7, 6.5], [1.5, 6.7]); C([-2.5, 6.8], [-6.3, 4.6], [-7.4, -.4]); g.closePath(); g.fill();
+    g.strokeStyle = cil; g.lineCap = 'round'; g.lineWidth = M ? .5 : .62; g.beginPath(); MV(1.4, -7); C([4.2, -6.9], [6.8, -5.4], [7.9, -2.7]); g.stroke(); if (!M) { g.lineWidth = .5; g.beginPath(); MV(6.6, -4.6); g.lineTo(...L(8.6, -5.6)); g.stroke(); }
+    g.strokeStyle = d.traco; g.lineWidth = .55; g.beginPath(); const dy = M ? 1.6 : 2.6; MV(-5.4, 8 + dy); C([-2, 9.8 + dy], [4, 10 + dy], [8.2, 7.4 + dy]); g.stroke(); g.restore();
+  }
+  function sobr(g, d, e, lado) { const M = d.homem, [dy, an] = e.b || [0, 0]; g.save(); g.translate(lado * (d.olhoX || 17.6), (d.olhoY || 40.5) + (M ? 14.6 : 17.6) + dy * .8); g.scale(lado, 1); g.rotate(an * Math.PI / 180); g.fillStyle = d.sobr; const w = d.sobrW || (M ? 1.5 : .95); g.beginPath(); g.moveTo(-8, -1.1); g.quadraticCurveTo(-1, 2.2 + w * .4, 9.6, -.9); g.quadraticCurveTo(-.4, 2.2 - w * 1.5, -7.6, -1.1 - w * 1.25); g.quadraticCurveTo(-8.6, -1.6, -8, -1.1); g.closePath(); g.fill(); g.restore(); }
+  function boca(g, d, e) { const y = d.bocaY || 14.6, M = d.homem ? 1.08 : 1; g.save(); g.translate(0, y); g.scale(M, 1); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = d.boca || '#8c3040'; g.lineWidth = .75;
+    const lin = (...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 4) g.quadraticCurveTo(p[i], p[i + 1], p[i + 2], p[i + 3]); g.stroke(); };
+    const aberta = (f, dente, lin2) => { g.beginPath(); f(); g.closePath(); g.fillStyle = '#7c2036'; g.fill(); g.save(); g.clip(); g.fillStyle = '#f08090'; g.beginPath(); g.ellipse(0, lin2 ?? -6.2, 4.6, 3.6, 0, 0, 7); g.fill(); if (dente) { g.fillStyle = '#fffafa'; g.fillRect(-9, dente[0], 18, dente[1]); } g.restore(); g.lineWidth = .7; g.beginPath(); f(); g.closePath(); g.stroke(); };
+    switch (e.boca) {
+      case 'leve': lin(-3.8, .5, 0, -1.2, 3.8, .5); break; case 'reta': lin(-3, 0, 0, .1, 3, 0); break; case 'canto': lin(-4, .2, 0, -1.3, 4.6, 1.5); break; case 'firme': lin(-4, -.5, 0, .9, 4, -.5); break; case 'triste': lin(-3.6, -1, 0, 1, 3.6, -1); break;
+      case 'sorri': aberta(() => { g.moveTo(-6, 1.6); g.quadraticCurveTo(0, .2, 6, 1.6); g.quadraticCurveTo(4.6, -5.6, 0, -5.8); g.quadraticCurveTo(-4.6, -5.6, -6, 1.6); }, [-.6, 3]); break;
+      case 'riso': aberta(() => { g.moveTo(-7.2, 2.2); g.quadraticCurveTo(0, .4, 7.2, 2.2); g.quadraticCurveTo(6, -7.4, 0, -7.6); g.quadraticCurveTo(-6, -7.4, -7.2, 2.2); }, [-.7, 3.6], -7.4); break;
+      case 'grito': aberta(() => { g.moveTo(-5.4, 2.4); g.quadraticCurveTo(0, 4.4, 5.4, 2.4); g.quadraticCurveTo(7.4, -6.4, 3.6, -7.8); g.quadraticCurveTo(0, -8.6, -3.6, -7.8); g.quadraticCurveTo(-7.4, -6.4, -5.4, 2.4); }, [1.2, 4], -8.4); break;
+      case 'canta': aberta(() => { g.moveTo(-3.8, 1.8); g.quadraticCurveTo(0, 3, 3.8, 1.8); g.quadraticCurveTo(5, -5.4, 0, -6); g.quadraticCurveTo(-5, -5.4, -3.8, 1.8); }, [.9, 3], -6.6); break;
+      case 'o': aberta(() => g.ellipse(0, -1.4, 2.5, 3.2, 0, 0, 7), null, -4.8); break;
+      case 'dor': aberta(() => { g.moveTo(-5.2, 1.4); g.quadraticCurveTo(-2.6, 2.8, 0, 1.6); g.quadraticCurveTo(2.6, .6, 5.2, 1.8); g.quadraticCurveTo(4.4, -3.8, 1.6, -3); g.quadraticCurveTo(-1.4, -2.2, -4, -3.6); g.quadraticCurveTo(-5.4, -2, -5.2, 1.4); }, [-4, 9]); break;
+    } g.restore(); }
+  function pinta(cv, d, ex = 'normal', olha, extra = {}) {
+    const e = EX[ex] || EX.normal, g = cv.getContext('2d'), k = cv.width / 90; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(k, 0, 0, -k, cv.width / 2, cv.height);
+    const cor = (d.rubor ?? .5) * (e.cor || .75) * (e.apaga ? 0 : 1); if (cor) for (const s of [1, -1]) { g.save(); g.translate(s * 23.5, 27.5); g.scale(1, .56); const q = g.createRadialGradient(0, 0, 0, 0, 0, 10); q.addColorStop(0, `rgba(255,92,110,${.62 * cor})`); q.addColorStop(.5, `rgba(255,100,116,${.34 * cor})`); q.addColorStop(1, 'rgba(255,110,120,0)'); g.fillStyle = q; g.fillRect(-11, -11, 22, 22); g.restore(); if ((e.cor || 0) > .9) { g.strokeStyle = 'rgba(232,70,96,.55)'; g.lineWidth = .5; g.lineCap = 'round'; for (let i = -1; i < 2; i++) { g.beginPath(); g.moveTo(s * 23.5 + i * 2.6 + .7, 28.6); g.lineTo(s * 23.5 + i * 2.6 - .7, 26); g.stroke(); } } }
+    g.strokeStyle = d.traco; g.lineWidth = .7; g.lineCap = 'round'; g.beginPath(); g.moveTo(.5, 25.6); g.quadraticCurveTo(-.9, 24.6, -.3, 24); g.stroke();
+    if (d.pinta) { g.fillStyle = '#5a2c34'; g.beginPath(); g.arc(d.pinta[0], d.pinta[1], .55, 0, 7); g.fill(); } if (d.sardas) { g.fillStyle = 'rgba(176,84,60,.5)'; for (const s of [1, -1]) for (const [x, y] of [[17, 29], [20, 30.5], [23, 29], [19, 27], [26, 30.2]]) { g.beginPath(); g.arc(s * x, y, .42, 0, 7); g.fill(); } }
+    if (!extra.semOlho) for (const s of [1, -1]) olho(g, d, e, s, olha); for (const s of [1, -1]) sobr(g, d, e, s); boca(g, d, e);
+    if (d.fita) { g.strokeStyle = '#f4ece0'; g.lineWidth = 3.4; g.lineCap = 'butt'; g.beginPath(); g.moveTo(-4.4, 30.6); g.lineTo(4.4, 31.4); g.stroke(); g.strokeStyle = 'rgba(190,160,140,.8)'; g.lineWidth = .4; g.strokeRect(-1.2, 29.7, 2.4, 2.6); }
+    if (e.agua) { g.fillStyle = 'rgba(170,220,255,.9)'; for (const s of [1, -1]) { g.beginPath(); g.ellipse(s * 21, 31, .9, 1.7, 0, 0, 7); g.fill(); } }
+    if (d.oculos) { g.strokeStyle = d.oculos; g.lineWidth = 1; for (const s of [1, -1]) { g.beginPath(); g.roundRect(s * 17.6 - 10.8, 31, 21.6, 17, 7); g.stroke(); g.fillStyle = 'rgba(200,230,255,.12)'; g.fill(); } g.beginPath(); g.moveTo(-6.8, 42); g.quadraticCurveTo(0, 44.4, 6.8, 42); g.stroke(); }
+  }
+  return { pinta, EX: Object.keys(EX), mis };
+})();

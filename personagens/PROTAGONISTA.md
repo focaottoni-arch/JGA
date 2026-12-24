@@ -14,6 +14,7 @@ Para Claude e GPT: leiam esta ficha antes de criar um jogo com ela.
 | [Jogo Surpresa 5](../jogos/claude/jogo-surpresa-5/) | Yumi | azul-escuro |
 | [Jogo Surpresa 6](../jogos/claude/jogo-surpresa-6/) | surpresa | surpresa |
 | [Jogo Surpresa 7](../jogos/claude/jogo-surpresa-7/) | surpresa | surpresa |
+| [Jogo Surpresa 8](../jogos/claude/jogo-surpresa-8/) | surpresa | surpresa |
 
 ## Como ela é
 
