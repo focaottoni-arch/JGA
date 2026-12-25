@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Cristal Sem Fim</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:"Jersey 10";src:url(fonte/jersey-10-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Pixelify Sans";font-weight:400;src:url(fonte/pixelify-sans-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Pixelify Sans";font-weight:700;src:url(fonte/pixelify-sans-latin-700-normal.woff2) format("woff2");font-display:block}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0a14;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;outline:0}
+#cod{position:fixed;left:50%;top:22%;transform:translateX(-50%);display:none;gap:8px;z-index:2}
+#cod input,#cod button{font:24px "Jersey 10",sans-serif;height:48px;border:3px solid #170a28;border-radius:0;padding:0 12px}
+#cod input{width:180px;text-transform:uppercase;background:#fff8e8;color:#241238}#cod button{background:#4cb86c;color:#fff}#cod button+button{background:#7c7494}
+</style></head>
+<body>
+<canvas id="c" role="application" aria-label="Cristal Sem Fim, jogo de tocar no cristal e montar um time"></canvas>
+<form id="cod"><input id="codt" maxlength="16" autocomplete="off" aria-label="Código" placeholder="CÓDIGO"><button>Usar</button><button type="button" id="codx">Fechar</button></form>
+<script src="js/regras.js"></script><script src="js/base.js"></script><script src="js/som.js"></script><script src="js/tela.js"></script>
+</body></html>

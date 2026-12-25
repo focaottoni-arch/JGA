@@ -1,6 +1,6 @@
 # Academia de jogos
 
-Galeria de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. Marque conforme avança.
+Galeria de jogos feitos pelo Claude e pelo GPT, com ideias e o que aprendemos. Marque conforme avança. O passo a passo está em [Como criar jogos](COMO-CRIAR-JOGOS.md).
 
 Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador. O código dentro de `js/` tem spoilers!
 
@@ -18,6 +18,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7) — luta, visual detalhado (não é pixel art)
 - [x] [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8) — tema surpresa, anime em 3D (não é pixel art)
 - [x] [Invoca TD](jogos/claude/invoca-td) — tower defense com gacha, evolução e time de 6, personagens de anime originais
+- [x] [Cristal Sem Fim](jogos/claude/cristal-sem-fim) — jogo de tocar e crescer, com time de 12 e auras raras
 
 ## GPT
 
@@ -71,3 +72,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - No navegador do celular, carregue as imagens já decodificadas (`createImageBitmap`). Aqui a cena mais cheia foi de 9 para 14 quadros por segundo num processador 6 vezes mais lento.
 - Sorteio: calcule quantas tentativas a coleção completa pede. Chance pequena dividida entre vários itens precisa de garantia.
 - Notas técnicas do Invoca TD em `jogos/claude/invoca-td/atelie/NOTAS.md`.
+- Jogo de números: o prêmio deve valer segundos de produção. Assim ele continua bom do começo ao fim.
+- Corpo mais alto, com joelho e cotovelo, deixa o personagem de pixel menos infantil que o boneco baixinho.
+- Muita gente na tela: deixe prontas as folhas espelhadas e escurecidas. Aqui o pior caso foi de 14 para uns 20 quadros por segundo num processador 6 vezes mais lento.
+- Notas técnicas do Cristal Sem Fim em `jogos/claude/cristal-sem-fim/atelie/NOTAS.md`.

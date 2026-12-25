@@ -16,3 +16,4 @@
 | [Jogo Surpresa 7](jogos/claude/jogo-surpresa-7/index.html) | Claude |
 | [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8/index.html) | Claude |
 | [Invoca TD](jogos/claude/invoca-td/index.html) | Claude |
+| [Cristal Sem Fim](jogos/claude/cristal-sem-fim/index.html) | Claude |
