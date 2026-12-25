@@ -20,7 +20,7 @@ function reforcos() { for (const u of J.un) { u.bd = 1; u.bv = 1; u.blu = 0; u.b
 let LEVE = 0; const fxLim = () => J.fx.length < (LEVE ? 90 : 240), fxP = (x, y, vx, vy, c, v = .5, r = 2, g = 60) => { if (fxLim() && !(LEVE && Math.random() < .5)) J.fx.push({ t: 'p', x, y, vx, vy, c, v, m: v, r, g }); }, fxAnel = (x, y, r, c, v = .35) => { if (fxLim()) J.fx.push({ t: 'a', x, y, r, c, v, m: v }); }, fxTx = (x, y, s, c, v = .8, z = 15) => { if (fxLim()) J.fx.push({ t: 't', x, y, s, c, v, m: v, z }); }, fxE = o => { if (fxLim()) { o.m = o.v; J.fx.push(o); } }, estilha = (x, y, c, n = 6) => { for (let i = 0; i < n; i++) { const a = rnd(0, TAU), s = rnd(25, 90); fxP(x, y, Math.cos(a) * s, Math.sin(a) * s - 25, c, rnd(.25, .5), 2, 160); } };
 const CORB = { gota0: '#3c7054', gota1: '#86602c', gota2: '#86344c', gota3: '#345c8c', gota4: '#984424', gota5: '#5c3c98', ligeiro: '#4c4458', casca: '#8c7c68', duplo: '#5c4478', sumido: '#8cb8ff', maezona: '#5c3444', curador: '#7cffb0', guarda: '#6c7488', pedra: '#ff8c3c', mago: '#8cb4ff', inflado: '#8c8454', morcego: '#7c3448', rei: '#3c7c5c', siri: '#4c6068', tanque: '#6c6a76', ieti: '#8cecff', lava: '#ff8c2c', nada: '#8c3cff' };
 // ---- ondas ----
-const orca = r => (46 + 14 * r) * Math.pow(r > 30 ? 1.13 : 1.122, r - 1), pesoMundo = r => { const h = MUN[J.w].h; return (1 + (h - 1) * Math.min(1, .4 + r / 20)) * (J.dif === 1 ? 1 : J.D.h); }, bolsa = r => 105 + 17 * r;
+const orca = q => { const r = Math.min(q, 1000); return (46 + 14 * r) * Math.pow(r > 30 ? 1.13 : 1.122, r - 1); }, pesoMundo = r => { const h = MUN[J.w].h; return (1 + (h - 1) * Math.min(1, .4 + r / 20)) * (J.dif === 1 ? 1 : J.D.h); }, bolsa = r => 105 + 17 * r;
 function onda(r) {
   const R = semente(J.w * 7919 + r * 104729 + J.dif * 31 + 5), B = orca(r), M = pesoMundo(r), q = [], L = BIO.filter(k => ENTRA[k] <= r + J.w * 1.6 + J.dif), novo = L.slice(-6), nc = J.cams.length; let t = 0, dg = bolsa(r); const chefe = r === J.fim && !J.inf || (J.inf && r % 10 === 0);
   const grupos = r === 1 ? [['gota0', 1]] : r === 2 ? [['gota0', .5], ['gota1', .5]] : (() => { const g = [], n = r < 6 ? 2 : r < 14 ? 3 : 4; let sob = 1; for (let i = 0; i < n; i++) { const f = i === n - 1 ? sob : sob * (.3 + R() * .3); sob -= f; const src = i % 2 || r % 5 === 0 ? novo : L; let k = src[Math.floor(R() * src.length)]; if (BI[k].h > B * f * 1.5) k = L.filter(z => BI[z].h <= B * f)[0] || 'gota0'; g.push([k, f]); } return g; })();
@@ -116,7 +116,8 @@ function passivas() {
 // ---- passo ----
 function passo() {
   const dt = DT; J.t += dt; if ((J.pk = (J.pk || 0) - dt) <= 0) { J.pk = .25; passivas(); } if (J.furia > 0) J.furia -= dt; if (J.treme > 0) J.treme -= dt * 2; if (J.flash > 0) J.flash -= dt; if (J.aviso && (J.aviso.v -= dt) <= 0) J.aviso = null;
-  if (J.est === 'luta') { if (!(J.eter > 0)) J.tr += dt; while (J.fila.length && J.fila[0].t <= J.tr) { const f = J.fila.shift(); nasce(f.k, f.m, f.c, 0, f.g, f.boss); } if (!J.fila.length && !J.bi.length) fimRodada(); } else if (J.est === 'calma' && J.rod > 0 && S.op.auto) { J.esp -= dt; if (J.esp <= 0) comecaRodada(); }
+  if (J.inf && S.op.auto && J.est === 'luta' && (J.pd = (J.pd || 0) - dt) <= 0) { J.pd = .5; if (J.bi.length > 7 || J.bi.some(e => e.boss)) for (const u of J.un) if (u.s.hab && u.hcd <= 0) { poder(u); break; } }
+  if (J.est === 'luta') { if (!(J.eter > 0)) J.tr += dt; while (J.fila.length && J.fila[0].t <= J.tr) { const f = J.fila.shift(); nasce(f.k, f.m, f.c, 0, f.g, f.boss); } if (!J.fila.length && !J.bi.length) fimRodada(); else if (S.op.auto && S.op.skip && (J.inf || J.rod < J.fim) && J.tr > 6 && J.bi.length < 45) { const L = J.fila.map(f => ({ ...f, t: Math.max(0, f.t - J.tr) })); fimRodada(); comecaRodada(); J.fila = J.fila.concat(L).sort((a, b) => a.t - b.t); } } else if (J.est === 'calma' && J.rod > 0 && S.op.auto) { J.esp -= dt; if (J.esp <= 0) comecaRodada(); }
   // grudes
   for (const e of J.bi) {
     if (e.bat > 0) e.bat -= dt; if (e.pulo > 0 && !(e.pa > 0)) e.pulo -= dt; if (e.casco > 0) e.casco -= dt; if (e.qT > 0) { e.qT -= dt; e.qk = (e.qk || 0) + dt; if (e.qk > .3) { e.qk = 0; fxP(e.x + rnd(-5, 5), e.y - 8, 0, -30, e.qu && e.qu.u.k === 'abismo' ? '#ff8cd0' : '#ff8c3c', .35, 3, 0); fere(e, e.q * .3, 'fogo', e.qu, { q: 1 }); if (e.h <= 0) continue; } }
@@ -124,7 +125,7 @@ function passo() {
     if (e.leT > 0 && (e.leT -= dt) <= 0) e.le = 0; if (e.gelo > 0) e.gelo -= dt; let v = e.b.s * (1 - e.le); if (e.st > 0) { e.st -= dt; v = 0; } if (e.casco > 0) v *= .3; e.s += v * dt; e.an += dt * (.5 + v / 30); noCam(e.cam, e.s, PT); if (Math.abs(PT.x - e.x) > .05) e.dir = PT.x > e.x ? 1 : -1; e.x = PT.x; e.y = PT.y + e.off;
     if (e.k === 'curador') { e.hab -= dt; if (e.hab <= 0) { e.hab = 1.6; fxAnel(e.x, e.y - 6, 40, '#8cffb0', .5); for (const q of J.bi) if (q !== e && q.h > 0 && !q.boss && dist(q.x, q.y, e.x, e.y) < 44) q.h = Math.min(q.hm, q.h + q.hm * .12); } }
     if (e.boss) chefeAge(e, dt);
-    if (e.s >= e.cam.len) { e.fora = 1; e.h = 0; if (!S.ch.vida) J.vidas -= Math.min(J.vidas, e.boss ? 100 : e.b.vd); J.treme = .5; fxTx(cl(e.x, 40 + (800 - VW) / 2, 760 - (800 - VW) / 2), e.y - 20, '-' + Math.min(99, e.b.vd), '#ff5c6c', .9, 20); som('dano'); if (J.vidas <= 0) { J.est = 'perdeu'; J.tf = 0; return; } }
+    if (e.s >= e.cam.len) { e.fora = 1; e.h = 0; if (!S.ch.vida) J.vidas -= Math.min(J.vidas, e.boss ? 100 : e.b.vd); J.treme = .5; fxTx(cl(e.x, 40 + (800 - VW) / 2, 760 - (800 - VW) / 2), e.y - 20, '-' + Math.min(99, e.b.vd), '#ff5c6c', .9, 20); som('dano'); if (J.vidas <= 0) { if (J.inf) { voltaInf(); return; } J.est = 'perdeu'; J.tf = 0; return; } }
   }
   J.bi = J.bi.filter(e => !e.fora && e.h > 0);
   // personagens
@@ -180,7 +181,12 @@ function chao(dt) {
   }
   J.ch = J.ch.filter(c => c.vi > 0 && J.un.includes(c.u));
 }
+function voltaInf() {  // infinito não acaba: vidas cheias e volta à primeira rodada dele, com time e dinheiro
+  J.bi = []; J.pr = []; J.ch = []; J.fila = []; J.tropa = []; J.eter = 0; J.vidas = J.D.vd; J.rod = J.infIni; J.est = 'calma'; J.esp = 1; J.voltas = (J.voltas || 0) + 1; Som.musica(MUN[J.w].mus); salva();
+}
+function pagaInf() { const P = J.pago, w = J.w, g = 3 + w, o = Math.round(45 * (1 + w * .3)), k = ++P.n % 4 ? 0 : 1; P.gemas += g; P.ouro += o; P.nuc += k; S.gemas += g; S.ouro += o; S.nuc += k; if (J.rod > (S.inf[w] || 0)) { S.inf[w] = J.rod; J.rec = 1; } }
 function fimRodada() {
+  if (J.inf) pagaInf();
   J.est = 'calma'; J.esp = 1; S.st.rod++; ganha(70 + J.rod * 8); J.pr = J.pr.filter(p => p.t !== 'esq'); let tot = 70 + J.rod * 8;
   for (const u of J.un) if (u.s.g) { let g = Math.round(u.s.g * rnd(.92, 1.08)); if (u.u.sorte && Math.random() < .22) { g *= 3; fxTx(u.x, u.y - 54, 'SORTE!', '#ffe45c', 1.6, 20); som('sorte'); } if (u.id === 'cofre') { const teto = u.s.g * 8; u.cofre = Math.min(teto, u.cofre * (1 + u.s.ju) + g); fxTx(u.x, u.y - 40, 'cofre $' + Math.floor(u.cofre), '#ffd0dc', 1.4); if (S.op.auto && u.cofre >= teto * .98) saca(u); } else { ganha(g); tot += g; fxTx(u.x, u.y - 40, '+$' + g, '#8cffb0', 1.4, 18); for (let i = 0; i < 6; i++) fxP(u.x + rnd(-8, 8), u.y - 20, rnd(-20, 20), rnd(-70, -30), '#ffd84c', .7, 3, 160); } }
   som('fimrod'); if (J.rod >= J.fim && !J.inf) { J.est = 'ganhou'; J.tf = 0; } salva();

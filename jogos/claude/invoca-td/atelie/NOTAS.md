@@ -24,3 +24,6 @@
 - Entrada de cada Secreto: `js/entradas.js`, uma função por personagem que recebe o tempo em segundos. Secreto novo precisa da sua em `ENTRADA`.
 - `ORD` é a linha da folha de desenhos: personagem novo vai sempre no fim. A tela usa `FILA`, a mesma lista por raridade.
 - Doença que pula de inimigo em inimigo explode o dano contra fila cheia: cada pulo perde um pouco de força.
+- Velocidade 100x: até 100 passos por quadro, com limite de 20 ms por quadro. Se o celular não der conta, roda no máximo que ele aguenta. Som de luta, tremor e clarão ficam desligados nela, senão a tela vira pisca-pisca.
+- Infinito não acaba (`voltaInf`): sem vidas, volta à primeira rodada dele com time e dinheiro. O prêmio cai a cada rodada (`pagaInf`), não no fim.
+- Skip: a onda nova entra por cima do que falta da atual depois de 6 s. A última rodada da fase e o mapa muito cheio seguram o Skip.

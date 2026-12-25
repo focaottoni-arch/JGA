@@ -1,6 +1,6 @@
 // Som sintetizado. Mestre <- música (com eco) / efeitos, com limitador no fim.
 const Som = (() => {
-  let ac, mestre, bm, bs, eco, ruido, mudo = false, modo = null, n = 0, prox = 0;
+  let ac, mestre, bm, bs, eco, ruido, mudo = false, quieto = 0, modo = null, n = 0, prox = 0;
   const hz = m => 440 * 2 ** ((m - 69) / 12);
   function acordar() {
     if (!ac) {
@@ -30,7 +30,7 @@ const Som = (() => {
     portal: t => { nota(bs, 'sawtooth', 80, t, 1.3, .24, { f2: 640, at: .5, lp: 1800 }); chi(bs, t, 1.3, .16, 300, 'bandpass', 5000); arp(t + .2, [57, 61, 64, 69, 73, 76, 81, 85], .13, 'triangle', .14, .7); }, carta: (t, k) => arp(t, [69, 73, 76].map(m => m + Math.round((k - 1) * 10)), .05, 'triangle', .22, .3), raro: t => { nota(bs, 'sine', 90, t, .9, .5, { f2: 40 }); arp(t, [69, 73, 76, 81, 85, 88, 93], .06, 'square', .11, .9); }, evolui: t => { nota(bs, 'sawtooth', 70, t, 1.6, .28, { f2: 1200, at: .9, lp: 3000 }); arp(t + 1.2, [62, 69, 74, 78, 81, 86, 90, 93], .07, 'square', .12, 1.2); }, vitoria: t => arp(t, [69, 69, 69, 73, 76, 73, 76, 81], .13, 'square', .13, .4), derrota: t => arp(t, [64, 62, 60, 55], .24, 'triangle', .22, .6),
   };
   const ult = {};
-  function toca(q, k = 1) { if (!ac || !S.op.sfx || mudo) return; const t = ac.currentTime; if (ult[q] && t - ult[q] < .035) return; ult[q] = t; FX[q](t, k * rnd(.96, 1.04)); }
+  function toca(q, k = 1) { if (!ac || !S.op.sfx || mudo || quieto) return; const t = ac.currentTime; if (ult[q] && t - ult[q] < .035) return; ult[q] = t; FX[q](t, k * rnd(.96, 1.04)); }
   // Músicas: r tom, ac acordes por compasso, m melodia (grau da escala em cada meio tempo), bat bateria.
   const MUS = {
     menu: { bpm: 116, r: 62, ac: [0, 9, 5, 7, 0, 4, 5, 7], m: '4.6.7...|6.4.2...|3.5.7.5.|4.......|4.6.7.8.|9.7.6.4.|5.4.3.1.|2...4...', bat: 2 }, fase1: { bpm: 134, r: 60, ac: [0, 7, 9, 5, 0, 7, 5, 7], m: '2.4.7.4.|6...4...|5.4.2.4.|3.......|2.4.7.9.|8...6...|7.5.3.5.|6...4...', bat: 2 }, fase2: { bpm: 142, r: 65, ac: [0, 0, 5, 7, 0, 9, 5, 7], m: '4.4.5.4.|2...0...|3.5.7.5.|6...4...|7.7.8.7.|5...4...|3.4.5.7.|8.......', bat: 2 },
@@ -45,6 +45,6 @@ const Som = (() => {
     if (m.bat) { if (k % (m.bat > 1 ? 4 : 8) === 0 || (m.bat === 3 && k === 3)) nota(bm, 'sine', 130, t, .16, .6, { f2: 40 }); if (k % 8 === 4 || (m.bat > 1 && k % 4 === 2)) { chi(bm, t, .13, m.bat > 1 ? .22 : .1, 2400, 'bandpass'); } chi(bm, t, .03, m.bat > 1 ? .07 : .035, 7000, 'highpass'); if (c % 8 === 7 && k > 4 && m.bat > 1) nota(bm, 'sine', 260 - k * 24, t, .14, .4, { f2: 80 }); } return p;
   }
   document.addEventListener('visibilitychange', volumes);
-  return { acordar, volumes, toca, musica(m) { if (modo === m) return; modo = m; n = 0; if (ac) prox = ac.currentTime + .1; }, mudo() { mudo = !mudo; volumes(); }, get estaMudo() { return mudo; } };
+  return { calado(q) { quieto = q; }, acordar, volumes, toca, musica(m) { if (modo === m) return; modo = m; n = 0; if (ac) prox = ac.currentTime + .1; }, mudo() { mudo = !mudo; volumes(); }, get estaMudo() { return mudo; } };
 })();
 const som = (n, k) => Som.toca(n, k);
