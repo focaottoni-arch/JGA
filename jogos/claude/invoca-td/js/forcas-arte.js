@@ -20,6 +20,7 @@ function atras2(g, u, x, y, t, poe, q) {
 }
 // na frente do personagem
 function frente(g, u, x, y, t) {
+  turmaUn(g, u, x, y, t);
   const A = u.a[0], B = u.a[1];
   if (u.id === 'caos') { if (!J.ch.some(c => c.t === 'mola' && c.u === u && c.T >= 0)) spr(g, 'caixinha', 0, 0, 40, 36, x + u.dir * 13, y + 2, 22, 33); }
   else if (u.id === 'breu') {

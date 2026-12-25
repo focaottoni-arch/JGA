@@ -302,3 +302,5 @@ if __name__ == '__main__':
 # Os cinco com ficha própria moram cada um no seu arquivo, junto com os poderes
 import cronos, vitral, parque, porcelana, fornalha
 G.update(chronos=cronos.chronos, razek=vitral.razek, caos=parque.capitao, breu=porcelana.general, pavio=fornalha.pavio)
+import turma
+G.update(turma.G5)

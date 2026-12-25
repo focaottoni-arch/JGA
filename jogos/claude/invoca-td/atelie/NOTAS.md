@@ -20,3 +20,7 @@
 - Traços: lista `TRA` (`js/dados.js`), com `w` somando 100. Bônus fixo vai em `calcula`; o que depende da partida vai em `passivas()`, `fere()` e `morre()` (`js/jogo.js`).
 - Traço marcado no Index (`S.tm`) trava em quem tirar. `sol` guarda que a pessoa destravou de propósito.
 - Garantia de Secreto (`GAR5`): sem ela, juntar os seis pedia umas 2.900 invocações. Com ela, a metade das simulações fechou em até 860.
+- Turma da 1.4 (Brígida, Corvino, Isolda, Mirra, Valete): regras em `js/turma.js`, desenho em `js/turma-arte.js`, arte em `turma.py`.
+- Entrada de cada Secreto: `js/entradas.js`, uma função por personagem que recebe o tempo em segundos. Secreto novo precisa da sua em `ENTRADA`.
+- `ORD` é a linha da folha de desenhos: personagem novo vai sempre no fim. A tela usa `FILA`, a mesma lista por raridade.
+- Doença que pula de inimigo em inimigo explode o dano contra fila cheia: cada pulo perde um pouco de força.

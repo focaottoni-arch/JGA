@@ -14,7 +14,7 @@ function melhora(u, c) { if (podeUp(u, c) !== 'ok') return false; const p = prec
 const venda = u => Math.floor(u.gasto * .75) + Math.floor(u.cofre);
 function vende(u) { ganha(venda(u)); J.un.splice(J.un.indexOf(u), 1); reforcos(); fxAnel(u.x, u.y, 16, '#8cffb0'); som('moeda'); }
 function ganha(v) { J.grana += v; J.ganhou += v; S.st.grana += v; }
-function reforcos() { for (const u of J.un) { u.bd = 1; u.bv = 1; u.blu = 0; } for (const h of J.un) if (h.s.bu) for (const u of J.un) if (u !== h && dist(u.x, u.y, h.x, h.y) <= h.s.al) { u.bd = Math.max(u.bd, 1 + h.s.bu); u.bv = Math.max(u.bv, 1 + h.s.bu * .7); if (h.s.lu) u.blu = 1; } }
+function reforcos() { for (const u of J.un) { u.bd = 1; u.bv = 1; u.blu = 0; u.barm = 0; } for (const h of J.un) if (h.s.bu) for (const u of J.un) if (u !== h && dist(u.x, u.y, h.x, h.y) <= h.s.al) { u.bd = Math.max(u.bd, 1 + h.s.bu); u.bv = Math.max(u.bv, 1 + h.s.bu * .7); if (h.s.lu) u.blu = 1; if (h.id === 'brigida') u.barm = h.a[0] > 1 ? 2 : 1; } }
 // ---- efeitos visuais (só dados) ----
 // LEVE liga sozinho quando o aparelho não dá conta (telas.js) e corta efeitos
 let LEVE = 0; const fxLim = () => J.fx.length < (LEVE ? 90 : 240), fxP = (x, y, vx, vy, c, v = .5, r = 2, g = 60) => { if (fxLim() && !(LEVE && Math.random() < .5)) J.fx.push({ t: 'p', x, y, vx, vy, c, v, m: v, r, g }); }, fxAnel = (x, y, r, c, v = .35) => { if (fxLim()) J.fx.push({ t: 'a', x, y, r, c, v, m: v }); }, fxTx = (x, y, s, c, v = .8, z = 15) => { if (fxLim()) J.fx.push({ t: 't', x, y, s, c, v, m: v, z }); }, fxE = o => { if (fxLim()) { o.m = o.v; J.fx.push(o); } }, estilha = (x, y, c, n = 6) => { for (let i = 0; i < n; i++) { const a = rnd(0, TAU), s = rnd(25, 90); fxP(x, y, Math.cos(a) * s, Math.sin(a) * s - 25, c, rnd(.25, .5), 2, 160); } };
@@ -35,7 +35,7 @@ function nasce(k, m, c, s, g, boss) { const b = BI[k], h = boss ? m : b.h * m, e
 const CHEFAO = { caos: 2.4, pavio: 1.9 };  // dano a mais em chefe
 function fere(e, d, tp, u, o = {}) {
   if (e.h <= 0 || e.casco > 0) { if (e.casco > 0) som('escudo'); return; } const s = u ? u.s : null; if (e.esc > 0 && !o.q) { e.esc--; e.bat = .1; som('escudo'); if (!e.esc) { estilha(e.x, e.y - 8, '#d8a84c', 8); if (Math.random() < .3) fxTx(e.x, e.y - 24, 'quebrou!', '#ffe08c'); } return; }
-  if (u && !o.q) d *= u.bd * (u.pb || 1); if (e.b.arm === tp && !(s && s.bl) && !o.bl) { d *= s && s.bp ? .7 : .35; if (!o.q && Math.random() < .3) som('escudo'); } if (e.boss && s) { if (s.boss) d *= 1.2; d *= CHEFAO[u.id] || 1; if (s.tr === 'cacador') d *= 1.6; } let cr = 0;  // chefe não voa com a mola: leva o tranco inteiro
+  if (u && !o.q) d *= u.bd * (u.pb || 1); if (e.b.arm === tp && !(s && s.bl) && !o.bl) { d *= s && (s.bp || u.barm > 1) ? .7 : .35; if (!o.q && Math.random() < .3) som('escudo'); } if (e.boss && s) { if (s.boss) d *= 1.2; d *= CHEFAO[u.id] || 1; if (s.tr === 'cacador') d *= 1.6; } let cr = 0;  // chefe não voa com a mola: leva o tranco inteiro
   if (s && s.cr && !o.q && Math.random() < s.cr) { d *= 2.5; cr = 1; }
   if (u && u.col > 0 && !o.q) { e.marca = (e.marca || 0) + d; e.nm = Math.min(6, (e.nm || 0) + 1); e.bat = .06; return; }
   if (s && s.tr === 'executor' && !e.boss && e.h > d && e.h - d < e.hm * .12) { d = e.h; fxE({ t: 'k', x: e.x, y: e.y - 8, a: .7, c: '#ff5c6c', v: .2 }); }
@@ -48,7 +48,7 @@ const gela = (e, t, im = 2.5) => { if (e.h <= 0) return; if (e.boss) return lent
 const area2 = (x, y, r, f) => { for (const e of [...J.bi]) if (e.h > 0 && dist(e.x, e.y - 6, x, y) < r + e.r * .8) f(e); };
 const lento = (e, l, t) => { l *= e.boss ? .45 : 1; if (l >= e.le || e.leT <= 0) { e.le = l; } e.leT = Math.max(e.leT, t); };
 function morre(e, u) {
-  if (u && u.s.tr === 'vampiro') u.vt = Math.min(100, (u.vt || 0) + 1); e.fora = 1; caiu(e); J.estourou++; S.st.grude++; const c = CORB[e.k] || '#ffd84c'; let g = e.g;
+  if (u && u.s.tr === 'vampiro') u.vt = Math.min(100, (u.vt || 0) + 1); e.fora = 1; caiu(e); if (e.praga) contagia(e); J.estourou++; S.st.grude++; const c = CORB[e.k] || '#ffd84c'; let g = e.g;
   const filhos = e.k === 'duplo' ? [2, 'gota2'] : e.k === 'maezona' ? [6, 'gota3'] : e.k === 'inflado' ? [3, 'morcego'] : null; if (filhos) { g *= .6; for (let i = 0; i < filhos[0]; i++) nasce(filhos[1], e.m * .8, e.c, Math.max(0, e.s - i * 9 + 6), e.g * .4 / filhos[0]); }
   ganha(g); if (e.boss) { S.st.chefe++; J.treme = 1; som('chefao'); for (let i = 0; i < 5; i++) fxE({ t: 'x', x: e.x + rnd(-30, 30), y: e.y - 30 + rnd(-26, 26), r: rnd(20, 40), c: '#ffb84c', v: .3 + i * .12 }); estilha(e.x, e.y - 30, c, 30); fxTx(e.x, e.y - 60, '+$' + Math.round(g), '#8cffb0', 1.4, 20); Som.musica(MUN[J.w].mus); } else { estilha(e.x, e.y - 8, c, e.r > 10 ? 12 : 5); fxE({ t: 'e', x: e.x, y: e.y - 8, r: e.r + 5, c, v: .16 }); som('estoura', .8 + 6 / (e.r + 2)); }
 }
@@ -137,7 +137,7 @@ function passo() {
     if (k === 'esqueleto' && J.pr.filter(p => p.t === 'esq' && p.u === u).length > 14) { u.cd = .3; continue; }
     if (L) u.dir = L[0].x >= u.x ? 1 : -1; if (ATQ[k](u, L) === false) { u.cd = .3; continue; } u.cd = u.s.v; if (u.s.tr === 'eco' && !u.eco && Math.random() < .2) { u.eco = 1; u.cd = Math.min(.18, u.s.v); fxTx(u.x, u.y - 42, 'eco!', '#ffe45c', .6, 15); } else u.eco = 0; u.an = Math.min(.3, u.s.v * .8);
   }
-  projeteis(dt); chao(dt); forcas(dt);
+  projeteis(dt); chao(dt); forcas(dt); turma(dt);
   for (const f of J.fx) { f.v -= dt; if (f.t === 'p') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt; } else if (f.t === 't') f.y -= 18 * dt; } J.fx = J.fx.filter(f => f.v > 0);
 }
 function chefeAge(e, dt) {
