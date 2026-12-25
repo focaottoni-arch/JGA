@@ -65,4 +65,8 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Robô que joga a campanha inteira, com sorteio e níveis, acha becos sem saída. Aqui um time só de lendários não tinha dinheiro para começar.
 - Gere o desenho do mapa e o caminho dos inimigos do mesmo dado.
 - Personagem de galeria pública é sempre original: nome, visual e poder próprios.
+- Para deixar o visual menos infantil, corte cores: poucas por personagem, tons sóbrios e um só brilho de destaque.
+- Personagem novo no sorteio espalha as cópias e atrasa a evolução. Rode a campanha inteira de novo depois de adicionar.
+- Personagem que depende de derrotar inimigos fica sem força contra um chefe sozinho. Faça o chefe dar o recurso enquanto apanha.
+- No navegador do celular, carregue as imagens já decodificadas (`createImageBitmap`). Aqui a cena mais cheia foi de 9 para 14 quadros por segundo num processador 6 vezes mais lento.
 - Notas técnicas do Invoca TD em `jogos/claude/invoca-td/atelie/NOTAS.md`.

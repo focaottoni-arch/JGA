@@ -299,3 +299,6 @@ if __name__ == '__main__':
         for e in (0, 1):
             for i in range(5): s = Chibi(i, dict(cacau='#b87850', ossa='#f0e8f4', nulo='#c8a8d8', sol=PELE3).get(n, PELE)); G[n](s, e); L.append(s.fim())
     F = folha(L, 10, '/tmp/claude-0/s/517855248896/scratchpad/t9/h.png', 56, 56); im = Image.fromarray(F); z = int(sys.argv[2]) if len(sys.argv) > 2 else 3; bg = Image.new('RGBA', im.size, '#6cae5c'); bg.alpha_composite(im); bg.resize((im.width * z, im.height * z), 0).save('/tmp/claude-0/s/517855248896/scratchpad/t9/hz.png')
+# Os cinco com ficha própria moram cada um no seu arquivo, junto com os poderes
+import cronos, vitral, parque, porcelana, fornalha
+G.update(chronos=cronos.chronos, razek=vitral.razek, caos=parque.capitao, breu=porcelana.general, pavio=fornalha.pavio)

@@ -65,3 +65,13 @@ def folha(L, col, arq, w=48, h=48):
     n = (len(L) + col - 1) // col; F = np.zeros((n * h, col * w, 4), np.uint8)
     for i, im in enumerate(L): y, x = divmod(i, col); F[y * h:y * h + h, x * w:x * w + w] = im
     Image.fromarray(F).save(arq, optimize=True); return F
+
+def encolhe(m, z, w=None, h=None, ax=0, ay=0):  # reduz mantendo cores chapadas: cada ponto usa a cor mais comum da região
+    H, W = m.shape[:2]; h2, w2 = round(H * z), round(W * z); o = np.zeros((h2, w2, 4), np.uint8)
+    for y in range(h2):
+        for x in range(w2):
+            b = m[int(y / z):max(int(y / z) + 1, int(math.ceil((y + 1) / z))), int(x / z):max(int(x / z) + 1, int(math.ceil((x + 1) / z)))].reshape(-1, 4); v = b[b[:, 3] > 150]
+            if len(v) * 2 >= len(b): c, n = np.unique(v, axis=0, return_counts=True); o[y, x] = c[n.argmax()]
+            elif len(b): o[y, x] = b[b[:, 3].argsort()[len(b) // 2]]
+    if w is None: return o
+    f = np.zeros((h, w, 4), np.uint8); f[ay:ay + h2, ax:ax + w2] = o; return f
