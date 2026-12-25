@@ -17,3 +17,6 @@
 - Chefe nunca congela, só fica lento, para não travar para sempre.
 - Peso na tela: carregue as imagens com `createImageBitmap` (já decodificadas). `LEVE` liga sozinho quando o quadro passa de 27 ms e corta partículas e o filtro cinza.
 - Visual: poucas cores por personagem, tons sóbrios e um só brilho de destaque. Muitas cores juntas deixam o boneco com cara de infantil.
+- Traços: lista `TRA` (`js/dados.js`), com `w` somando 100. Bônus fixo vai em `calcula`; o que depende da partida vai em `passivas()`, `fere()` e `morre()` (`js/jogo.js`).
+- Traço marcado no Index (`S.tm`) trava em quem tirar. `sol` guarda que a pessoa destravou de propósito.
+- Garantia de Secreto (`GAR5`): sem ela, juntar os seis pedia umas 2.900 invocações. Com ela, a metade das simulações fechou em até 860.

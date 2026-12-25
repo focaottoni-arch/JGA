@@ -69,4 +69,5 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Personagem novo no sorteio espalha as cópias e atrasa a evolução. Rode a campanha inteira de novo depois de adicionar.
 - Personagem que depende de derrotar inimigos fica sem força contra um chefe sozinho. Faça o chefe dar o recurso enquanto apanha.
 - No navegador do celular, carregue as imagens já decodificadas (`createImageBitmap`). Aqui a cena mais cheia foi de 9 para 14 quadros por segundo num processador 6 vezes mais lento.
+- Sorteio: calcule quantas tentativas a coleção completa pede. Chance pequena dividida entre vários itens precisa de garantia.
 - Notas técnicas do Invoca TD em `jogos/claude/invoca-td/atelie/NOTAS.md`.
