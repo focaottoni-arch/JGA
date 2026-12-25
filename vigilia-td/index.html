@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101324">
+<title>Surpresa GPT</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/dados.js"></script>
+<script defer src="js/motor.js"></script>
+<script defer src="js/arte.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<main>
+<section id="capa" aria-labelledby="surpresa">
+ <div class="capa-centro"><div class="selo" aria-hidden="true">?</div><h1 id="surpresa">Surpresa GPT</h1><button class="ouro" id="abrir">Jogar <span aria-hidden="true">▸</span></button></div>
+ <button id="notas-entrada" class="aba-notas">Anotações</button>
+</section>
+<section id="lobby" hidden>
+ <header class="lobby-topo"><div class="logo"><span>DEFESA ANIME</span><h1>Vigília <em>TD</em></h1></div><div class="ficha"><span class="gema">◆</span> <b id="fichas-lobby">10</b><span>fichas</span></div></header>
+ <div class="lobby-corpo">
+  <section class="campanha" aria-label="Mapas">
+   <div class="mapa-titulo"><h2>Mapas</h2><span>15 ondas por mapa</span></div><div id="mapas"></div>
+  </section>
+  <nav class="atalhos" aria-label="Coleção"><button id="index-abrir"><strong>Index</strong><small id="colecao-tamanho"></small></button><button id="portal-abrir"><strong>Invocar</strong><small>Portal da Vigília</small></button><button id="notas-lobby">Anotações</button></nav>
+ </div>
+</section>
+<section id="partida" hidden>
+ <header class="hud">
+  <div class="base" title="Vida da base"><span aria-hidden="true">♥</span> <b id="vida"></b></div>
+  <div class="caixa" title="Moedas da partida"><span aria-hidden="true">$</span> <b id="moedas"></b></div>
+  <div class="onda"><b id="onda"></b><span id="proxima"></span></div>
+  <nav aria-label="Controles de partida"><button id="auto" aria-pressed="false">Auto off</button><button id="velocidade">1×</button><button id="pausa">Pausa</button></nav>
+ </header>
+ <div id="palco">
+  <canvas id="mapa" width="900" height="460" aria-label="Mapa da partida. Escolha uma unidade na barra, toque num lugar livre e confirme."></canvas>
+  <div id="anuncio" aria-live="polite" hidden></div>
+  <aside id="painel" aria-label="Unidade selecionada" hidden></aside>
+  <div id="fim" hidden><div class="resultado"><h2 id="fim-titulo"></h2><p id="fim-texto"></p><button class="ouro" id="fim-voltar">Voltar aos mapas</button><button id="repetir">Jogar de novo</button></div></div>
+ </div>
+ <footer class="barra">
+  <div id="time" aria-label="Time equipado"></div>
+  <div class="acao-mapa"><button id="cancelar" hidden>Cancelar</button><button id="confirmar" class="ouro" hidden>Posicionar</button><button id="partir" class="ouro">Iniciar onda</button></div>
+ </footer>
+</section>
+</main>
+<dialog id="index" aria-labelledby="index-titulo">
+ <header><div><h2 id="index-titulo">Index</h2><p id="index-resumo"></p></div><button data-fecha="index" aria-label="Fechar Index">×</button></header>
+ <div class="filtros"><label>Buscar <input id="busca" placeholder="Personagem" autocomplete="off"></label><label><input id="so-colecao" type="checkbox"> Adquiridos</label></div>
+ <div id="grade"></div>
+</dialog>
+<dialog id="ficha" aria-labelledby="ficha-titulo">
+ <header><h2 id="ficha-titulo"></h2><button data-fecha="ficha" aria-label="Fechar ficha">×</button></header>
+ <div id="ficha-corpo"></div>
+</dialog>
+<dialog id="portal" aria-labelledby="portal-titulo">
+ <header><div><h2 id="portal-titulo">Portal da Vigília</h2><p id="saldo-portal"></p></div><button data-fecha="portal" aria-label="Fechar portal">×</button></header>
+ <div class="portal-arte" aria-hidden="true"><i></i><i></i><i></i><span>◆</span></div>
+ <p id="garantia"></p>
+ <div class="invocar"><button class="ouro" id="um">Invocar 1</button><button id="cinco">Invocar 5</button></div>
+ <details><summary>Chances base</summary><p>Raro 54% · Épico 29% · Lendário 14% · Mítico 3%. A garantia pode mudar o resultado. As fichas vêm dos recordes de onda e vitórias.</p></details>
+ <div id="sorteados" aria-live="polite"></div>
+</dialog>
+<dialog id="menu" aria-labelledby="menu-titulo">
+ <header><h2 id="menu-titulo">Pausa</h2><button data-fecha="menu" aria-label="Fechar pausa">×</button></header>
+ <div class="menu-controles"><button class="ouro" data-fecha="menu">Continuar</button><button id="som" aria-pressed="false">Som off</button><button id="sair">Voltar aos mapas</button></div>
+</dialog>
+<dialog id="notas" aria-labelledby="notas-titulo">
+ <header><h2 id="notas-titulo">Anotações</h2><button data-fecha="notas" aria-label="Fechar anotações">×</button></header><p>Criação · GPT</p>
+ <p>Sasuke e Itachi aparecem como personagens de fã, com arte e ataques desenhados para esta versão.</p>
+</dialog>
+</body>
+</html>

@@ -6,6 +6,7 @@
 | [Surpresa GPT 01](surpresa-gpt-01/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/surpresa-gpt-01/Surpresa-GPT-01.apk) |
 | [Surpresa GPT 02](surpresa-gpt-02/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/surpresa-gpt-02/Surpresa-GPT-02.apk) |
 | [Surpresa GPT 03](surpresa-gpt-03/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/surpresa-gpt-03/Surpresa-GPT-03.apk) |
+| [Vigília TD](vigilia-td/) | [APK](https://raw.githubusercontent.com/focaottoni-arch/JGA/main/vigilia-td/Vigilia-TD.apk) |
 | [Jogo Surpresa 1](jogos/claude/jogo-surpresa-1/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-1/jogo-surpresa.apk) |
 | [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-2/jogo-surpresa-2.apk) |
 | [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-3/jogo-surpresa-3.apk) |

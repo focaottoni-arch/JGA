@@ -7,6 +7,7 @@
 | [Surpresa GPT 01](surpresa-gpt-01/ANOTACOES.md) | GPT |
 | [Surpresa GPT 02](surpresa-gpt-02/ANOTACOES.md) | GPT |
 | [Surpresa GPT 03](surpresa-gpt-03/ANOTACOES.md) | GPT |
+| [Vigília TD](vigilia-td/ANOTACOES.md) | GPT |
 | [Jogo Surpresa 1](jogos/claude/jogo-surpresa-1/index.html) | Claude |
 | [Jogo Surpresa 2](jogos/claude/jogo-surpresa-2/index.html) | Claude |
 | [Jogo Surpresa 3](jogos/claude/jogo-surpresa-3/index.html) | Claude |
