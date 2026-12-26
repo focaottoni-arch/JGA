@@ -1,7 +1,7 @@
 // EP 04 — Marcas do Passado (em desenvolvimento): o foco passa para o detetive Michael Aurora.
 // Limites do autor: só as três cenas iniciais. O detetive não descobre quem é o 17, a CCA nem de onde vem a marca, e o fim do capítulo não está decidido.
 const F4 = { ...Object.fromEntries(BU6.map((e, i) => [e, { n: 'bustos6', r: 'bustos6r', b: i * 8, fb: i * 39, tr: i * 8 + 5, g: {}, d: e.startsWith('l17') ? 1 : -1 }])), pol: { n: 'policia', r: 'policia2', b: 0, fb: 0, g: { abre: 1, aponta: 5 }, d: 1 }, per: { n: 'policia', r: 'policia2', b: 16, fb: 39, tr: 29, g: { abre: 1, aponta: 5 }, d: 1 } };
-[[BU7, 'bustos7'], [BU8, 'bustos8']].forEach(([l, n]) => l.forEach((e, i) => { F4[e] = { n, r: n + 'r', b: i * 8, fb: i * 39, tr: i * 8 + 5, g: {}, d: ['bra', 'bras', 'brad', 'brb'].includes(e) || e[0] === 'l' && e !== 'lid' ? 1 : -1 }; }));
+[[BU7, 'bustos7'], [BU8, 'bustos8'], [BU9, 'bustos9']].forEach(([l, n]) => l.forEach((e, i) => { F4[e] = { n, r: n + 'r', b: i * 8, fb: i * 39, tr: i * 8 + 5, g: {}, d: ['bra', 'bras', 'brad', 'brb', 'bcc', 'bccx', 'bcm', 'bcmx'].includes(e) || e[0] === 'l' && e !== 'lid' ? 1 : -1 }; }));
 const pessoa = (nome, o) => gente(0, { nome, lx: 0, ly: 0, f: F4[nome], ...o });
 // ---- retrato animado na caixa de fala (o detetive e a polícia não têm folha de retratos parados) ----
 const VIVO = {}; function retratoVivo(e, p, x, y, t) {

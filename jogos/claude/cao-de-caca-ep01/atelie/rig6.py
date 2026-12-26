@@ -61,6 +61,8 @@ def cabeca(s, x, y, sp, vis, ro, ex):  # vis: 'b' frente, 'c' costas, 'l' lado (
         if g('oculos'):
             if vis == 'b': s.lin(P([(-R + .2, -.6), (R - .4, -.6)]), 1, '#101018', linha=0); [s.pol(P([(a, -1.4), (a + 4.8, -1.4), (a + 4.2, 1.9), (a + .8, 1.9)]), '#12121a', linha=0) for a in (-5.4, .7)]; [px(a, -.6, '#8894b0') for a in (-4, 2)]
             else: s.lin(P([(-3.4, -.6), (R, -.6)]), 1, '#101018', linha=0); s.pol(P([(1.6, -1.4), (6.8, -1.4), (6.2, 1.9), (2.2, 1.9)]), '#12121a', linha=0); px(3, -.6, '#8894b0')
+        if g('mask'):  # máscara de pano cobrindo do nariz ao queixo (Brayan da CCA, EP 09)
+            k = g('mask'); s.pol(P([(-R + .1, 1.6), (-3, 2), (0, 1.5), (3, 2), (R - .1, 1.6), (R - 1.4, 5.2), (2.6, R + .3), (-2.6, R + .3), (-R + 1.4, 5.2)] if vis == 'b' else [(-2, 1.6), (2, 2.2), (R + .2, 1.5), (R + .2, 3.4), (R - 1.4, 6), (2, R + .3), (-1.4, 5)]), k, linha=0); s.lin(P([(-3.4, 4), (0, 4.6), (3.4, 4)] if vis == 'b' else [(0, 4), (5, 4.2)]), .8, cla(k, .16), linha=0)
         if g('suor'): px(-4.4 if vis == 'b' else 0, -3, '#a8d8f0')
     if not h:  # careca
         [px(a, b, '#ffffff' if a > -3 else cla(pl, .5)) for a, b in ((-2, -5), (-3, -4.4), (-1.4, -5))]; return
@@ -86,6 +88,14 @@ def cabeca(s, x, y, sp, vis, ro, ex):  # vis: 'b' frente, 'c' costas, 'l' lado (
     [px(i, -5.2, cla(h, .3)) for i in ((-3, -2, -1) if vis != 'c' else (-2, -1))]
     if tp == 'crespo': [px(a, b, cla(h, .34) if k % 2 else esc(h, .5)) for k, (a, b) in enumerate(((-4, -5), (0, -7), (3, -6), (-2, -7), (4, -4), (1, -5)))]
     if g('faixa'): s.lin(P([(-R, -3), (R, -3)]), 1.6, g('faixa'), linha=0)
+_cab0 = cabeca
+def cabeca(s, x, y, sp, vis, ro, ex):
+    _cab0(s, x, y, sp, vis, ro, ex); k = sp.get('bone')
+    if not k: return
+    R = 6.7 * sp.get('zc', 1); m = -1 if vis == 'e' else 1; c, n = cs(ro), sn(ro); P = lambda l: [(x + a * m * c - b * n, y + a * m * n + b * c) for a, b in l]
+    if vis == 'b': s.pol(P([(-R - .4, -2.2), (-R + .2, -5.6), (-3, -R - 1.6), (3, -R - 1.6), (R - .2, -5.6), (R + .4, -2.2), (0, -3)]), k); s.lin(P([(-4.6, -2.2), (0, -1.7), (4.6, -2.2)]), 1.8, esc(k, .4), linha=0)
+    elif vis == 'c': s.pol(P([(-R - .4, -1.4), (-R + .2, -5.6), (-3, -R - 1.6), (3, -R - 1.6), (R - .2, -5.6), (R + .4, -1.4)]), k)
+    else: s.pol(P([(-R - .4, -1.6), (-R + .4, -5.6), (-3, -R - 1.6), (3, -R - 1.4), (R - .4, -5), (R, -2.6)]), k); s.lin(P([(3, -2.6), (R + 3, -2)]), 1.8, esc(k, .4), linha=0)
 VIS = {'b': 90, 'c': 270, 'l': 0}
 def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
     s = Des(w, h); s.lim = 104; g = sp.get; z = g('z', 1.); J = pontos(p, z, g('alt', 0)); th = VIS[L] + p.get('yw', 0); ct, st = cs(th), sn(th)
@@ -108,7 +118,7 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             if g('pulso'): [s.lin([md(m, h_, .62 + .13 * i), md(m, h_, .66 + .13 * i)], 3.7, k_, linha=0) for i, k_ in enumerate(g('pulso'))]
             if g('gaze'): s.lin([md(m, h_, .5), xy(h_)], 3.5 * z, g('gaze'), linha=0); s.lin([md(m, h_, .7), md(m, h_, .74)], 3.6 * z, esc(g('gaze'), .3), linha=0)
             if g('punho'): s.lin([md(m, h_, .8), md(m, h_, .86)], 3.4 * z, g('punho'), linha=0)
-        add(prof(o, m, h_) + (.6 if prof(h_) > prof('t') else -.6), braco); add(prof(h_) + (1.2 if prof(h_) > prof('t') else -.5), lambda h_=h_: s.eli(*xy(h_), *((4.1 * z, 3.9 * z) if g('luva') else (2.3 * z, 2.3 * z)), g('luva') or g('gaze') or pl))
+        add(prof(o, m, h_) + (.6 if prof(h_) > prof('t') else -.6), braco); add(prof(h_) + (1.2 if prof(h_) > prof('t') else -.5), lambda h_=h_: s.eli(*xy(h_), *((4.1 * z, 3.9 * z) if g('luva') else (2.3 * z, 2.3 * z)), g('luva') or g('luv9') or g('gaze') or pl))
     def tronco():
         X = lambda k, r: (*xy(k), r); T = [X('od', 2.3 * z), X('oe', 2.3 * z)]; b = [X('qd', 2.4 * z), X('qe', 2.4 * z)]; s.pol(casco(T + b), c); u = lambda f, l, k: pr(J['q'] + (J['t'] - J['q']) * k + (lambda r: V_(f * cs(p.get('tw', 0)) - l * sn(p.get('tw', 0)), f * sn(p.get('tw', 0)) + l * cs(p.get('tw', 0)), 0))(None))[:2]; fr = st > .3 or abs(st) < .7; de = st < -.7
         if c == pl and not de:  # peito e abdômen
@@ -125,6 +135,13 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             if not de and abs(st) > .7: s.pol([u(3, -1.7, 1.0), u(3, 1.7, 1.0), u(3, 0, .6)], pl, linha=0); s.lin([u(3, -2.4, 1.02), u(3, .5, .44), u(3, 1.4, .14)], 1.6, k, linha=0); s.lin([u(3, 2.4, 1.02), u(3, .2, .56)], 1.6, k, linha=0)
             elif not de: s.lin([u(1, 0, 1.04), u(3.4, 0, .7), u(3, 0, .16)], 1.6, k, linha=0)
             else: s.lin([u(-3, -3, 1.0), u(-3, 3, 1.0)], 1.4, k, linha=0)
+        if g('col9'):  # colete de agente: placa, bolsos, alças e identificação nas costas
+            k = g('col9'); k2 = cla(k, .16); f_ = 3 * z; w_ = 4.6 * z
+            if abs(st) > .7:
+                m = -1 if de else 1; s.pol([u(m * f_, -w_ + 1, 1.0), u(m * f_, -2, .92), u(m * f_, 2, .92), u(m * f_, w_ - 1, 1.0), u(m * f_, w_, .6), u(m * f_, w_ - .6, .08), u(m * f_, -w_ + .6, .08), u(m * f_, -w_, .6)], k, linha=0)
+                if de: q = u(m * f_, 0, .66); s.lin([(q[0] - 3, q[1]), (q[0] + 3, q[1])], 2.6, '#b8bcc8', linha=0); [s.px(q[0] + a, q[1], '#20222c') for a in (-3, -1, 1, 3)]; s.lin([u(m * f_, -3.4, .24), u(m * f_, 3.4, .24)], 1, esc(k, .4), linha=0)
+                else: [s.pol([u(f_, a - 1.3, .4), u(f_, a + 1.3, .4), u(f_, a + 1.3, .1), u(f_, a - 1.3, .1)], k2, linha=0) for a in (-2.9, 0, 2.9)]; q = u(f_, 2.4, .72); s.lin([(q[0] - 1, q[1]), (q[0] + 1.6, q[1])], 1.6, '#b8bcc8', linha=0); s.px(*u(f_, -2.6, .72), '#c03850')
+            else: s.pol([u(-3 * z, 0, .98), u(1, 0, 1.0), u(3.4 * z, 0, .86), u(3.6 * z, 0, .1), u(-3.2 * z, 0, .1)], k, linha=0); s.pol([u(.6, 0, .42), u(3.4, 0, .42), u(3.4, 0, .12), u(.6, 0, .12)], k2, linha=0); s.px(*u(2, 0, .74), '#b8bcc8'); s.px(*u(3, 0, .74), '#b8bcc8')
         if g('capa'): pass
         s.pol(casco([X('qd', 2.7 * z), X('qe', 2.7 * z)]), pn if not g('aba') else c, linha=0)
         if g('aba'): s.pol(casco([X('qd', 2.9 * z), X('qe', 2.9 * z), (*md('qd', 'jd', .34), 2.7 * z), (*md('qe', 'je', .34), 2.7 * z)]), c, linha=0)
@@ -139,6 +156,15 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             elif st > .7: [s.pol([(q[0] + m * 9, a[1] - 1), (q[0] + m * 2.4, a[1] - 3), (q[0] + m * 3.4, q[1]), (q[0] + m * 4.6, y0), (q[0] + m * 10, y0)], k) for m in (-1, 1)]; [s.lin([(q[0] + m * 2.6, a[1] - 2), (q[0] + m * 3.6, q[1]), (q[0] + m * 4.8, y0 - 1)], 1.3, g('capa2'), linha=0) for m in (-1, 1)]
             else: s.pol([(a[0] - 6, a[1]), (a[0] + 1, a[1] - 2), (q[0] + 2.4, q[1]), (q[0] + 3, y0), (q[0] - 8 - r, y0)], k); s.lin([(a[0] + 1.4, a[1] - 1), (q[0] + 2.4, q[1]), (q[0] + 3, y0 - 1)], 1.3, g('capa2'), linha=0)
         add(99 if st > .7 else (50 if st < -.7 else 3), capa)
+    rf = p.get('rif', 'c') if g('fuzil') else 0
+    if rf and rf != '0':  # fuzil fictício: nas mãos ou atravessado nas costas
+        if rf == 'm': v = J['me'] - J['md']; n_ = np.linalg.norm(v); v = v / max(n_, .1); a3, b3, m3 = J['md'] - v * 6.4, J['md'] + v * 18, J['md'] + v * 2
+        else: e_ = J['t'] - J['q']; tw_ = p.get('tw', 0); r_ = lambda f, l: V_(f * cs(tw_) - l * sn(tw_), f * sn(tw_) + l * cs(tw_), 0); a3, b3 = J['q'] + r_(-4.4, 5) + e_ * .1, J['t'] + r_(-4.4, -4.6) + e_ * .34; v = (b3 - a3) / np.linalg.norm(b3 - a3); m3 = a3 + v * 7
+        pa, pb, pm_ = pr(a3), pr(b3), pr(m3); k = g('fuzil')
+        def arma():
+            L_ = lambda i, j, e, c_, **q: s.lin([tuple(pa[t] + (pb[t] - pa[t]) * i for t in (0, 1)), tuple(pa[t] + (pb[t] - pa[t]) * j for t in (0, 1))], e, c_, **q); L_(0, 1, 1.5, k); L_(0, .22, 3.4, k); L_(.2, .7, 3, cla(k, .12)); L_(.34, .56, 1, '#c03850', linha=0)
+            if rf == 'm': s.lin([(pm_[0], pm_[1] + 1), (pm_[0] + (pa[0] - pb[0]) * .05, pm_[1] + 4)], 1.8, k)
+        add((max(prof('md'), prof('me')) + .9) if rf == 'm' else (pa[2] + pb[2]) / 2 + (.4 if st < 0 else -.4), arma)
     # cabeça: inclinação na tela e lado que ela mostra
     a, b = xy('t'), xy('k'); ro = math.degrees(math.atan2(b[0] - a[0], a[1] - b[1])) if abs(b[0] - a[0]) + abs(b[1] - a[1]) > 3 else 0; ro *= 1 if p.get('inv') or p.get('pi') or abs(ro) > 40 else .45; t2 = (th + p.get('tw', 0) * .3 + p.get('hy', 0)) % 360; vis = 'l' if t2 < 45 or t2 > 315 else 'b' if t2 < 135 else 'e' if t2 < 225 else 'c'
     add(prof('k') + (.9 if st > -.3 else .3), lambda: (s.lin([xy('t'), md('t', 'k', .5)], 4 * z, esc(pl, .12), linha=0), cabeca(s, *xy('k'), sp, vis, ro, p.get('exp', 'n')))); [f() for _, _, f in sorted(F, key=lambda q: q[:2])]; return s.fim(cor='#120c18')

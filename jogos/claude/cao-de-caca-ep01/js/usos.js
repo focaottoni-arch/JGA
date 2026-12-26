@@ -51,6 +51,15 @@ const USOS = {
   '8.0': 'objetos objetos2 objetos3 objetos4 oculos6 mao6 gente6 objetos6 lut_l8 gente7 bustos8 bustos8r rua8 barb8 objetos7 fundobarb maquina8 tesoura8',
   '8.1': 'objetos objetos2 objetos3 objetos4 gente6 objetos6 lut_l8 homens8 bustos8 bustos8r rua8 beco8 objetos7 fundodia fundobeco',
   '8.2': 'objetos objetos2 objetos3 objetos4 objetos6 lut_l8 beco8 objetos7',
-  '8.3': 'objetos objetos2 objetos3 objetos4 objetos6 lut_l8 homens8 bustos8 bustos8r beco8 objetos7 fundobeco'
+  '8.3': 'objetos objetos2 objetos3 objetos4 objetos6 lut_l8 homens8 bustos8 bustos8r beco8 objetos7 fundobeco',
+  '9.0': 'objetos objetos2 objetos3 objetos4 gente6 objetos6 lut_bra lut_l8 bustos7 bustos7r bustos8 bustos8r objetos7 praca9 objetos9 fundopraca',
+  '9.1': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9g bustos9 bustos9r ilha9 objetos9 fundomar9',
+  '9.2': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9g ilha9h bustos9 bustos9r ilha9 objetos9 fundoilha9',
+  '9.3': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9g ilha9h bustos9 bustos9r ilha9 galp9 objetos9',
+  '9.4': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9g ilha9h bustos9 bustos9r adm9 objetos9 fundoarq9',
+  '9.5': 'objetos galpao bonecos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9h bustos9 bustos9r adm9 objetos9 fundoarq9',
+  '9.6': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9g ilha9h bustos9 bustos9r ilha9 objetos9 fundoilha9',
+  '9.7': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc bustos9 bustos9r objetos9 fundomar9',
+  '9.8': 'objetos objetos2 objetos3 objetos4 gente6 objetos6 lut_bra lut_l8 bustos7 bustos7r bustos8 bustos8r objetos7 praca9 objetos9 fundopraca'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');

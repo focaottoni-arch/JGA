@@ -2,7 +2,7 @@
 // Limites do autor: ninguém morre; não se revela se "Brayan" é o nome verdadeiro; ele e o 17 não se falam nem se enfrentam aqui; o 17 não percebe que foi visto.
 // Inventado e provisório: as falas fora do roteiro, a cara do Líder e dos integrantes, as lojas da rua e as conversas dos figurantes.
 // ---- peças ----
-const dupla7 = (fundo, a, b, dur, k = 1.95, o = {}) => plano(fundo, [[b, .7, k, k + .1, 138], [a, .28, k + .1, k + .22, 140]], { dur, fq: .42, ...o }), so7 = (fundo, q, k0, k1, dur, o = {}) => plano(fundo, [[q, o.x ?? .5, k0, k1, o.cab ?? 150]], { dur, fq: .42, ...o });
+const dupla7 = (fundo, a, b, dur, k = 1.95, o = {}) => (b.esp = 1, plano(fundo, [[b, .7, k, k + .1, 138], [a, .28, k + .1, k + .22, 140]], { dur, fq: .42, ...o })), so7 = (fundo, q, k0, k1, dur, o = {}) => plano(fundo, [[q, o.x ?? .5, k0, k1, o.cab ?? 150]], { dur, fq: .42, ...o });
 const anda7 = (a, x, y, v = 50, L7 = ['wp0', 'wp1', 'wp2', 'wp3']) => { const q = passos(a, x, y, v), i = q.ini, f = q.fim, p = q.p; q.ini = () => { i && i(); a.rot = [L7, 7]; }; q.p = dt => { const r = p(dt); if (r) { a.rot = null; a.an = 'bo'; } return r; }; q.fim = () => { f(); a.rot = null; a.an = 'bo'; }; return q; };  // Brayan anda de mãos no bolso
 const balao7 = (a, s, c = '#e8dcc8', d = 1.8) => fx('num', { x: a.x, y: a.y, z: 56, d, s, t2: 17, c });
 const chutaBrayan = (p, s) => { cena.pB = [p, tempo + s]; };

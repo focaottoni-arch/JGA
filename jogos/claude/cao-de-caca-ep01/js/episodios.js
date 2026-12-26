@@ -11,6 +11,7 @@ const EPISODIOS = [
   { n: 6, titulo: 'O PREÇO DA INFORMAÇÃO', dev: 1, caps: ['O quarto', 'Novas informações', 'O bar', 'A arena', 'Martelo', 'Vértice', 'Mandinga', 'Titã', 'Imperador', 'A pergunta'], cenas: () => [oQuarto, novasInfo, oBar, aArena, vsMartelo, vsVertice, vsMandinga, vsTita, vsImperador, aPergunta] },
   { n: 7, titulo: 'O OUTRO LADO DA MOEDA', cont: 1, caps: ['A reunião', 'As ruas da cidade', 'O bêbado', 'Confusão no bar', 'O inconveniente', 'O ringue', 'Ligando os pontos', 'Encerramento'], cenas: () => [aReuniao, asRuas, oBebado, confusao, vsBebado, oRingue, ligandoPontos, fimBrayan] },
   { n: 8, titulo: 'UMA NOVA APARÊNCIA', dev: 1, caps: ['A barbearia', 'Os oito homens', 'O confronto', 'Não me sigam'], semFita: [2], cenas: () => [aBarbearia, osOito, oConfronto, naoMeSigam] },
+  { n: 9, titulo: 'O PROJETO DE ELIMINAÇÃO', dev: 1, caps: ['O banco', 'Mar aberto', 'A praia', 'Os galpões', 'O administrativo', 'A lista', 'A saída da ilha', 'A escolha', 'O começo do jogo'], cenas: () => [oBanco, marAberto, aPraia, osGalpoes, oAdministrativo, aLista, saidaIlha, aEscolha, comecoDoJogo] },
 ];
 const EP = () => EPISODIOS[REVER ? REVER.ep : S.ep] || EPISODIOS[0], doisN = n => String(n).padStart(2, '0'), epFeito = n => !!(S.eps[n] && S.eps[n].ok);
 // S.pos = cena atual (igual ao total de cenas quando o episódio acabou), S.max = cena mais longe já aberta

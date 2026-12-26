@@ -1,4 +1,4 @@
-# Notas do ateliê — Cão de Caça, EPs 01 a 08 (tem spoiler)
+# Notas do ateliê — Cão de Caça, EPs 01 a 09 (tem spoiler)
 
 Jogo de história em pixel, visto de cima em 3/4: anda nas quatro direções e ainda dá para ver rosto e corpo.
 
@@ -103,3 +103,12 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Medido no navegador do computador, passando pelos EPs 01 a 06: ao abrir, de 374 para 110 MB; no pico, de 515 para 375 MB.
 - `Principal.java`: se o Android derrubar a tela do jogo, ela é refeita no mesmo capítulo (`#volta`); se cair duas vezes em 90 s, volta no modo leve (`#leve`). `montar.sh` usa uma classe de mentira só para compilar; ela não vai no APK.
 - Armadilha: teste com relógio manual chama `quadro` direto e não percebe se o jogo deixou de dar a partida sozinho. Sempre rodar também um teste em tempo real.
+
+## EP 09 — O Projeto de Eliminação (em desenvolvimento, versão 1.9)
+- Cenas em `js/ep09.js`; motor da ilha em `js/ilha9.js`; mapas, objetos e bonecos em `js/dados10.js` (gerados por `atelie/ep09.py`, `lutadores9.py` e `bustos9.py`).
+- `MODO 'ilha'` = exploração (barco, nado, furtividade). Se um guarda dá o alarme, os que estão perto viram inimigos de `luta.js` e o MODO vira `'luta'`; depois volta. Quem cai fica desmaiado, ninguém morre.
+- Terreno em `MP.ilha9.t`: células de 20 px, 0 fundo, 1 raso, 2 terra.
+- O uniforme preto do Brayan (`bcc`, `bcm` sem máscara) só existe neste flashback. No presente ele é o `bra` de sempre.
+- Fatos do autor: os sentimentos não foram o motivo da saída; só #02-7 e #17-7 são "perfeitos"; os dois também estão na lista e o motivo é segredo; o 17 não acredita; ninguém luta no banco.
+- Inventado e provisório: 21 nomes na lista, as anotações sobre os integrantes, os guardas, o arquivista, o sorvete e as falas.
+- `q.esp = 1` espelha um busto: em `dupla7`, quem está à direita sempre olha para a esquerda.
