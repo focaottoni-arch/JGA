@@ -51,7 +51,7 @@ function passoCaca(dt) {
   // 17: segue o próprio caminho e regula a distância; nunca foge da tela para sempre
   const d = hyp(F.x - j.x, F.y - j.y), near = Math.min(135, MW * K.perto), far = Math.min(P5S(q.bg) ? 120 : 215, MW * K.longe); q.d = d; fantasma(q, F, d < near ? 226 : d < far ? 158 : d < far + 80 ? 114 : 84, dt);
   for (const a of q.quem) if (a.an === 'id' && Math.abs(F.x - a.x) < 70 && Math.abs(F.y - a.y) < 60) { a.an = 'hu'; a.d = F.x > a.x ? 2 : 3; fx('num', { x: a.x, y: a.y, z: 54, d: .8, s: '!' }); som('nao', .5); }
-  const pr = K.pr(j), f = K.falas[q.fi]; if (f && pr > f[0]) { q.fi++; q.fala = { e: f[1], s: f[2], t: 0 }; som('radio'); if (S.op.voz) Voz.diz({ e: f[1], s: f[2] }); } const c = K.cp[q.cp + 1]; if (c && pr > K.pr({ x: c[0], y: c[1] })) { q.cp++; }
+  const pr = K.pr(j), f = K.falas[q.fi]; if (f && pr > f[0]) { q.fi++; q.fala = { e: f[1], s: f[2], t: 0 }; som('radio'); } const c = K.cp[q.cp + 1]; if (c && pr > K.pr({ x: c[0], y: c[1] })) { q.cp++; }
   if (!F.foi || !q.fim) q.vis = cl(q.vis + (d > far + 70 ? -dt / [18, 10, 6.5][S.op.dif] : dt / 2.5), S.ch.vida ? .3 : 0, 1);
   const m = P5S(q.bg) ? .5 : .42, lx = MW * .23, ly = MH * .2, kk = F.foi ? 0 : m; Object.assign(cena.cam, { v: 6, az: 1, ax: j.x + cl((F.x - j.x) * kk, -lx, lx), ay: j.y + 8 + cl((F.y - j.y) * kk, -ly, ly) });
   return q.vis <= 0;

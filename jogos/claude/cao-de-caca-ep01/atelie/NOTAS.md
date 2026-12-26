@@ -1,4 +1,4 @@
-# Notas do ateliê — Cão de Caça, EPs 01 a 03 (tem spoiler)
+# Notas do ateliê — Cão de Caça, EPs 01 a 08 (tem spoiler)
 
 Jogo de história em pixel, visto de cima em 3/4: anda nas quatro direções e ainda dá para ver rosto e corpo.
 
@@ -33,11 +33,11 @@ O documento do autor não define nomes, falas exatas nem os ataques do chefe. O 
 - Escuridão do bunker: uma folha escura com buracos de luz (`breu`). Só as luzes que aparecem na tela são desenhadas.
 - Armas do EP 03: `pistolas(L)` liga o botão TIRO. São equipamento de fantasia, com mira automática, recarga sozinha e sem sangue. Escudo só abre de perto.
 - Homem careca: `carecaIA` em `js/luta.js`. `e.fase` muda o jeito dele (0 confiante, 1 desesperado, 2 em pânico) e `e.piso` é a vida em que a luta para e a cena entra.
-- Vozes: `js/voz.js` lê as falas com a voz do próprio celular, com um tom para cada personagem. Sem voz em português, ficam legenda e bipes.
+- Falas: `js/voz.js` toca um barulhinho por sílaba, com um timbre para cada personagem (tabela `BIP`). O autor não quer leitura por voz de IA. O 17 é o único que nunca varia de nota.
 
 ## Cena "Ao vivo" (fim do EP 03)
 - `js/aovivo.js`: o telejornal, a sala com a TV e as legendas. `atelie/jornal.py` desenha o detetive e a apresentadora; `atelie/jornal_cenas.py`, o estúdio, a fábrica, a viatura e a sala.
-- Cada pessoa é feita de camadas: corpo, cabeça em 3 giros, olhos, sobrancelhas, boca e braços. A boca segue a letra que está sendo escrita, e continua enquanto a voz do celular fala.
+- Cada pessoa é feita de camadas: corpo, cabeça em 3 giros, olhos, sobrancelhas, boca e braços. A boca segue a letra que está sendo escrita.
 - Cortes de câmera ficam em `PLANO`; a cena pede `corte('det', 11)` e a câmera se aproxima sozinha.
 - O detetive se chama Michael Aurora (nome dado pelo autor).
 - Nomes provisórios: canal "Vértice" e fábrica "Leite Luares".
@@ -83,3 +83,23 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Trilhas: `martelo`, `vertice`, `mandinga`, `tita`, `imperador` e `imperador3` (última fase) em `som.js`; o campo `x` tem os instrumentos próprios da música. A ginga do Mandinga segue `Som.fase()`.
 - Inventado e provisório: nome do bar, aparência do Organizador e da balconista, falas fora do roteiro oficial.
 - Não decidido (não inventar): o que o Organizador sabe, onde está o #12-7 e como o episódio termina de verdade.
+
+## EP 07 — O Outro Lado da Moeda (versão 1.8)
+
+- Joga-se só com o Brayan (#12-7), ao mesmo tempo que o EP 06. `js/ep07.js` (cenas), `js/briga7.js` (homens comuns, o Bêbado e os golpes dele), `atelie/ep07.py` e `atelie/lutadores7.py` (imagens).
+- Limites do autor: ninguém morre, sem gore, não revelar se Brayan é o nome verdadeiro, não antecipar o confronto entre os dois. O 17 não percebe que está sendo observado.
+- Inventado aqui, provisório: as falas que não estavam no roteiro, os rostos e as roupas da cúpula, as lojas da rua, os amigos do Bêbado e o golpe do chinelo.
+
+## EP 08 — Uma Nova Aparência (em desenvolvimento, versão 1.8)
+
+- `js/ep08.js`. Ordem obrigatória: barbearia, oito homens, combate, aviso. O autor ainda não quer o final do episódio.
+- O moicano vale daqui para a frente (`l8` sem óculos, `l8o` com óculos). Episódios anteriores e lembranças continuam com o visual antigo.
+- Provisório: o aviso da VÁLVULA antes da barbearia, o barbeiro e os rostos dos oito.
+
+## Memória
+
+- O autor relatou que a 1.7 fechou sozinha uma vez. A causa não foi reproduzida; o suspeito é memória, porque todas as imagens ficavam abertas o tempo todo.
+- `js/base.js` agora abre cada imagem quando o capítulo precisa e fecha as paradas ao passar do limite (120 MB, 80 em aparelho fraco, 48 no modo leve). `js/usos.js` lista as imagens de cada capítulo e deve ser refeito quando um episódio novo entrar.
+- Medido no navegador do computador, passando pelos EPs 01 a 06: ao abrir, de 374 para 110 MB; no pico, de 515 para 375 MB.
+- `Principal.java`: se o Android derrubar a tela do jogo, ela é refeita no mesmo capítulo (`#volta`); se cair duas vezes em 90 s, volta no modo leve (`#leve`). `montar.sh` usa uma classe de mentira só para compilar; ela não vai no APK.
+- Armadilha: teste com relógio manual chama `quadro` direto e não percebe se o jogo deixou de dar a partida sozinho. Sempre rodar também um teste em tempo real.

@@ -14,7 +14,7 @@ BU = {
 ORB = list(BU)
 def corpo6(sp):
     s = novo(); x, y = CX, CY; g = sp.get; k = g('forte', 1); pl = g('pele'); so = esc(pl, .3); F = lambda P: [(x + a * k, y + b) for a, b in P]
-    nu = g('b') == 'nu'; c = pl if nu else {'gi': g('gi'), 'terno': g('c'), 'colete': '#efece6', 'camisa': g('cam')}[g('b')]
+    nu = g('b') == 'nu'; c = pl if nu else {'gi': g('gi'), 'terno': g('c'), 'colete': '#efece6', 'camisa': g('cam'), 'jaqueta': g('c'), 'camiseta': g('c')}[g('b')]
     s.pol(F([(-15, 30), (-27, 39), (-44, 45), (-54, 54), (-59, 76), (-61, H), (61, H), (59, 76), (54, 54), (44, 45), (27, 39), (15, 30)]), c, suave=1); P = (12.6 if g('w') > 19.5 else 9 if g('fem') else 11)
     if nu:
         s.pol([(x - P, y + 14), (x + P, y + 14), (x + P + 2, y + 34), (x + 24 * k, y + 41), (x, y + 48), (x - 24 * k, y + 41), (x - P - 2, y + 34)], pl, base=-.22, linha=0)
@@ -28,6 +28,14 @@ def corpo6(sp):
         if g('b') == 'gi':
             [s.lin([(x + d * 2, y + 48), (x + d * 13, y + 41)], 1.3, so, linha=0) for d in (-1, 1)]; o = g('gola')
             s.pol(F([(14, 31), (22, 35), (6, 80), (-10, H), (-20, H), (-4, 76)]), o); s.pol(F([(-14, 31), (-22, 35), (-4, 84), (4, 92), (8, 80), (-1, 62)]), o); [s.lin(F(q), 1.1, cla(o, .3), linha=0) for q in ([(17, 34), (2, 74), (-13, H)], [(-17, 34), (-1, 78)])]; [s.lin(F([(d * 45, 60), (d * 43, 78), (d * 47, 100)]), 1.3, esc(c, .22), linha=0) for d in (-1, 1)]; [s.lin(F(q), 1.1, esc(c, .16), linha=0) for q in ([(24, 58), (30, 74)], [(-26, 62), (-22, 82)], [(20, 92), (34, 88)])]
+        if g('b') == 'camiseta':  # camiseta amassada
+            s.lin([(x - P - 3, y + 34), (x - 8, y + 44), (x, y + 47.6), (x + 8, y + 44), (x + P + 3, y + 34)], 3.6, esc(c, .2), linha=0); [s.lin(F(q), 1.4, esc(c, k), linha=0) for q, k in (([(-40, 60), (-24, 72), (-30, 84)], .26), ([(-18, 66), (-4, 76), (-10, 90)], .2), ([(30, 58), (16, 70), (24, 80)], .24), ([(38, 78), (22, 90), (28, 104)], .26), ([(-44, 88), (-30, 98)], .2), ([(6, 84), (14, 100)], .18), ([(-46, 56), (-43, 78), (-46, 100)], .32), ([(46, 56), (43, 78), (46, 100)], .32))]; [s.lin(F(q), 1.2, cla(c, .18), linha=0) for q in ([(-36, 57), (-20, 69)], [(28, 62), (18, 74)], [(-8, 80), (-4, 92)])]
+            if g('mancha'): s.eli(x + 15 * k, y + 74, 8, 5.4, esc(c, .26), linha=0, chapado=1); s.eli(x + 20 * k, y + 83, 3, 4, esc(c, .26), linha=0, chapado=1); s.eli(x - 25 * k, y + 92, 5, 3.4, esc(c, .22), linha=0, chapado=1)
+            if g('texto'): s.lin(F([(-19, 78), (19, 78)]), 5, g('texto'), linha=0); s.lin(F([(-12, 86), (12, 86)]), 2.6, g('texto'), linha=0)
+        if g('b') == 'jaqueta':  # jaqueta aberta por cima da camiseta
+            cm = g('cam'); s.pol(F([(-15, 34), (15, 34), (19, 62), (15, H), (-15, H), (-19, 62)]), cm, linha=0); s.pol([(x - P - 1, y + 30), (x + P + 1, y + 30), (x + 7, y + 43), (x, y + 46.4), (x - 7, y + 43)], pl, base=-.2, linha=0); s.lin([(x - P - 1, y + 35), (x - 7, y + 44), (x, y + 47.4), (x + 7, y + 44), (x + P + 1, y + 35)], 2.4, esc(cm, .16), linha=0); [s.lin(F(q), 1.2, esc(cm, .18), linha=0) for q in ([(-10, 60), (-2, 70), (-6, 84)], [(9, 66), (4, 80)])]
+            for d in (-1, 1): s.pol(F([(d * 13, 28), (d * 22, 29), (d * 33, 40), (d * 34, 55), (d * 27, 60), (d * 21, H), (d * 11, H), (d * 15, 66), (d * 12, 46)]), g('lap'), base=.05 if d < 0 else -.08); s.lin(F([(d * 16, 40), (d * 17.4, 64), (d * 14, H)]), 1.5, g('ziper', '#b8a888'), linha=0); [s.lin(F(q), 1.3, esc(c, .3), linha=0) for q in ([(d * 45, 60), (d * 42, 82), (d * 45, H)], [(d * 36, 64), (d * 31, 78)])]; s.lin(F([(d * 40, 50), (d * 52, 58)]), 1.4, cla(c, .3), linha=0)
+            if g('cord'): s.lin([(x - 9, y + 40), (x - 4, y + 54), (x, y + 58), (x + 4, y + 54), (x + 9, y + 40)], 1.3, '#c8ccd4', linha=0); s.ret(x - 2.4, y + 57, 5, 8, '#aab0bc')
         if g('b') in ('terno', 'camisa', 'colete'):
             cm = g('cam', '#efece6'); s.pol(F([(-13, 33), (13, 33), (17, 60), (12, H), (-12, H), (-17, 60)]), cm, linha=0) if g('b') != 'camisa' else None
             if g('b') == 'camisa': s.pol([(x - 8, y + 36), (x + 8, y + 36), (x + 1, y + 66), (x - 1, y + 66)], pl, base=-.18); s.lin([(x, y + 64), (x, H)], 1.6, '#0f0f16', linha=0); [s.eli(x + 2.6, y + 72 + q * 12, 1.4, 1.4, '#5c6078', linha=0) for q in range(4)]; [s.lin(F(q), 1.1, '#2e2f3c', linha=0) for q in ([(26, 56), (22, 80)], [(-28, 58), (-22, 84)], [(-46, 64), (-43, 90)], [(46, 64), (43, 90)])]
@@ -51,6 +59,8 @@ def cabeca6(sp, v):
     s.pol(cab([(-w + .8, -12), (-w * .74, -26), (0, -31), (w * .74, -26), (w - .8, -12), (w, 2), (w - 2.4 - fi, 13), (q, 22.6), (q * .42, 27), (-q * .42, 27), (-q, 22.6), (-w + 2.4 + fi, 13), (-w, 2)], v, D), pl, suave=1); n = x + dx * 7.6
     if g('barba'):
         b = g('barba'); s.pol(cab([(-w + .6, -3), (-w + 4, 8), (-7.4, 11), (0, 9.6), (7.4, 11), (w - 4, 8), (w - .6, -3), (w - .4, 6), (w - 2.4, 15), (q, 24), (q * .42, 28.6), (-q * .42, 28.6), (-q, 24), (-w + 2.4, 15), (-w + .4, 6)], v, D), b, suave=0, linha=0); s.pol([(x + f - 6.4, y + 13), (x + f + 6.4, y + 13), (x + f + 5, y + 19.4), (x + f - 5, y + 19.4)], pl, linha=0, suave=1); [s.lin([(x + f * .8 + a, y + 21), (x + f * .7 + a * .9, y + 25)], .9, cla(b, .18), linha=0) for a in (-9, -4, 1, 6, 10)]
+    if g('desa'): [s.lin([(x + f * .8 + a, y + 20), (x + f * .7 + a * 1.14 + (1.6 if i % 2 else -1), y + 28 + (i % 3) * 1.8)], [2.8, .9], g('barba') if i % 2 else cla(g('barba'), .16), linha=0) for i, a in enumerate((-13, -9.6, -6, -2, 2, 5.4, 9, 12.6))]; [s.lin([(x + f * .7 + d * (w - 3), y + 4 + q * 5), (x + f * .7 + d * (w + 1.6), y + 7 + q * 5)], [2.2, .8], g('barba'), linha=0) for d in (-1, 1) for q in (0, 1, 2)]
+    if g('corado'): [s.eli(x + f + d * 10, y + 7.4, 4.2, 2.4, '#cc7c6a', linha=0, chapado=1) for d in (-1, 1)]; s.eli(x + dx * 7.6, y + 8, 2.8, 2.2, '#d0705e', linha=0, chapado=1)
     if g('cava'): s.pol([(x + f * .8 - 5, y + 20.6), (x + f * .8 + 5, y + 20.6), (x + f * .7 + 3, y + 28), (x + f * .7 - 3, y + 28)], g('cava'), suave=1, linha=0); s.lin([(x + f - 6.4, y + 11.4), (x + f, y + 10.4), (x + f + 6.4, y + 11.4)], 1.9, g('cava'), linha=0)
     if not g('fem'): s.lin([(n - D * 1.6, y - 1), (n - D * 3, y + 6)], 1, so, linha=0)
     z = 2.6 if g('fem') or g('fino') or g('frio') else 3.8 if g('orl') else 3.3; s.pol([(n - z, y + 8.6), (n, y + 5), (n + z, y + 8.6), (n, y + 10)], cla(pl, .12), linha=0, suave=1); s.px(n - z * .6, y + 9.2, esc(pl, .5)); s.px(n + z * .6, y + 9.2, esc(pl, .5))
@@ -60,6 +70,13 @@ def cabeca6(sp, v):
     c = g('cab'); e = x + f * .4
     if not c: s.eli(e - D * -5, y - 22, 5, 3.2, cla(pl, .34), linha=0, chapado=1); s.eli(e + D * 6, y - 23, 2, 1.4, '#ffffff', linha=0, chapado=1)
     if c == 'curto': s.pol(T([(-w - .6, 1), (-w - 2.4, -12), (-w + 1, -26), (-9, -35), (4, -37), (15, -32), (w + 1.6, -22), (w + 1.6, -8), (w + .4, 1), (w - 2.6, -8)]) + [(e + 12, y - 17), (e + 5, y - 19.4), (e, y - 17.6), (e - 7, y - 19.6), (e - 13, y - 16.4)] + T([(-w + 2.6, -7)]), h, suave=0); [s.lin([(e + a, y - 33 + abs(a) * .3), (e + a * 1.24, y - 21)], 1.2, hc if i % 2 else esc(h, .3), linha=0) for i, a in enumerate((-13, -8, -3, 2, 7, 12))]
+    if c == 'solto':
+        s.pol(T([(-w - .4, 1), (-w - 2.4, -11), (-w - 4, -21), (-w + .4, -28), (-13, -39), (-6, -36.6), (1, -42.4), (7, -37.4), (15, -38), (w, -29), (w + 4, -20.4), (w + 2.2, -9), (w + .2, 1), (w - 2.8, -8)]) + [(e + 13, y - 18), (e + 11, y - 9.6), (e + 6.6, y - 19), (e + 2, y - 9), (e - 1.6, y - 18), (e - 6.4, y - 7.6), (e - 9, y - 16), (e - 13.8, y - 9)] + T([(-w + 2.8, -7)]), h, suave=0)
+        [s.lin(q, 1.2, hc if i % 2 else esc(h, .26), linha=0) for i, q in enumerate(([(e - 4, y - 36), (e - 9, y - 25), (e - 8, y - 14)], [(e + 1, y - 38), (e - 2, y - 26), (e - 5, y - 12)], [(e + 4, y - 35), (e + 5, y - 24), (e + 2, y - 13)], [(e + 10, y - 34), (e + 12, y - 24), (e + 10, y - 14)], [(e - 12, y - 33), (e - 16, y - 23), (e - 17, y - 10)], [(e + 14, y - 30), (e + 18, y - 21), (e + 18, y - 9)]))]
+    if c == 'moica':
+        ra = '#%02x%02x%02x' % mist(hexc(pl), hexc(h), .46)
+        for d in (-1, 1): s.pol(T([(d * (w - .4), -2), (d * (w + .2), -15), (d * (w - 2.6), -25), (d * 11, -31.4), (d * 7, -30), (d * 10, -21), (d * 14, -17), (d * (w - 3), -8)]), ra, linha=0); [s.lin([(x + d * (w - 2.2 - q), y - 9 - q * 4), (x + d * (w - 5 - q), y - 13 - q * 4)], .9, esc(ra, .2), linha=0) for q in (0, 1, 2)]
+        s.pol([(e - 11, y - 20), (e - 12.4, y - 30), (e - 11, y - 37), (e - 7.4, y - 35.6), (e - 5.4, y - 41.6), (e - 1.4, y - 37.4), (e + 2, y - 42.6), (e + 5, y - 37.2), (e + 9, y - 40), (e + 11.4, y - 34.4), (e + 12, y - 28), (e + 10.4, y - 20), (e + 7, y - 17.4), (e + 3.4, y - 22), (e - .6, y - 17), (e - 4.4, y - 22), (e - 8, y - 17.6)], h, suave=0); [s.lin([(e + a, y - 38 + abs(a) * .16), (e + a * .8 + D, y - 29), (e + a * .9, y - 22)], 1.2, hc if i % 2 else esc(h, .3), linha=0) for i, a in enumerate((-9, -5, -1, 3, 7))]
     if c == 'alto': s.pol(T([(-w + .2, -4), (-w - .4, -16), (-w + 3, -29), (-10, -37), (2, -39.6), (13, -36), (w - 1, -27), (w + .2, -15), (w - .4, -4), (w - 3, -13)]) + [(e + 11, y - 18.6), (e, y - 20.4), (e - 11, y - 18.6)] + T([(-w + 3, -13)]), h, suave=0); [s.lin([(e + a, y - 36 + abs(a) * .34), (e + a * 1.1 + 1, y - 25)], 1.1, hc, linha=0) for a in (-10, -5, 0, 5, 10)]; [s.lin([(x + d * (w - .8), y - 12), (x + d * (w - .6), y - 5)], 1.4, esc(pl, .4), linha=0) for d in (-1, 1)]
     if c == 'tras': s.pol(T([(-w - .4, 2), (-w - 2, -12), (-w + 1, -27), (-10, -36), (2, -38), (13, -34), (w + 1, -24), (w + 1.6, -10), (w + .2, 2), (w - 2.6, -9)]) + [(e + 13, y - 20), (e + 4, y - 25.6), (e - 8, y - 23.4), (e - 14, y - 17)] + T([(-w + 2.6, -8)]), h, suave=0); [s.lin([(e + a, y - 24 - (3 - abs(a) * .2)), (e + a * 1.05 - D * 3, y - 34 + abs(a) * .3)], 1.2, hc if i % 2 else esc(h, .24), linha=0) for i, a in enumerate((-13, -9, -4, 1, 6, 11))]
     if c == 'rabo':
@@ -91,16 +108,19 @@ def olhos6(sp, v, m):
         for d in (-1, 1): a = X + d * (8.6 - (.8 if d == D else 0) * v); s.pol([(a - 8, CY - 5.4), (a + 8, CY - 5.4), (a + 7, CY + 3.4), (a + 3, CY + 6), (a - 3, CY + 6), (a - 7, CY + 3.4)], k, linha=0, chapado=1); s.lin([(a - 8, CY - 5), (a + 8, CY - 5)], 1.3, '#3c4052', linha=0); s.lin([(a - 5, CY + 2), (a - .6, CY - 3)], 1.6 if m != 'firme' else 2.4, '#5c6480' if m != 'firme' else '#c8d4f0', linha=0); s.lin([(a - 1.6, CY + 3), (a + 1.6, CY - .6)], .9, '#444a60', linha=0)
         s.lin([(X - 1.6, CY - 4), (X + 1.6, CY - 4)], 1.6, '#3c4052', linha=0); [s.lin([(X + d * 16 - (d == D) * dq(D, v), CY - 4.4), (CX + d * 17.6, CY - 3.6)], 1.3, '#3c4052', linha=0) for d in (-1, 1)]; return s
     [olho(s, CX + f + d * ((8.4 if g('w') < 19.5 else 9) - (.8 if d == D else 0) * v), CY, m, g('olho'), D, *((1, d) if g('fem') else ())) for d in (-1, 1)]
+    if g('olheira'): [s.lin([(CX + f + d * 8.6 - 4.6, CY + 6.2), (CX + f + d * 8.6, CY + 7.6), (CX + f + d * 8.6 + 4.6, CY + 6.2)], 1.3, esc(g('pele'), .3), linha=0) for d in (-1, 1)]
     if g('fino') or (g('imp')): [s.lin([(CX + f + d * 13, CY - 1.6), (CX + f + d * 14.4, CY - 2.8)], 1, '#1c1218', linha=0) for d in (-1, 1)]
     return s
 dq = lambda D, v: 0
 def sobr6(sp, v, m):
     s = novo(); g = sp.get; D = g('D'); f = D * v * 5.6; e = g('gsob', 2.4)
-    for d in (-1, 1): a = CX + f + d * 3.4; b = CX + f + d * (14 - (1.4 if d == D else 0) * v); y = CY - 7.6 - (1 if g('oculos') or g('fem') else 0); i, j = {'calma': (0, -.6), 'ergue': (-2, -2.4), 'franze': (2, -1.8)}[m]; s.lin([(a, y + i), ((a + b) / 2, y + (i + j) / 2 - 1), (b, y + j + .8)], [e, e * .6], g('sob'), linha=0)
+    for d in (-1, 1): a = CX + f + d * 3.4; b = CX + f + d * (14 - (1.4 if d == D else 0) * v); y = CY - 7.6 - (1 if g('oculos') or g('fem') else 0); i, j = {'calma': (0, -.6), 'ergue': (-2, -2.4), 'franze': (2, -1.8)}[m if not (g('ir') and m == 'ergue' and d == -D) else 'franze']; s.lin([(a, y + i), ((a + b) / 2, y + (i + j) / 2 - 1), (b, y + j + .8)], [e, e * .6], g('sob'), linha=0)
     return s
 def boca6(sp, v, m):
     s = novo(); g = sp.get; D = g('D'); x = CX + D * v * 6.2; y = CY + 15.8; pl = g('pele'); r = esc(pl, .36) if not g('fem') else '#b03c48'; l2 = '#' + ''.join('%02x' % q for q in mist(hexc(pl), (170, 70, 70), .42))
+    if m == 'fecha' and g('dente'): s.eli(x, y + .8, 6.6, 3, l2, linha=0, chapado=1); s.eli(x, y + .8, 6, 2.4, '#f2ece6', linha=0, chapado=1); s.lin([(x - 5.4, y + .9), (x + 5.4, y + .9)], .8, '#8c7470', linha=0); [s.lin([(x + q, y - .8), (x + q, y + 2.4)], .7, '#b8a49c', linha=0) for q in (-3, 0, 3)]; return s
     if m == 'fecha':
+        if g('meia'): s.lin([(x - 5, y + .8), (x, y + .6), (x + 4, y - .8), (x + 6.6, y - 3)] if D > 0 else [(x - 6.6, y - 3), (x - 4, y - .8), (x, y + .6), (x + 5, y + .8)], 1.4, r, linha=0); s.lin([(x - 2.6, y + 3), (x + 2.6, y + 2.8)], 1.4, l2, linha=0); return s
         if g('sor'): s.lin([(x - 6.4, y - 1.8), (x - 3, y + .4), (x + 3, y + .4), (x + 6.4, y - 1.8)], 1.4, r, linha=0); s.lin([(x - 2.6, y + 3), (x + 2.6, y + 3)], 1.4, l2, linha=0); return s
         s.lin([(x - 5.2, y + .3), (x - 1.4, y - .2), (x + 1.4, y - .2), (x + 5.2, y + .3)], 1.3, r, linha=0); s.lin([(x - 2.8, y + 2.6), (x + 2.8, y + 2.6)], 1.5, l2, linha=0); return s
     w, a = {'pouco': (4.8, 1.4), 'abre': (5.2, 3.4), 'larga': (6.8, 2.7), 'redonda': (3.4, 2.9)}[m]; s.eli(x, y + a * .5, w + .6, a + .8, l2, linha=0, chapado=1); s.eli(x, y + a * .5, w, a, '#4c1820', linha=0, chapado=1); s.lin([(x - w * .6, y - a * .25), (x + w * .6, y - a * .25)], 1.6, '#f6f0ea', linha=0) if m != 'redonda' else None; return s
@@ -119,10 +139,12 @@ def punho6():  # ajeitando o punho: antebraço de terno e a outra mão
     s = Des(300, 170); s.lim = 120; P = '#ecd2c0'; s.pol([(-6, 60), (150, 74), (152, 122), (-6, 128)], '#2a2c38'); s.lin([(0, 84), (140, 92)], 1.6, '#454a5e', linha=0); [s.eli(120 + q * 11, 112, 3, 3, '#5c6078') for q in range(3)]; s.pol([(150, 78), (166, 80), (167, 118), (151, 119)], '#17171f'); s.pol([(165, 82), (196, 78), (222, 84), (240, 98), (236, 112), (206, 120), (168, 116)], P, suave=1); [s.lin([(204, 88 + q * 8), (244 - q * 5, 92 + q * 8)], [9, 7], P) for q in range(4)]; s.lin([(188, 84), (206, 70), (218, 66)], [10, 7], P); return Image.fromarray(s.fim(cor='#08080e'))
 def mao6():  # a outra mão, que puxa o punho
     s = Des(170, 150); s.lim = 120; P = '#ecd2c0'; s.pol([(60, 158), (84, 84), (128, 92), (124, 158)], '#2a2c38'); s.pol([(80, 88), (86, 74), (128, 82), (128, 96)], '#17171f'); s.pol([(84, 78), (78, 50), (92, 32), (122, 34), (132, 56), (126, 86)], P, suave=1); [s.lin([(92 + q * 9, 44), (74 + q * 8, 26 + abs(q - 1) * 3), (60 + q * 8, 34 + q * 2)], [10, 7.6], P) for q in range(4)]; s.lin([(84, 66), (64, 62), (52, 50)], [11, 8], P); return Image.fromarray(s.fim(cor='#08080e'))
-def grava():
-    K = '#120e18'; r = lambda s: s.fim(cor=K); R = lambda s: s.fim(contorno=0)[FY:FY + FH, FX:FX + FW]; G = []; F = []
+def grava(BU=BU, nome='bustos6'):
+    ORB = list(BU); K = '#120e18'; r = lambda s: s.fim(cor=K); R = lambda s: s.fim(contorno=0)[FY:FY + FH, FX:FX + FW]; G = []; F = []
     for e in ORB: sp = BU[e]; G += [r(corpo6(sp))] + [r(cabeca6(sp, v)) for v in VI] + [r(novo())] + [r(tras6(sp, v)) for v in VI]; F += [R(olhos6(sp, v, m)) for v in VI for m in OLHOS] + [R(sobr6(sp, v, m)) for v in VI for m in SOBR] + [R(boca6(sp, v, m)) for v in VI for m in BOCA]
-    folha(G, 8, '../img/bustos6.png', W, H); folha(F, 13, '../img/bustos6r.png', FW, FH); [f().save(f'../img/{n}.png', optimize=True) for n, f in (('luva6', luva6), ('oculos6', oculos6), ('mascara6', mascara6), ('sapato6', sapato6), ('punho6', punho6), ('mao6', mao6))]; return G, F
+    folha(G, 8, f'../img/{nome}.png', W, H); folha(F, 13, f'../img/{nome}r.png', FW, FH)
+    if nome != 'bustos6': return G, F
+    [f().save(f'../img/{n}.png', optimize=True) for n, f in (('luva6', luva6), ('oculos6', oculos6), ('mascara6', mascara6), ('sapato6', sapato6), ('punho6', punho6), ('mao6', mao6))]; return G, F
 if __name__ == '__main__':
     G, F = grava(); Z = Image.new('RGBA', (190 * 5, 170 * 4), (110, 100, 108, 255))
     for i, e in enumerate(ORB):

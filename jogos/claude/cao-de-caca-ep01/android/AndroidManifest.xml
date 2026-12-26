@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="jogo.caodecaca" android:versionCode="8" android:versionName="1.7">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="jogo.caodecaca" android:versionCode="9" android:versionName="1.8">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
-  <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
-  <application android:label="Cão de Caça" android:icon="@drawable/icone" android:allowBackup="true" android:hardwareAccelerated="true" android:theme="@style/Tema">
+  <application android:label="Cão de Caça" android:icon="@drawable/icone" android:allowBackup="true" android:largeHeap="true" android:hardwareAccelerated="true" android:theme="@style/Tema">
     <activity android:name="jogo.surpresa.Principal" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
