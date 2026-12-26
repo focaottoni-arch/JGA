@@ -134,3 +134,12 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Arena vazia: `AR.vazia = 1` desliga torcida, telões e gritos; `arena6()` zera isso.
 - Falas do roteiro oficial: "#17-7 e #12-7...", "Dois da equipe perfeita?", "Será fácil...". Todo o resto dos diálogos é provisório.
 - Limites do autor: não dizer quem ligou nem quem contratou o Samurai; o detetive não sabe quem ele é; o fim do Imperador é só sugerido.
+
+## EP 12 — Lealdade e Traição (v2.2)
+- Arte: `atelie/ep12.py` (mapas, estrada, maleta, objetos; `python3 ep12.py mapas` pula os bonecos) e `lutadores12.py`. Código: `js/duelo12.js` (ambiente e duelo) e `js/ep12.js` (sete capítulos). Dados em `js/dados13.js`.
+- O 17 usa o visual novo (moicano e terno) com as duas pistolas douradas: `l12o` com óculos, `l12` sem. Só neste episódio o dano dele é 75% maior (`L.mult = 1.75`, dado por `J12`), a pedido do autor.
+- Cenário que ajuda na luta: `carga` (caixa pendurada), `estante` e `barril`. São `L.barris`; os que têm `cai` tombam em vez de explodir (`cai12`).
+- `conversa12(E)`: falas durante a luta sem parar o jogo. Pôr `[quem, texto]` em `E.fila`. Enquanto alguém fala, dicas descem e gritos ficam mudos.
+- Duelo: `L.d12 = 1` liga; `b.piso` é o mínimo de vida do Brayan (50% na primeira fase, 8% na segunda). Ele nunca chega a zero. Ele troca de fuzil para corpo a corpo sozinho (`e.modo`).
+- Limites do autor: ninguém é definitivamente derrotado; o Brayan fica de máscara; o Samurai não aparece; o fim do Líder é só sugerido (o disparo é fora do quadro). O final fica em aberto.
+- Inventado e provisório: todas as falas, os nomes dos setores, os guardas do pátio, a maleta e os óculos que caem.

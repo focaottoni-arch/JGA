@@ -167,6 +167,12 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             L_ = lambda i, j, e, c_, **q: s.lin([tuple(pa[t] + (pb[t] - pa[t]) * i for t in (0, 1)), tuple(pa[t] + (pb[t] - pa[t]) * j for t in (0, 1))], e, c_, **q); L_(0, 1, 1.5, k); L_(0, .22, 3.4, k); L_(.2, .7, 3, cla(k, .12)); L_(.34, .56, 1, '#c03850', linha=0)
             if rf == 'm': s.lin([(pm_[0], pm_[1] + 1), (pm_[0] + (pa[0] - pb[0]) * .05, pm_[1] + 4)], 1.8, k)
         add((max(prof('md'), prof('me')) + .9) if rf == 'm' else (pa[2] + pb[2]) / 2 + (.4 if st < 0 else -.4), arma)
+    if g('pistolas') and p.get('pis'):  # pistolas (EP 12): saem da mão na direção do antebraço
+        for n in p['pis']:
+            v = J['m' + n] - J['c' + n]; v = v / max(.1, np.linalg.norm(v)); a_, b_ = J['m' + n] + v * .8, J['m' + n] + v * 6.4; k_ = g('pistolas')
+            def pistola(a_=a_, b_=b_, m_=J['m' + n], k_=k_):
+                A, B, M = pr(a_)[:2], pr(b_)[:2], pr(m_)[:2]; s.lin([A, B], 2.7, k_); s.lin([((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - .7), (B[0], B[1] - .7)], .9, cla(k_, .5), linha=0); s.lin([(M[0], M[1] + .6), (M[0] - v[0] * .6, M[1] + 3)], 1.8, esc(k_, .25), linha=0)
+            add(pr(b_)[2] + (1.6 if pr(J['m' + n])[2] > prof('t') else -.6), pistola)
     if g('espada'):  # espada do Samurai (EP 11): bainha atravessada nas costas; p['lam'] = lâmina na mão direita, (para a frente, para fora)
         tw_ = p.get('tw', 0); r_ = lambda v: V_(v[0] * cs(tw_) - v[1] * sn(tw_), v[0] * sn(tw_) + v[1] * cs(tw_), v[2]); e_ = J['t'] - J['q']; top = J['t'] + r_(V_(-4.2, 6.2, 0)) + e_ * .12; bai = J['q'] + r_(V_(-5.2, -8.4, 0)) - e_ * .06; dv = (top - bai) / np.linalg.norm(top - bai); L2 = lambda A, B, e, c_, **q: s.lin([pr(A)[:2], pr(B)[:2]], e, c_, **q)
         def bainha(): L2(bai, top, 2.4, '#1c1a22'); L2(bai + dv * 1, bai + dv * 2, 2.4, '#c49a48', linha=0); (None if p.get('lam') else (L2(top + dv * .4, top + dv * 1.2, 4.6, '#c49a48'), L2(top + dv * 1.6, top + dv * 8, 2.2, '#e4dcc8'), [s.px(*pr(top + dv * k)[:2], '#2c3a40') for k in (3, 5, 7)]))

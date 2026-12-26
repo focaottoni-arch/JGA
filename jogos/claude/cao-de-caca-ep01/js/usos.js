@@ -76,6 +76,13 @@ const USOS = {
   '11.3': 'objetos objetos2 objetos3 objetos4 bustos6 bustos6r gente6 bar6 balcao6 objetos6 bustos11 bustos11r lut_sam rua11 corte11 fundorua11',
   '11.4': 'bustos6 bustos6r arena6 grade60 grade61 fundoarena bustos11 bustos11r lut_sam lut_impx',
   '11.5': 'lut_imp arena6 grade60 grade61 lut_sam lut_impx',
-  '11.6': 'bustos6 bustos6r arena6 grade60 grade61 fundoarena bustos11 bustos11r lut_sam lut_impx'
+  '11.6': 'bustos6 bustos6r arena6 grade60 grade61 fundoarena bustos11 bustos11r lut_sam lut_impx',
+  '12.0': 'objetos objetos2 quarto objetos3 pistola objetos4 objetos6 bustos8 bustos8r objetos7 objetos9 objetos10 patio12 estrada12 mala12 objetos12 fundoarm12 lut_l12 sede12a sede12b',
+  '12.1': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos10 carga12 objetos12 lut_l12 sede12a sede12b',
+  '12.2': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos10 dep12 objetos12 lut_l12 sede12a sede12b',
+  '12.3': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos10 adm12 objetos12 lut_l12 sede12b sede12a',
+  '12.4': 'objetos objetos2 objetos3 objetos4 objetos6 bustos8 bustos8r objetos7 bustos9 bustos9r objetos9 objetos10 armaz12 objetos12 fundoarm12 lut_l12 lut_b12',
+  '12.5': 'objetos objetos2 objetos3 objetos4 objetos6 bustos7 bustos7r bustos8 bustos8r objetos7 bustos9 bustos9r objetos9 objetos10 armaz12 objetos12 fundoarm12 lut_l12 lut_b12 lut_lid12 sede12a',
+  '12.6': 'objetos objetos2 objetos3 objetos4 objetos6 bustos8 bustos8r objetos7 bustos9 bustos9r objetos9 objetos10 armaz12 objetos12 fundoarm12 lut_l12 lut_b12'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');
