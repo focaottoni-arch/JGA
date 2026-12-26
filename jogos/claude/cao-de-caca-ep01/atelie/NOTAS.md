@@ -39,8 +39,14 @@ O documento do autor não define nomes, falas exatas nem os ataques do chefe. O 
 - `js/aovivo.js`: o telejornal, a sala com a TV e as legendas. `atelie/jornal.py` desenha o detetive e a apresentadora; `atelie/jornal_cenas.py`, o estúdio, a fábrica, a viatura e a sala.
 - Cada pessoa é feita de camadas: corpo, cabeça em 3 giros, olhos, sobrancelhas, boca e braços. A boca segue a letra que está sendo escrita, e continua enquanto a voz do celular fala.
 - Cortes de câmera ficam em `PLANO`; a cena pede `corte('det', 11)` e a câmera se aproxima sozinha.
-- O detetive ainda não tem nome. Quando o autor escolher, troque a tarja `['DETETIVE', ...]`.
+- O detetive se chama Michael Aurora (nome dado pelo autor).
 - Nomes provisórios: canal "Vértice" e fábrica "Leite Luares".
+
+## Gravador e PULAR (1.4)
+- `js/gravador.js`: cada capítulo por onde o jogador passou vira uma fita. A mesma cena roda de novo, sem as partes jogáveis e sem mexer no progresso (`REVER`).
+- Parte jogável nova precisa dizer onde o 17 terminaria: `jogando(f, poeEm(x, y))`. Capítulo que é só luta vai em `semFita`.
+- PULAR só aparece no que já foi visto. `S.visto['3.7']` guarda quantos pedidos da cena já passaram; pular para sozinho no primeiro que for novo.
+- `atelie/rua3.py`: a rua do galpão, o 17 andando de frente (16 quadros) e o homem sentado.
 
 ## O que os EPs 02 e 03 ensinaram
 1. Fundo desfocado barato: pinte bem pequeno e amplie com suavização, tudo de uma vez só.
