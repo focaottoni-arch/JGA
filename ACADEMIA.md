@@ -19,7 +19,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8) — tema surpresa, anime em 3D (não é pixel art)
 - [x] [Invoca TD](jogos/claude/invoca-td) — tower defense com gacha, evolução e time de 6, personagens de anime originais
 - [x] [Cristal Sem Fim](jogos/claude/cristal-sem-fim) — jogo de tocar e crescer, com time de 12 e auras raras
-- [x] [Cão de Caça — EPs 01 a 10](jogos/claude/cao-de-caca-ep01) — história em pixel, vista de cima, com luta e perseguição
+- [x] [Cão de Caça — EPs 01 a 12](jogos/claude/cao-de-caca-ep01) — história em pixel, vista de cima, com luta e perseguição
 
 ## GPT
 
@@ -81,4 +81,4 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Jogo de história: escreva o roteiro como funções geradoras (`yield fala(...)`). Dá para ler de cima para baixo e pular cena sem travar.
 - Perseguição com paredes: faça quem persegue seguir o rastro do jogador. Contorna prédio sem calcular rota.
 - Episódio precisa de final próprio: cena de encerramento, tela de concluído, progresso salvo e menu que não recomeça sozinho. No Cão de Caça isso faltou na primeira versão.
-- Notas técnicas do Cão de Caça em `jogos/claude/cao-de-caca-ep01/atelie/NOTAS.md` (tem spoiler).
+- Notas técnicas do Cão de Caça em [NOTAS.md](jogos/claude/cao-de-caca-ep01/atelie/NOTAS.md). Para criar um episódio novo, com animações e tudo, siga [COMO-FAZER-UM-EP.md](jogos/claude/cao-de-caca-ep01/COMO-FAZER-UM-EP.md). As duas têm spoiler.

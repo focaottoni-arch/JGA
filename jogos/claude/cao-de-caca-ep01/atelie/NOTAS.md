@@ -143,3 +143,6 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Duelo: `L.d12 = 1` liga; `b.piso` é o mínimo de vida do Brayan (50% na primeira fase, 8% na segunda). Ele nunca chega a zero. Ele troca de fuzil para corpo a corpo sozinho (`e.modo`).
 - Limites do autor: ninguém é definitivamente derrotado; o Brayan fica de máscara; o Samurai não aparece; o fim do Líder é só sugerido (o disparo é fora do quadro). O final fica em aberto.
 - Inventado e provisório: todas as falas, os nomes dos setores, os guardas do pátio, a maleta e os óculos que caem.
+
+## Para continuar o jogo
+- O passo a passo de um episódio novo está em [COMO-FAZER-UM-EP.md](../COMO-FAZER-UM-EP.md). `ferramentas/novo_ep.py` cria o esqueleto, `previa.py` mostra uma animação e `robo.js` joga e fotografa.
