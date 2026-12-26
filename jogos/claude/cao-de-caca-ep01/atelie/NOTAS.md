@@ -74,3 +74,12 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Limites do autor: a polícia não descobre quem é o 17; nada de morte, combate ou disparo; o episódio não terminou e a próxima parte é pela perspectiva do 17, ainda por definir.
 - Um episódio em desenvolvimento libera o seguinte quando todas as cenas foram vistas (`epVisto`).
 - EP 03, "A saída": risco vermelho da testa ao chão no homem sentado (`sentado2`), pedido do autor.
+
+## EP 06 — O Preço da Informação (em desenvolvimento, versão 1.7)
+- `rig6.py` monta gente a partir de um esqueleto 3D simples; `lutadores6.py` tem as poses de cada lutador; `bustos6.py` os rostos grandes em camadas; `ep06.py` os figurantes, a torcida, os mapas e `js/dados8.js`.
+- `js/arena6.js` são as regras: `MOV6` descreve cada golpe em passos (preparo, golpe, recuperação, forma, alcance), `IA6` diz como cada um anda e escolhe, `fere6` como cada um se defende, `prende6`/`preso6` são os eventos de agarrão (equilíbrio, imobilização e clinch).
+- `js/ep06.js` são as cenas, a torcida (`assaTorcida`), os telões, o chão que avisa o golpe (`chao6`) e as barras (`painel6`).
+- Cada luta é um capítulo, então vencer já salva o ponto.
+- Trilhas: `martelo`, `vertice`, `mandinga`, `tita`, `imperador` e `imperador3` (última fase) em `som.js`; o campo `x` tem os instrumentos próprios da música. A ginga do Mandinga segue `Som.fase()`.
+- Inventado e provisório: nome do bar, aparência do Organizador e da balconista, falas fora do roteiro oficial.
+- Não decidido (não inventar): o que o Organizador sabe, onde está o #12-7 e como o episódio termina de verdade.

@@ -8,6 +8,7 @@ const EPISODIOS = [
   { n: 3, titulo: 'PRIMEIRO, O TRÁFICO', caps: ['Alerta geral', 'A nova ala', 'Casa de máquinas', 'O homem careca', 'Um contra um', 'A confiança', 'A pergunta', 'A saída', 'Ao vivo'], semFita: [4], cenas: () => [alertaGeral, novaAla, maquinas, homemCareca, umContraUm, confianca, pergunta, aSaida, aoVivo] },
   { n: 4, titulo: 'MARCAS DO PASSADO', dev: 1, caps: ['A investigação', 'A assinatura', 'As gravações'], cenas: () => [aInvestigacao, aAssinatura, asGravacoes] },
   { n: 5, titulo: 'CAÇA AO FANTASMA', dev: 1, caps: ['O suspeito', 'Perseguição', 'O prédio', 'O salto', 'O rádio'], semFita: [1], cenas: () => [oSuspeito, persegue, oPredio, oSalto, oRadio] },
+  { n: 6, titulo: 'O PREÇO DA INFORMAÇÃO', dev: 1, caps: ['O quarto', 'Novas informações', 'O bar', 'A arena', 'Martelo', 'Vértice', 'Mandinga', 'Titã', 'Imperador', 'A pergunta'], cenas: () => [oQuarto, novasInfo, oBar, aArena, vsMartelo, vsVertice, vsMandinga, vsTita, vsImperador, aPergunta] },
 ];
 const EP = () => EPISODIOS[REVER ? REVER.ep : S.ep] || EPISODIOS[0], doisN = n => String(n).padStart(2, '0'), epFeito = n => !!(S.eps[n] && S.eps[n].ok);
 // S.pos = cena atual (igual ao total de cenas quando o episódio acabou), S.max = cena mais longe já aberta

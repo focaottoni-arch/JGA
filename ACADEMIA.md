@@ -19,7 +19,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8) — tema surpresa, anime em 3D (não é pixel art)
 - [x] [Invoca TD](jogos/claude/invoca-td) — tower defense com gacha, evolução e time de 6, personagens de anime originais
 - [x] [Cristal Sem Fim](jogos/claude/cristal-sem-fim) — jogo de tocar e crescer, com time de 12 e auras raras
-- [x] [Cão de Caça — EPs 01 a 05](jogos/claude/cao-de-caca-ep01) — história em pixel, vista de cima, com luta e perseguição
+- [x] [Cão de Caça — EPs 01 a 06](jogos/claude/cao-de-caca-ep01) — história em pixel, vista de cima, com luta e perseguição
 
 ## GPT
 
