@@ -1,4 +1,4 @@
-# Notas do ateliê — Cão de Caça, EP 01
+# Notas do ateliê — Cão de Caça, EPs 01 a 03 (tem spoiler)
 
 Jogo de história em pixel, visto de cima em 3/4: anda nas quatro direções e ainda dá para ver rosto e corpo.
 
@@ -20,10 +20,26 @@ Jogo de história em pixel, visto de cima em 3/4: anda nas quatro direções e a
 5. Inimigo fora do mapa não pode ser alvo: espere ele entrar.
 
 ## Episódios e encerramento
-- `js/episodios.js`: a lista de episódios e o progresso. Para o EP 02, escreva as cenas e acrescente uma linha na lista.
+- `js/episodios.js`: a lista de episódios e o progresso. Para um episódio novo, escreva as cenas e acrescente uma linha na lista.
 - `js/encerramento.js`: a caminhada na chuva, a mensagem da CCA e a tela final. O episódio só é marcado como concluído na tela final.
 - Regra do autor: todo episódio tem introdução, desenvolvimento, gameplay, cutscenes animadas e encerramento próprio. O fim de um episódio não é o fim da história.
 - Depois de concluir, o menu não recomeça a campanha sozinho.
 
 ## Escolhas provisórias da história
 O documento do autor não define nomes, falas exatas nem os ataques do chefe. O que está no jogo é provisório até o autor aprovar.
+
+## EP 02 e EP 03: onde fica cada coisa
+- `js/ep02.js` e `js/ep03.js`: as cenas. `atelie/ep02.py` e `atelie/ep03.py`: os mapas, bonecos e objetos de cada um (saem em `img/` e em `js/dados2.js` e `js/dados3.js`).
+- Escuridão do bunker: uma folha escura com buracos de luz (`breu`). Só as luzes que aparecem na tela são desenhadas.
+- Armas do EP 03: `pistolas(L)` liga o botão TIRO. São equipamento de fantasia, com mira automática, recarga sozinha e sem sangue. Escudo só abre de perto.
+- Homem careca: `carecaIA` em `js/luta.js`. `e.fase` muda o jeito dele (0 confiante, 1 desesperado, 2 em pânico) e `e.piso` é a vida em que a luta para e a cena entra.
+- Vozes: `js/voz.js` lê as falas com a voz do próprio celular, com um tom para cada personagem. Sem voz em português, ficam legenda e bipes.
+
+## O que os EPs 02 e 03 ensinaram
+1. Fundo desfocado barato: pinte bem pequeno e amplie com suavização, tudo de uma vez só.
+2. Boneco pequeno ampliado perde o rosto. Em plano fechado, use o desenho grande.
+3. Antes de abrir uma passagem nova, mostre na câmera o que mudou. A seta vai para o próximo passo, não para o objetivo atrás da parede.
+4. O encerramento de cada episódio só marca "concluído" na tela final.
+
+## Limites do autor
+Não revelar onde está #12-7, não decidir o destino dele, não mudar a personalidade do 17, nada de sangue ou morte explícita e não inventar o próximo episódio.

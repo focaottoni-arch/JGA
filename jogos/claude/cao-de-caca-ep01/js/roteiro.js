@@ -10,7 +10,7 @@ const some2 = (s = .5) => ({ ini() { pretoV = 1 / s; }, p: () => preto >= 1, fim
 const jogando = f => ({ jogo: 1, p: f, fim() { } });
 function limpa() { cena.at = []; cena.obj = []; Som.clima(0); cena.seta = cena.acao = cena.piso = cena.extra = cena.tela = cena.frente = null; cena.menu = cena.certeza = cena.balanca = 0; cena.luz = 1; cena.w = cena.h = 0; cena.bg = null; L = null; FX.length = 0; VOZ.atual = null; NOTA.t = 0; ARTE = PLACA = null; ONDA = null; preto = 0; pretoV = 0; trem = 0; for (const k of ['soco', 'chute', 'esq', 'foco', 'ok']) C[k] = 0; }
 function cenario(bg, x = 240, y = 100, z = 1) { limpa(); cena.bg = bg; const m = MP[bg]; cena.w = m ? m.w : bg === 'escola' ? 480 : 0; cena.h = m ? m.h : 0; corta(x, y, z); }
-function comeca(i) { limpa(); MODO = 'cut'; S.pos = i; S.max = Math.max(S.max, i); salva(); const g = EP().cenas()[i]; ROT = { g: g(), q: null, i }; }
+function comeca(i) { limpa(); HEROI = 'd17'; MODO = 'cut'; S.pos = i; S.max = Math.max(S.max, i); salva(); const g = EP().cenas()[i]; ROT = { g: g(), q: null, i }; }
 function paraMenu() { limpa(); ROT = null; MODO = 'menu'; salva(); }
 function roda(dt) {  // anda o roteiro; pular = terminar cada pedido na hora, até a próxima parte jogável
   if (!ROT) return; let n = 0; while (ROT && n++ < 600) { const R = ROT; if (!R.q) { const v = R.g.next(R.r); R.r = undefined; if (ROT !== R) return; if (v.done) { ROT = null; if (R.i < EP().caps.length - 1) comeca(R.i + 1); else paraMenu(); return; } R.q = typeof v.value === 'number' ? espera(v.value) : v.value; if (R.q.jogo) R.pula = 0; if (R.q.ini) R.q.ini(); } if (R.pula) { R.q.fim(); R.r = R.q.r; R.q = null; dt = 0; continue; } if (R.q.p(dt)) { R.r = R.q.r; R.q = null; dt = 0; } else return; }
@@ -36,7 +36,7 @@ function mesas(gente) {
   const sen = (e, m, d) => ator(e, m + (d === 2 ? -35 : 35), 0, d, { an: 'si', sem: 1, z: 3 }), P = { senhor: sen('senhor', 130, 2), moca: sen('moca', 130, 3), mulher: sen('mulher', 418, 2), homem: sen('homem', 418, 3), m2: sen('moca', 460, 2), h2: sen('senhor', 460, 3) }; P.senhor.y = P.moca.y = 209; P.mulher.y = P.homem.y = 185; P.m2.y = P.h2.y = 375; return P; }
 const perto2 = (x, y, r = 34) => Math.hypot(L.j.x - x, L.j.y - y) < r;
 function chega(x, y, s, seta, r) { let ok = 0; return jogando(() => { MODO = 'anda'; cena.seta = seta; cena.acao = perto2(x, y, r) ? { s, f() { ok = 1; } } : null; if (ok) { cena.acao = cena.seta = null; MODO = 'cut'; C.dx = C.dy = 0; return 1; } }); }
-const jAtor = () => { const j = L.j, a = ator('d17', j.x, j.y, j.dir); L = null; return a; };
+const jAtor = () => { const j = L.j, a = ator(HEROI, j.x, j.y, j.dir); L = null; return a; };
 function* restaurante() {
   Som.musica('jantar'); cenario('restaurante', 470, 150); const M = mesas(1), g = ator('garcom', 262, 404, 0); cena.frente = () => txt('Um restaurante de luxo. Noite.', VW / 2, 78, { t: 24, a: 'center' }); yield abre(.8); cam(300, 360, 1, 1.3); yield 2.6; cena.frente = null; som('porta'); const a0 = ator('d17', 300, 490, 1); yield vai(a0, 300, 446); cena.at = cena.at.filter(a => a !== a0); J(300, 446);
   dica(S.op.setas ? 'Use as setas para andar' : 'Arraste o dedo no lado esquerdo para andar', 6); yield chega(280, 412, 'FALAR', { x: 262, y: 350 }, 36);
