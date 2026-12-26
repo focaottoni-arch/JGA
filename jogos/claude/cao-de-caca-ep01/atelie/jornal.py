@@ -41,6 +41,7 @@ def det_braco(g, k):
     if g == 'abre': c2 = lerp(R2[0], (x + 56, y + 92), k); m2 = lerp(R2[1], (x + 54, y + 74), k); t2 = 'descanso' if k < .4 else 'palma'; c1 = lerp(R1[0], (x - 52, y + 94), k)
     if g == 'gravata': c2 = lerp(R2[0], (x + 50, y + 88), k); m2 = lerp(R2[1], (x + 17, y + 52), k); t2 = 'descanso' if k < .5 else 'pinca'
     if g == 'dedo': c2 = lerp(R2[0], (x + 54, y + 92), k); m2 = lerp(R2[1], (x + 46, y + 60), k); t2 = 'descanso' if k < .4 else 'dedo'
+    if g == 'queixo': c2 = lerp(R2[0], (x + 45, y + 86), k); m2 = lerp(R2[1], (x + 11, y + 37), k); t2 = 'descanso' if k < .5 else 'pinca'  # mão no queixo, pensando (EP 04)
     braco(s, O1, c1, m1, 17, c, t1, PD, -1, botao='#e8c060', z=1.12); braco(s, O2, c2, m2, 17, c, t2, PD, 1, botao='#e8c060', z=1.12); return s
 def cab(P, v, D, f=3.4):  # desloca a parte de baixo do rosto para o lado em que ele olha
     return [(CX + a + D * v * f * max(0, min(1, (b + 26) / 30)), CY + b) for a, b in P]

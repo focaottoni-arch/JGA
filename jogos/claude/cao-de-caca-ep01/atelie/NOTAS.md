@@ -48,6 +48,14 @@ O documento do autor não define nomes, falas exatas nem os ataques do chefe. O 
 - PULAR só aparece no que já foi visto. `S.visto['3.7']` guarda quantos pedidos da cena já passaram; pular para sozinho no primeiro que for novo.
 - `atelie/rua3.py`: a rua do galpão, o 17 andando de frente (16 quadros) e o homem sentado.
 
+## EP 04 (em desenvolvimento)
+- `js/ep04.js`: as três cenas iniciais. `atelie/ep04.py`: Aurora em miniatura, policiais, perita, sala das gravações e cartuchos (saem em `js/dados6.js`).
+- Policial e perita usam as mesmas camadas do telejornal. `pessoa('pol')` cria um, `plano(fundo, [[pessoa, x, zoom, zoom final]])` filma de perto, e `retratoVivo` põe esse rosto na caixa de fala.
+- `gravacao(...)` é a fita da câmera de rua: `T` é o segundo da fita, então pausar, voltar e repetir é só mudar `FT.v`. O sinal cai antes do desfecho, de propósito.
+- `rotina(ator, passos)` dá um serviço repetido para cada policial.
+- A marca das munições é a função `marca`. O significado dela não está decidido: não explicar.
+- O episódio não tem final ainda (`dev: 1`).
+
 ## O que os EPs 02 e 03 ensinaram
 1. Fundo desfocado barato: pinte bem pequeno e amplie com suavização, tudo de uma vez só.
 2. Boneco pequeno ampliado perde o rosto. Em plano fechado, use o desenho grande.

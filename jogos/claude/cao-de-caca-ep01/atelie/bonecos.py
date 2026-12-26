@@ -46,7 +46,7 @@ def boneco(sp, L, p):
             if p == 'si' and L == 'b': s.lin([(x, hip), (x, hip + 4), (x, y0 - 2)], [w, w * .9], pn); s.lin([(x - 1, y0), (x + 1, y0)], 3.2, sap); return
             s.lin([(x, hip), (x + ab, y0 - 2 + fr)], [w, w * .85], pn); s.lin([(x + ab - 1, y0 - .4 + fr), (x + ab + 1, y0 - .4 + fr)], 3.4, sap)
     # braços: mão alvo por pose. k=0 direita da tela / frente no lado
-    w = 3.9 * z; mao = g('luva', pl)
+    w = 3.9 * z; mao = g('luva', pl); feito = []
     def braco(k):
         m = 1 if k == 0 else -1; ox, oy = (XO + (0 if lado else m * 6.6 * z), omb + 2); hx, hy, a = None, None, None; ar = g('arma') if k == 0 else None
         if lado:
@@ -121,7 +121,13 @@ def boneco(sp, L, p):
             if g('mancha') and L != 'c': s.pol([(X - 2, hip - 1), (X + 3, hip - 1), (X + 3, hip + 5), (X + 1, hip + 9), (X - .5, hip + 4), (X - 2, hip + 6)], '#7c2450', linha=0)
         if g('av') and p[:2] != 'ro': s.pol([(X - bt - .4, hip - 2), (X + bt + .4, hip - 2), (X + bt + .6, hip + 8), (X - bt - .6, hip + 8)] if p not in ('si', 'jo') else [(X - bt, hip - 2), (X + bt, hip - 2), (X + bt, hip + 4), (X - bt, hip + 4)], g('av')) if L != 'c' else s.lin([(X - bt, hip - 1), (X + bt, hip - 1)], 1.4, g('av'), linha=0)
         if g('len'): s.lin([(XO - 3, omb + .4), (XO + 3, omb + .4)], 2.4, g('len'), linha=0)
+    def capa():  # sobretudo jogado nos ombros
+        k = g('capa')
+        if L == 'c': s.pol([(XO - 9.6 * z, omb + 2.4), (XO - 4, omb - .6), (XO + 4, omb - .6), (XO + 9.6 * z, omb + 2.4), (X + 9.4 * z, hip + 8), (X - 9.4 * z, hip + 8)], k); s.lin([(X, hip - 2), (X, hip + 7)], .9, esc(k, .4), linha=0)
+        elif lado: s.pol([(XO - 6, omb + 1), (XO, omb - .4), (XO + 1.6, omb + 2), (X + .4, hip + 8), (X - 7.6, hip + 8.4)], k)
+        else: [s.pol([(XO + m * 9.8 * z, omb + 2.6), (XO + m * 4.4, omb - .4), (XO + m * 5.2, omb + 6), (X + m * 6, hip + 8), (X + m * 10 * z, hip + 8)], k) for m in (-1, 1)]
     def cabeca():
+        if g('capa') and not feito: feito.append(1); capa()
         x, y = XH, cab; R = 7.4 * (1 + (z - 1) * .4)
         if g('longo') and lado: s.pol([(x - R - 1, y - 3), (x + 1, y - 3), (x - 2, y + g('longo')), (x - R - 1.4, y + g('longo') - 1)], h)
         s.eli(x, y, R, R * .96, pl)
@@ -138,6 +144,8 @@ def boneco(sp, L, p):
             else: [s.px(ex + i, y - 1, K) for i in (-1, 0, 1)]; s.px(ex, y, K); s.px(ex, y + 1, olho); s.px(ex + 1, y, '#ffffff'); s.px(ex + 1, y + 1, cla(olho, .4)); s.px(ex, y + 2, cla(olho, .5))
             s.px(x + 5.4, y + 4.4, '#701c38' if gr or fl else '#b06058'); (gr or fl) and s.px(x + 4.4, y + 4.4, '#701c38')
         if g('barba') and L != 'c': s.pol([(x - R + .4, y + 1), (x - 3, y + 2.6), (x + 3, y + 2.6), (x + R - .4, y + 1), (x + 5, y + 8), (x, y + 10), (x - 5, y + 8)] if not lado else [(x - 3, y + 1), (x + 3, y + 3), (x + R + .2, y + 2.6), (x + R - 1, y + 9), (x + 1, y + 9)], g('barba'))
+        if g('bigode') and L != 'c':
+            k = g('bigode'); b_ = round(x - .5) if L == 'b' else round(x + 4.6); [s.px(b_ + i, y + 3 + (abs(i) > 2) * .0, k) for i in range(-3, 4 if L == 'b' else 3)]; [s.px(b_ + i, y + 4, k) for i in ((-4, -3, -2, 2, 3, 4) if L == 'b' else (-4, -3, -2, 1, 2))]; [s.px(b_ + i, y + 3, k) for i in ((-4, 4) if L == 'b' else (-4,))]
         if g('oculos') and L != 'c': (s.lin([(x - R, y - .2), (x + R - .4, y - .2)], 1, '#101018', linha=0), [s.pol([(x + a, y - 1), (x + a + 5.2, y - 1), (x + a + 4.6, y + 2.6), (x + a + .8, y + 2.6)], '#14141c', linha=0) for a in (-6, .8)], [s.px(x + a, y, '#8894b0') for a in (-4.6, 2.2)]) if not lado else (s.lin([(x - 4, y - .2), (x + R, y - .2)], 1, '#101018', linha=0), s.pol([(x + 1.4, y - 1), (x + 7.4, y - 1), (x + 6.8, y + 2.6), (x + 2, y + 2.6)], '#14141c', linha=0), s.px(x + 3, y, '#8894b0'))
         if g('masc') and L != 'c': s.pol([(x - R + .4, y + 2.4), (x, y + 3), (x + R - .4, y + 2.4), (x + 5, y + 6.6), (x, y + 7.6), (x - 5, y + 6.6)] if not lado else [(x - 3, y + 2.4), (x + R + .4, y + 2.4), (x + R - .6, y + 5.4), (x + 3, y + 7.4), (x - 2.4, y + 6)], '#1a1b22', linha=0)
         if g('careca'):
@@ -154,6 +162,7 @@ def boneco(sp, L, p):
             F = {'lado': [(6.4, -1.4), (3, -3.4), (-1, -2), (-4, -.6), (-6.2, 1.8)], 'meio': [(6.4, .4), (3.4, -2.6), (.2, -4.6), (-3, -2.6), (-6.2, .8)], 'reta': [(6.2, -1.6), (2, -1.8), (-2, -1.8), (-6, -1.4)], 'curto': [(6.2, -4), (0, -4.6), (-6.2, -4)]}[g('fr', 'lado')]
             s.pol([(x - R - v * .4, y + 2.4), (x - R - v * .5, y - 4), (x - 4.4, y - R - v), (x + 4, y - R - v), (x + R + v * .5, y - 4), (x + R + v * .4, y + 2.4)] + [(x + a, y + b) for a, b in F], h, luz=1.1)
         [s.px(x + i, y - 5.4, cla(h, .32)) for i in (-4, -3, -2, -1, 1)] if not g('chapeu') else None
+        if g('mecha'): [s.px(x + a, y + b_, g('mecha')) for a, b_ in ({'b': [(-3, -5), (-2, -6), (-2, -7), (-1, -8)], 'l': [(2, -7), (1, -8)], 'c': [(0, -8), (0, -7), (0, -6), (-1, -7)]}[L])]; [s.px(x + m * 6.6, y - 1 + q_, '#8c8890') for m in (-1, 1) for q_ in range(3) if L == 'b']
         if g('chapeu') == 'mestre': s.pol([(x - R - .6, y - 3), (x + R + .6, y - 3), (x + R + .6, y - 7), (x - R - .6, y - 7)], '#f4f0ec'); s.pol([(x - R, y - 6.6), (x - R - 3, y - 11), (x - 5, y - 16), (x, y - 15), (x + 5, y - 16.4), (x + R + 3, y - 11), (x + R, y - 6.6)], '#f4f0ec', 1)
         elif g('chapeu'): s.pol([(x - R - .4, y - 3), (x + R + .4, y - 3), (x + R, y - 7), (x + 3, y - 10.4), (x - 4, y - 10.4), (x - R, y - 7)], g('chapeu'))
     if L == 'c':  # de costas: braço que bate vai por trás da cabeça
