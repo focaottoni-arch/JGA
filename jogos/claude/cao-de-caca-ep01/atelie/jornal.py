@@ -41,6 +41,9 @@ def det_braco(g, k):
     if g == 'abre': c2 = lerp(R2[0], (x + 56, y + 92), k); m2 = lerp(R2[1], (x + 54, y + 74), k); t2 = 'descanso' if k < .4 else 'palma'; c1 = lerp(R1[0], (x - 52, y + 94), k)
     if g == 'gravata': c2 = lerp(R2[0], (x + 50, y + 88), k); m2 = lerp(R2[1], (x + 17, y + 52), k); t2 = 'descanso' if k < .5 else 'pinca'
     if g == 'dedo': c2 = lerp(R2[0], (x + 54, y + 92), k); m2 = lerp(R2[1], (x + 46, y + 60), k); t2 = 'descanso' if k < .4 else 'dedo'
+    if g == 'radio':  # leva o rádio até a boca (EP 05)
+        c2 = lerp(R2[0], (x + 50, y + 80), k); m2 = lerp(R2[1], (x + 30, y + 38), k); t2 = 'descanso' if k < .4 else 'pinca'
+        if k > .3: a, b = m2[0] - 9, m2[1] - 17; s.lin([(a - 5, b - 8), (a - 7, b - 26)], 2.2, '#14161c'); s.pol([(a - 9, b - 10), (a + 5, b - 8), (a + 3, b + 17), (a - 11, b + 15)], '#24262e'); s.pol([(a - 7, b - 6), (a + 2, b - 4.6), (a + 1.4, b + 1), (a - 7.6, b)], '#5c7c74', linha=0); [s.lin([(a - 7.6, b + 4 + q * 3), (a + .6, b + 5 + q * 3)], 1, '#5c6070', linha=0) for q in range(3)]; s.px(a + 1, b - 7, '#e04848'); s.px(a, b - 7, '#e04848')
     if g == 'queixo': c2 = lerp(R2[0], (x + 45, y + 86), k); m2 = lerp(R2[1], (x + 11, y + 37), k); t2 = 'descanso' if k < .5 else 'pinca'  # mão no queixo, pensando (EP 04)
     braco(s, O1, c1, m1, 17, c, t1, PD, -1, botao='#e8c060', z=1.12); braco(s, O2, c2, m2, 17, c, t2, PD, 1, botao='#e8c060', z=1.12); return s
 def cab(P, v, D, f=3.4):  # desloca a parte de baixo do rosto para o lado em que ele olha

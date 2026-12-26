@@ -124,6 +124,7 @@ def boneco(sp, L, p):
     def capa():  # sobretudo jogado nos ombros
         k = g('capa')
         if L == 'c': s.pol([(XO - 9.6 * z, omb + 2.4), (XO - 4, omb - .6), (XO + 4, omb - .6), (XO + 9.6 * z, omb + 2.4), (X + 9.4 * z, hip + 8), (X - 9.4 * z, hip + 8)], k); s.lin([(X, hip - 2), (X, hip + 7)], .9, esc(k, .4), linha=0)
+        elif lado and co >= 0: v_ = (0, 3, 1, 4)[co]; s.pol([(XO - 5, omb), (XO, omb - .4), (XO + 1, omb + 3), (X - 3, hip + 4), (X - 13, hip + 3 - v_), (X - 17, hip - 3 - v_), (X - 10, omb + 8)], k)  # correndo, o sobretudo abre para trás
         elif lado: s.pol([(XO - 6, omb + 1), (XO, omb - .4), (XO + 1.6, omb + 2), (X + .4, hip + 8), (X - 7.6, hip + 8.4)], k)
         else: [s.pol([(XO + m * 9.8 * z, omb + 2.6), (XO + m * 4.4, omb - .4), (XO + m * 5.2, omb + 6), (X + m * 6, hip + 8), (X + m * 10 * z, hip + 8)], k) for m in (-1, 1)]
     def cabeca():

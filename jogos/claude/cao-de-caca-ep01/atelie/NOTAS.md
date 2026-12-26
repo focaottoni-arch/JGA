@@ -65,3 +65,12 @@ O documento do autor não define nomes, falas exatas nem os ataques do chefe. O 
 
 ## Limites do autor
 Não revelar onde está #12-7, não decidir o destino dele, não mudar a personalidade do 17, nada de sangue ou morte explícita e não inventar o próximo episódio.
+
+## EP 05 — Caça ao Fantasma (em desenvolvimento)
+- `js/ep05.js` + `atelie/ep05.py` (gera lado17, ladodet, gesto17, cabecas17, cima17, sapato, poente, perfil, telhados, queda, percurso, percurso2, escadaria, objetos5, fundorua e `js/dados7.js`).
+- **Perseguição (`CACA`)**: cada fase tem objetos, o caminho do 17 (`c`: ponto + manobra), pontos de volta (`cp`) e falas. O 17 regula a própria velocidade pela distância; as manobras (salta, mortal, escala, parede, derruba) são só animação. `MODO = 'caca'`, `passoCaca` e `painelCaca`.
+- O detetive arranca devagar, tropeça em obstáculo baixo e perde fôlego. O policial da IA repete o rastro do jogador. Sem combate. Se a barra À VISTA zerar, volta ao último ponto do trecho.
+- **Câmeras do telhado**: `cobertura` (de lado, estado em `T5`, `tr5(x, y, zoom, giro)`), `ombro` (por cima do ombro, estado em `V5`), `vao` (de cima), `olhos17`, `pe5`, `rosto5`. `T5.k` = velocidade do tempo; `T5.sol` = sol gigante da câmera lenta.
+- Limites do autor: a polícia não descobre quem é o 17; nada de morte, combate ou disparo; o episódio não terminou e a próxima parte é pela perspectiva do 17, ainda por definir.
+- Um episódio em desenvolvimento libera o seguinte quando todas as cenas foram vistas (`epVisto`).
+- EP 03, "A saída": risco vermelho da testa ao chão no homem sentado (`sentado2`), pedido do autor.

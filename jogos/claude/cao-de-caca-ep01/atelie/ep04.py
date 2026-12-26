@@ -6,7 +6,7 @@ from jornal_cenas import *
 from bonecos import boneco, W as BW, H as BH
 from jornal import W as NW, H as NH
 OW, OH = 128, 104; PM = '#c08a64'; UN = '#26345a'; UC = '#31426e'; HM = '#1c181c'; PF = '#efc9ae'; JL = '#dfe5ec'; HF = '#7c4030'
-P5 = ['id', 'w0', 'w1', 'w2', 'w3', 'jo', 'av', 'fa', 'ou', 'gl']
+P5 = ['id', 'w0', 'w1', 'w2', 'w3', 'jo', 'av', 'fa', 'ou', 'gl', 'r0', 'r1', 'r2', 'r3', 'hu']
 B5 = dict(det=dict(c='#38445e', pele='#e2b492', h='#33292a', cam='#ece8e2', grav='#8c2638', lap='#5c6c8c', fr='curto', vol=1.2, bigode='#40302e', mecha='#d8d4dc', capa='#8c7054', sap='#1c1a20', z=1.12, alt=2, olho='#5c7484'), pol=dict(c=UN, pn='#1e2740', pele=PM, h=HM, chapeu='#1e2a4c', lap='#4c5c8c', fr='curto', vol=.3, z=1.08, olho='#4c3424'), pol2=dict(c=UN, pn='#1e2740', pele='#8c5c40', h='#1c181c', chapeu='#1e2a4c', lap='#4c5c8c', fr='curto', vol=.4, longo=5, z=1.02, olho='#3c2c24'), per=dict(c='#dfe5ec', pn='#5c6478', pele=PF, h=HF, luva='#5c88c0', fr='lado', vol=1.6, lap='#a8b4c4', z=1.02, olho='#4c7c6c'))
 # ---- policial ----
 def farda():
@@ -70,7 +70,7 @@ Q4 = [('nada', 1)] + [('abre', q / 4) for q in range(1, 5)] + [('aponta', q / 4)
 def camadas():
     K = '#120e18'; r = lambda s: s.fim(cor=K); R = lambda s: s.fim(contorno=0)[FY:FY + FH, FX:FX + FW]
     def rb(s, corte): a = s.cima.fim(cor=K); a[:CY + corte] = 0; b = s.fim(cor=K); m = b[..., 3] > 0; a[m] = b[m]; return a
-    G = [r(farda())] + [r(cabeca_pol(v)) for v in VI] + [rb(braco_pol(*q), 80) for q in Q4] + [r(novo())] * 3 + [r(jaleco())] + [r(cabeca_per(v)) for v in VI] + [rb(braco_per(*q), 77) for q in Q4] + [r(tras_per(v)) for v in VI] + [rb(det_braco('queixo', q / 4), 80) for q in range(1, 5)]; F = []
+    G = [r(farda())] + [r(cabeca_pol(v)) for v in VI] + [rb(braco_pol(*q), 80) for q in Q4] + [r(novo())] * 3 + [r(jaleco())] + [r(cabeca_per(v)) for v in VI] + [rb(braco_per(*q), 77) for q in Q4] + [r(tras_per(v)) for v in VI] + [rb(det_braco(a, q / 4), 80) for a in ('queixo', 'radio') for q in range(1, 5)]; F = []
     [F.extend([R(o(v, m)) for v in VI for m in OLHOS] + [R(b(v, m)) for v in VI for m in SOBR] + [R(c(v, m)) for v in VI for m in BOCA]) for o, b, c in ((olhos_pol, sobr_pol, boca_pol), (olhos_per, sobr_per, boca_per))]; folha(G, 8, '../img/policia.png', NW, NH); folha(F, 13, '../img/policia2.png', FW, FH); return G, F
 # ---- de costas, para a sala das gravações ----
 def costas(q):
