@@ -126,3 +126,11 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 ## Galeria de personagens
 - `js/galeria.js`, lista `GENTE`: retratos, textos e o capítulo em que cada coisa se abre (`[episódio, capítulo]`, o capítulo conta do zero). Quem não apareceu fica em sombra, sem nome.
 - Personagem novo: uma linha em `GENTE`. Não escrever ali nada que a história ainda não mostrou.
+
+## EP 11 — Samurai (v2.1)
+- Arte: `atelie/bustos11.py` (rosto), `montes11.py` e `ep11.py` (montanha, cachoeira, avião), `lutadores11.py` (63 poses do Samurai), `ep11b.py` (topo do prédio, rua do bar de manhã, corte do elevador vazio).
+- Código: `js/samurai11.js` (combate só dele) e `js/ep11.js` (sete capítulos). O rabo de cavalo é desenhado no jogo, elo por elo (`mecha11`), e entra por `F4.sam.antes`.
+- Combate: CORTE deixa marcas (até cinco), SAQUE atravessa e abre as marcas, GUARDA na hora certa apara e revida sozinha, PASSO é a esquiva, FOCO vira "Silêncio". O Imperador é o mesmo do EP 06 (mesma IA e golpes).
+- Arena vazia: `AR.vazia = 1` desliga torcida, telões e gritos; `arena6()` zera isso.
+- Falas do roteiro oficial: "#17-7 e #12-7...", "Dois da equipe perfeita?", "Será fácil...". Todo o resto dos diálogos é provisório.
+- Limites do autor: não dizer quem ligou nem quem contratou o Samurai; o detetive não sabe quem ele é; o fim do Imperador é só sugerido.

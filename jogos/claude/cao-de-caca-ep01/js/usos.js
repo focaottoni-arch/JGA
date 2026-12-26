@@ -69,6 +69,13 @@ const USOS = {
   '10.5': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 policia objetos4 objetos6 rua7 objetos7 fone7 objetos9 ap10 fundoap10 objetos10',
   '10.6': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 objetos7 objetos9 via10 fundovia10 homens10 homens10b bustos10 bustos10r objetos10',
   '10.7': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 lut_l8 homens8 beco8 objetos7 objetos9 via10 fundovia10 homens10 homens10b bustos10 bustos10r objetos10',
-  '10.8': 'objetos bonecos2 objetos2 objetos3 jornal jornal2 ruafab objetos4 objetos6 lut_l8 homens8 beco8 objetos7 fundovia10 bustos10 bustos10r'
+  '10.8': 'objetos bonecos2 objetos2 objetos3 jornal jornal2 ruafab objetos4 objetos6 lut_l8 homens8 beco8 objetos7 fundovia10 bustos10 bustos10r',
+  '11.0': 'fone7 ceu11 monte11a monte11b monte11c cach11 fundocach11 agua11 janela11 nuvem11 jato11 cabine11 poltrona11 costas11 bustos11 bustos11r lut_sam',
+  '11.1': 'objetos objetos2 objetos3 objetos4 gente6 objetos6 lut_bra lut_l8 objetos7 praca9 objetos9 bustos11 bustos11r lut_sam topo11 fundotopo',
+  '11.2': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 gente6 objetos6 rua8 beco8 objetos7 fundobeco bustos11 bustos11r lut_sam topo11 rua11',
+  '11.3': 'objetos objetos2 objetos3 objetos4 bustos6 bustos6r gente6 bar6 balcao6 objetos6 bustos11 bustos11r lut_sam rua11 corte11 fundorua11',
+  '11.4': 'bustos6 bustos6r arena6 grade60 grade61 fundoarena bustos11 bustos11r lut_sam lut_impx',
+  '11.5': 'lut_imp arena6 grade60 grade61 lut_sam lut_impx',
+  '11.6': 'bustos6 bustos6r arena6 grade60 grade61 fundoarena bustos11 bustos11r lut_sam lut_impx'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');

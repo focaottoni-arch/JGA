@@ -112,7 +112,7 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             v = J['v' + n] / np.linalg.norm(J['v' + n]); d = V_(-v[2], 0, v[0]); d = d if d[0] > -.2 or v[2] > -.2 else -d; f0 = J[f]; a = pr(f0 + v * 1.2 - d * .8); b = pr(f0 + v * 1.4 + d * 3.); s.lin([a[:2], b[:2]], [3.8 * z, 3.2 * z], g('sap', pl)); (s.lin([xy(f), md(f, 'j' + n, .4)], 4.5 * z, g('sap')) if g('bota') else None)
         add(prof(f) - .2, pe_); o, m, h_ = 'o' + n, 'c' + n, 'm' + n; mg = g('manga', c)
         def braco(o=o, m=m, h_=h_, n=n):
-            s.lin([xy(o), xy(m)], [4.8 * z * g('zb', 1), 4.2 * z * g('zb', 1)], mg); s.lin([xy(m), md(m, h_, .9)], [4.2 * z * g('zb', 1), 3.2 * z * g('zb', 1)], g('ante', mg), linha=0)
+            s.lin([xy(o), xy(m)], [4.8 * z * g('zb', 1), 4.2 * z * g('zb', 1)], mg); s.lin([xy(m), md(m, h_, .9)], [4.2 * z * g('zb', 1), g('mboca', 3.2) * z * g('zb', 1)], g('ante', mg), linha=0)
             if g('braca'): s.lin([md(o, m, .45), md(o, m, .7)], 4.6 * z, g('braca'), linha=0)
             if g('risca') and mg != pl: s.lin([md(o, m, .2), xy(m), md(m, h_, .7)], 1, g('risca'), linha=0)
             if g('pulso'): [s.lin([md(m, h_, .62 + .13 * i), md(m, h_, .66 + .13 * i)], 3.7, k_, linha=0) for i, k_ in enumerate(g('pulso'))]
@@ -167,6 +167,14 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             L_ = lambda i, j, e, c_, **q: s.lin([tuple(pa[t] + (pb[t] - pa[t]) * i for t in (0, 1)), tuple(pa[t] + (pb[t] - pa[t]) * j for t in (0, 1))], e, c_, **q); L_(0, 1, 1.5, k); L_(0, .22, 3.4, k); L_(.2, .7, 3, cla(k, .12)); L_(.34, .56, 1, '#c03850', linha=0)
             if rf == 'm': s.lin([(pm_[0], pm_[1] + 1), (pm_[0] + (pa[0] - pb[0]) * .05, pm_[1] + 4)], 1.8, k)
         add((max(prof('md'), prof('me')) + .9) if rf == 'm' else (pa[2] + pb[2]) / 2 + (.4 if st < 0 else -.4), arma)
+    if g('espada'):  # espada do Samurai (EP 11): bainha atravessada nas costas; p['lam'] = lâmina na mão direita, (para a frente, para fora)
+        tw_ = p.get('tw', 0); r_ = lambda v: V_(v[0] * cs(tw_) - v[1] * sn(tw_), v[0] * sn(tw_) + v[1] * cs(tw_), v[2]); e_ = J['t'] - J['q']; top = J['t'] + r_(V_(-4.2, 6.2, 0)) + e_ * .12; bai = J['q'] + r_(V_(-5.2, -8.4, 0)) - e_ * .06; dv = (top - bai) / np.linalg.norm(top - bai); L2 = lambda A, B, e, c_, **q: s.lin([pr(A)[:2], pr(B)[:2]], e, c_, **q)
+        def bainha(): L2(bai, top, 2.4, '#1c1a22'); L2(bai + dv * 1, bai + dv * 2, 2.4, '#c49a48', linha=0); (None if p.get('lam') else (L2(top + dv * .4, top + dv * 1.2, 4.6, '#c49a48'), L2(top + dv * 1.6, top + dv * 8, 2.2, '#e4dcc8'), [s.px(*pr(top + dv * k)[:2], '#2c3a40') for k in (3, 5, 7)]))
+        add(pr((top + bai) / 2)[2] + (1.6 if st < 0 else -1.6), bainha)
+        if p.get('lam'):
+            a_, b_ = p['lam']; v = r_(V_(sn(a_) * cs(b_), sn(b_), -cs(a_) * cs(b_))); m_ = J['md']; ponta = m_ + v * 21
+            def lamina(): L2(m_ - v * 4, m_ + v * 1.6, 2, '#e4dcc8'); L2(m_ + v * 2.6, ponta, 1.5, '#e8eef4'); L2(m_ + v * 1.8, m_ + v * 2.6, 3.8, '#c49a48', linha=0); s.px(*pr(ponta)[:2], '#ffffff')
+            add(pr(m_ + v * 6)[2] + (1.4 if pr(m_)[2] > prof('t') else -.8), lamina)
     # cabeça: inclinação na tela e lado que ela mostra
     a, b = xy('t'), xy('k'); ro = math.degrees(math.atan2(b[0] - a[0], a[1] - b[1])) if abs(b[0] - a[0]) + abs(b[1] - a[1]) > 3 else 0; ro *= 1 if p.get('inv') or p.get('pi') or abs(ro) > 40 else .45; t2 = (th + p.get('tw', 0) * .3 + p.get('hy', 0)) % 360; vis = 'l' if t2 < 45 or t2 > 315 else 'b' if t2 < 135 else 'e' if t2 < 225 else 'c'
     add(prof('k') + (.9 if st > -.3 else .3), lambda: (s.lin([xy('t'), md('t', 'k', .5)], 4 * z, esc(pl, .12), linha=0), cabeca(s, *xy('k'), sp, vis, ro, p.get('exp', 'n')))); [f() for _, _, f in sorted(F, key=lambda q: q[:2])]; return s.fim(cor='#120c18')
