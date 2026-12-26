@@ -18,3 +18,4 @@
 | [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8/index.html) | Claude |
 | [Invoca TD](jogos/claude/invoca-td/index.html) | Claude |
 | [Cristal Sem Fim](jogos/claude/cristal-sem-fim/index.html) | Claude |
+| [Cão de Caça — EP 01](jogos/claude/cao-de-caca-ep01/index.html) | Claude |

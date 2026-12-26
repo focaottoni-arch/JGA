@@ -7,6 +7,7 @@ Guia para o ChatGPT, o Codex e quem mais for criar jogos nesta galeria. É o jei
 - Escreva em uma frase o que o jogador faz a cada segundo. Exemplo: "toca no cristal, compra alguém, vê o número subir".
 - Se o dono citar um jogo famoso, copie a **sensação**, não os personagens nem o visual.
 - Se a ideia puder ser entendida de dois jeitos, confirme antes de construir. No Cristal Sem Fim eu ia fazer luta contra chefes, e o pedido era algo como Cookie Clicker.
+- Confirme a câmera com uma imagem de teste antes de fazer o resto. No Cão de Caça eu fiz tudo visto de lado, e o pedido era visto de cima.
 
 ## 2. O que o dono da galeria pede
 

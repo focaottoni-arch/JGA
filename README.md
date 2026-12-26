@@ -17,5 +17,6 @@
 | [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-8/jogo-surpresa-8.apk) |
 | [Invoca TD](jogos/claude/invoca-td/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/invoca-td/invoca-td.apk) |
 | [Cristal Sem Fim](jogos/claude/cristal-sem-fim/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cristal-sem-fim/cristal-sem-fim.apk) |
+| [Cão de Caça — EP 01](jogos/claude/cao-de-caca-ep01/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk) |
 
 [Anotações](ANOTACOES.md) · [Academia de jogos](ACADEMIA.md) · [Como criar jogos](COMO-CRIAR-JOGOS.md) · [A protagonista](personagens/PROTAGONISTA.md)

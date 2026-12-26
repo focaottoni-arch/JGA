@@ -19,6 +19,7 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - [x] [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8) — tema surpresa, anime em 3D (não é pixel art)
 - [x] [Invoca TD](jogos/claude/invoca-td) — tower defense com gacha, evolução e time de 6, personagens de anime originais
 - [x] [Cristal Sem Fim](jogos/claude/cristal-sem-fim) — jogo de tocar e crescer, com time de 12 e auras raras
+- [x] [Cão de Caça — EP 01](jogos/claude/cao-de-caca-ep01) — história em pixel, vista de cima, com luta e perseguição
 
 ## GPT
 
@@ -77,3 +78,6 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Corpo mais alto, com joelho e cotovelo, deixa o personagem de pixel menos infantil que o boneco baixinho.
 - Muita gente na tela: deixe prontas as folhas espelhadas e escurecidas. Aqui o pior caso foi de 14 para uns 20 quadros por segundo num processador 6 vezes mais lento.
 - Notas técnicas do Cristal Sem Fim em `jogos/claude/cristal-sem-fim/atelie/NOTAS.md`.
+- Jogo de história: escreva o roteiro como funções geradoras (`yield fala(...)`). Dá para ler de cima para baixo e pular cena sem travar.
+- Perseguição com paredes: faça quem persegue seguir o rastro do jogador. Contorna prédio sem calcular rota.
+- Notas técnicas do Cão de Caça em `jogos/claude/cao-de-caca-ep01/atelie/NOTAS.md` (tem spoiler).
