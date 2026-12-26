@@ -35,11 +35,19 @@ O documento do autor não define nomes, falas exatas nem os ataques do chefe. O 
 - Homem careca: `carecaIA` em `js/luta.js`. `e.fase` muda o jeito dele (0 confiante, 1 desesperado, 2 em pânico) e `e.piso` é a vida em que a luta para e a cena entra.
 - Vozes: `js/voz.js` lê as falas com a voz do próprio celular, com um tom para cada personagem. Sem voz em português, ficam legenda e bipes.
 
+## Cena "Ao vivo" (fim do EP 03)
+- `js/aovivo.js`: o telejornal, a sala com a TV e as legendas. `atelie/jornal.py` desenha o detetive e a apresentadora; `atelie/jornal_cenas.py`, o estúdio, a fábrica, a viatura e a sala.
+- Cada pessoa é feita de camadas: corpo, cabeça em 3 giros, olhos, sobrancelhas, boca e braços. A boca segue a letra que está sendo escrita, e continua enquanto a voz do celular fala.
+- Cortes de câmera ficam em `PLANO`; a cena pede `corte('det', 11)` e a câmera se aproxima sozinha.
+- O detetive ainda não tem nome. Quando o autor escolher, troque a tarja `['DETETIVE', ...]`.
+- Nomes provisórios: canal "Vértice" e fábrica "Leite Luares".
+
 ## O que os EPs 02 e 03 ensinaram
 1. Fundo desfocado barato: pinte bem pequeno e amplie com suavização, tudo de uma vez só.
 2. Boneco pequeno ampliado perde o rosto. Em plano fechado, use o desenho grande.
 3. Antes de abrir uma passagem nova, mostre na câmera o que mudou. A seta vai para o próximo passo, não para o objetivo atrás da parede.
-4. O encerramento de cada episódio só marca "concluído" na tela final.
+4. Fundo desfocado em tela cheia: deixe pronto uma vez por plano e só copie. Ampliar a cada quadro custa caro.
+5. O encerramento de cada episódio só marca "concluído" na tela final.
 
 ## Limites do autor
 Não revelar onde está #12-7, não decidir o destino dele, não mudar a personalidade do 17, nada de sangue ou morte explícita e não inventar o próximo episódio.

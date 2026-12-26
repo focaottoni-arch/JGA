@@ -84,4 +84,4 @@ let TUN = null; const VEU = [0, 1].map(i => { const k = document.createElement('
     cx.restore();
     if (t > 2.4) Som.musica('partida'); if (t > D - 2.6 && !pretoV) pretoV = 1 / 2.4; }; }, p: () => t >= D, fim() { cena.tela = null; preto = 1; pretoV = 0; } };
 }
-function* aSaida() { Som.musica(null); cenario(null); preto = 1; som('portao'); yield 1; pretoV = -.5; yield frontal(); cena.tela = null; preto = 1; pretoV = 0; yield 1; yield telaFinal(); paraMenu(); }
+function* aSaida() { Som.musica(null); cenario(null); preto = 1; som('portao'); yield 1; pretoV = -.5; yield frontal(); cena.tela = null; preto = 1; pretoV = 0; yield 1.4; }  // segue em aovivo.js
