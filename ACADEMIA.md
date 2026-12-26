@@ -80,4 +80,5 @@ Cada pasta tem o APK (Android 7+) e o `index.html`, que abre direto no navegador
 - Notas técnicas do Cristal Sem Fim em `jogos/claude/cristal-sem-fim/atelie/NOTAS.md`.
 - Jogo de história: escreva o roteiro como funções geradoras (`yield fala(...)`). Dá para ler de cima para baixo e pular cena sem travar.
 - Perseguição com paredes: faça quem persegue seguir o rastro do jogador. Contorna prédio sem calcular rota.
+- Episódio precisa de final próprio: cena de encerramento, tela de concluído, progresso salvo e menu que não recomeça sozinho. No Cão de Caça isso faltou na primeira versão.
 - Notas técnicas do Cão de Caça em `jogos/claude/cao-de-caca-ep01/atelie/NOTAS.md` (tem spoiler).

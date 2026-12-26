@@ -1,6 +1,7 @@
 // Base: salvar, tela deitada, vários dedos e ajudantes de desenho.
-const CHV = 'jga-cao-de-caca', S = { v: 1, pos: 0, max: 0, op: { mus: 6, sfx: 8, dif: 1, auto: 0, setas: 0, trem: 1 }, ch: { vida: 0, forca: 0, foco: 0 }, est: { quedas: 0, golpes: 0, perf: 0, t: 0 }, zerou: 0 };
+const CHV = 'jga-cao-de-caca', S = { v: 1, pos: 0, max: 0, op: { mus: 6, sfx: 8, dif: 1, auto: 0, setas: 0, trem: 1 }, ch: { vida: 0, forca: 0, foco: 0 }, est: { quedas: 0, golpes: 0, perf: 0, t: 0 }, zerou: 0, ep: 0, eps: {} };
 (() => { try { const q = JSON.parse(localStorage.getItem(CHV)); if (q && q.v === 1) for (const k in S) if (q[k] !== undefined) S[k] = S[k] && typeof S[k] === 'object' ? Object.assign(S[k], q[k]) : q[k]; } catch (e) { } })();
+if (S.zerou && !S.eps[1]) { S.eps[1] = { ok: 1, max: 6 }; S.max = 6; if (!S.pos) S.pos = 6; }  // quem terminou a versão antiga continua no encerramento novo
 const salva = () => { try { localStorage.setItem(CHV, JSON.stringify(S)); } catch (e) { } };
 const VH = 360, cv = document.getElementById('c'), mundo = document.createElement('canvas'), mx = mundo.getContext('2d'); let cx = cv.getContext('2d'), VW = 640, ESC = 1, PX = 4, MW = 400, MH = 216, EMPE = 0;
 function medir() { const d = Math.min(window.devicePixelRatio || 1, 3), w = Math.max(1, Math.round(innerWidth * d)), h = Math.max(1, Math.round(innerHeight * d)); cv.width = w; cv.height = h; EMPE = h > w * 1.02; ESC = h / VH; VW = w / ESC; PX = Math.max(1, Math.ceil(h / 262)); MW = Math.min(Math.ceil(w / PX), 640); if (EMPE) return; if (Math.ceil(w / PX) > 640) PX = Math.ceil(w / 640); MW = Math.ceil(w / PX); MH = Math.ceil(h / PX); mundo.width = MW; mundo.height = MH; mx.imageSmoothingEnabled = cx.imageSmoothingEnabled = false; }

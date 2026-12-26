@@ -45,7 +45,7 @@ function jogador(L, c, dt) {
     if (j.esqCd <= 0 && usa('esq')) { muda(j, 'esquiva'); j.perf = 0; if (n > .3) olha(j, c.dx, c.dy); j.ex = j.ux; j.ey = j.uy; j.esqCd = .55; aviso(L, 'esquiva', { x: j.x, y: j.y }); }
   }
   if (j.st === 'livre' || j.st === 'defesa') {
-    if (usa('soco')) golpeia(L, 'soco'); else if (usa('chute')) golpeia(L, 'chute'); else if (c.def) { if (j.st !== 'defesa') muda(j, 'defesa'); const a = perto(L, 150); if (a) olha(j, a.x - j.x, a.y - j.y); else if (n > .4) olha(j, c.dx, c.dy); } else { if (j.st === 'defesa') muda(j, 'livre'); if (n > .2) { const k = Math.min(1, n) / n; mx = c.dx * k * 118; my = c.dy * k * 118; olha(j, c.dx, c.dy); } }
+    if (usa('soco')) golpeia(L, 'soco'); else if (usa('chute')) golpeia(L, 'chute'); else if (c.def) { if (j.st !== 'defesa') muda(j, 'defesa'); const a = perto(L, 150); if (a) olha(j, a.x - j.x, a.y - j.y); else if (n > .4) olha(j, c.dx, c.dy); } else { if (j.st === 'defesa') muda(j, 'livre'); if (n > .2) { const k = Math.min(1, n) / n; const v = L.rua ? 136 : 118; mx = c.dx * k * v; my = c.dy * k * v; olha(j, c.dx, c.dy); } }
   } else if (j.st === 'golpe') {
     const g = GOLPES[j.g], dur = g.f.reduce((a, f) => a + f[1], 0); if (j.t < .1) { mx = j.imx; my = j.imy; } if (j.t >= g.h[0] && j.t <= g.h[1]) for (const e of L.ini) if (!j.ac.has(e) && e.st !== 'chao') { const d = ate(e, j), p = (e.x - j.x) * j.ux + (e.y - j.y) * j.uy; if (d < g.al && (d < 13 || p > d * .4) && fere(L, e, g.d, g.emp, g.cai, j.ux, j.uy)) j.ac.add(e); }
     if (j.t >= dur) { j.seqT = .3; muda(j, 'livre'); } else if (j.t > g.h[1] + .02 && (j.buf === 'soco' || j.buf === 'chute')) { const k = j.buf; j.buf = null; j.seqT = 1; if (n > .5) olha(j, c.dx, c.dy); golpeia(L, k); }
@@ -83,7 +83,7 @@ function chefeIA(L, e, dt) {
 // Fuga: pontos do caminho, seguranças que surgem e carros nas avenidas abertas
 const CAMINHO = [[300, 980], [300, 620], [700, 620], [700, 980], [1100, 980], [1100, 620], [1100, 260], [700, 260], [700, 104]];
 const BARREIRA = [[400, 950], [400, 1010], [270, 470], [330, 470], [670, 470], [730, 470], [800, 590], [800, 650], [180, 590], [180, 650], [460, 230], [460, 290], [1170, 590], [1170, 650], [270, 1090], [330, 1090], [670, 1090], [730, 1090], [1070, 1090], [1130, 1090], [668, 44], [732, 44]];
-function iniciaRua(L) { L.rua = { i: 0, v: [92, 102, 110][DIF.indexOf(L.dif)] || 100, carros: [], ct: 1, ondas: new Set(), t: 0 }; }
+function iniciaRua(L) { L.rua = { i: 0, v: [106, 118, 127][DIF.indexOf(L.dif)] || 100, carros: [], ct: 1, ondas: new Set(), t: 0 }; }
 function passoRua(L, dt) {
   const R = L.rua, j = L.j; R.t += dt; const n = CAMINHO[R.i]; if (n && hyp(n[0] - j.x, n[1] - j.y) < (R.i === CAMINHO.length - 1 ? 30 : 58)) { R.i++; if (R.i < CAMINHO.length) { const a = CAMINHO[R.i], b = CAMINHO[R.i - 1], m = hyp(a[0] - b[0], a[1] - b[1]); if (R.i % 2 === 0 || R.i > 5) { const q = .62; for (const s of [-18, 18]) if (L.ini.length < 6) poe(L, s < 0 ? 'seg1' : 'seg2', b[0] + (a[0] - b[0]) * q + (a[1] !== b[1] ? s : 0), b[1] + (a[1] - b[1]) * q + (a[0] !== b[0] ? s : 0)).cd = .3; aviso(L, 'emboscada'); } } else { aviso(L, 'chegou'); } }
   for (const e of L.ini) if (['anda'].includes(e.st) && ate(e, j) > 300 && L.trilha.length > 26) { const p = L.trilha[L.trilha.length - 24]; e.x = p[0]; e.y = p[1]; }  // ninguém fica para trás de vez

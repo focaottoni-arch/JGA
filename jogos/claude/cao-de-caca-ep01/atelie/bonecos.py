@@ -1,7 +1,7 @@
 # Bonecos vistos de cima (3/4), em três lados: b baixo, c cima, l lado. A esquerda é o lado espelhado.
 from pixel import *
 W, H = 84, 80; CX, PE = 42, 70
-PO = ['id', 'w0', 'w1', 'w2', 'w3', 'p1', 'p2', 'k1', 'ro', 'ro2', 'bl', 'hu', 'ca', 'wi', 'sw', 'fa', 'av', 'si', 'jo', 'gl']
+PO = ['id', 'w0', 'w1', 'w2', 'w3', 'p1', 'p2', 'k1', 'ro', 'ro2', 'bl', 'hu', 'ca', 'wi', 'sw', 'fa', 'av', 'si', 'jo', 'gl', 'r0', 'r1', 'r2', 'r3', 'bo', 'ce']
 esc = lambda c, k: '#%02x%02x%02x' % tuple(int(v) for v in mist(hexc(c), (16, 10, 28), k)); cla = lambda c, k: '#%02x%02x%02x' % tuple(int(v) for v in mist(hexc(c), (255, 246, 230), k))
 def arma(s, t, x, y, a, z=1):
     ux, uy = math.sin(math.radians(a)), -math.cos(math.radians(a))
@@ -9,14 +9,26 @@ def arma(s, t, x, y, a, z=1):
     if t == 'rolo': s.lin([(x - ux * 2, y - uy * 2), (x + ux * 15, y + uy * 15)], 2, '#7c5438'); s.lin([(x + ux * 2, y + uy * 2), (x + ux * 12, y + uy * 12)], 4, '#c4986c')
     if t == 'bastao': s.lin([(x - ux * 3, y - uy * 3), (x + ux * 15, y + uy * 15)], 2.4, '#26262e')
 def boneco(sp, L, p):
-    s = Des(W, H); s.lim = 100; g = sp.get; pl = g('pele', '#f0d0b8'); c = sp['c']; pn = g('pn', c); h = sp['h']; z = g('z', 1.); alt = g('alt', 0); lado = L == 'l'; b = p in ('w1', 'w3'); y0 = PE - (1 if b else 0)
+    s = Des(W, H); s.lim = 100; g = sp.get; pl = g('pele', '#f0d0b8'); c = sp['c']; pn = g('pn', c); h = sp['h']; z = g('z', 1.); alt = g('alt', 0); lado = L == 'l'; b = p in ('w1', 'w3'); co = int(p[1]) if p in ('r0', 'r1', 'r2', 'r3') else -1; y0 = PE - (1 if b else 0); ar_ = 3 if co in (0, 2) else 0  # ar_ = altura do salto na corrida
     baixo = {'ro': 15, 'ro2': 16, 'jo': 8, 'si': 6}.get(p, 0); inc = {'hu': -3.5, 'p1': 2.5, 'p2': 3, 'k1': -3, 'sw': 3, 'wi': -1.5, 'ro': 4, 'ro2': 7, 'av': 1}.get(p, 0) if lado else 0
-    hip = y0 - 14 - alt * .5 + baixo * .72; omb = hip - 12 - alt * .5 + baixo * .12; cab = omb - 7.6 + (1 if p == 'hu' else 0); lx = 5.2 * z; X = CX + inc * .4; XO = CX + inc; XH = CX + inc * 1.5
+    if co >= 0 and lado: inc = 5
+    hip = y0 - ar_ + (1 if co in (1, 3) else 0) - 14 - alt * .5 + baixo * .72; omb = hip - 12 - alt * .5 + baixo * .12; cab = omb - 7.6 + (1 if p == 'hu' else 0); lx = 5.2 * z; X = CX + inc * .4; XO = CX + inc; XH = CX + inc * 1.5
     if not lado and p in ('p1', 'p2', 'k1', 'sw'): d = 1.6 if L == 'b' else -1.6; omb += d; cab += d
-    s.eli(0, 0, .1, .1, c) if 0 else None
+    if co >= 0 and not lado: omb += .8; cab += 1.8 if L == 'b' else .4
+    if p == 'ce': cab += 1.2
     # pernas
     q = {'w0': (6, -6), 'w1': (2, -1), 'w2': (-6, 6), 'w3': (-1, 2), 'p1': (6, -6), 'p2': (7, -7), 'sw': (7, -7), 'wi': (4, -5), 'hu': (3, -5)}.get(p, (0, 0)); sap = g('sap', '#1c1a22')
     def perna(k, w=4.8 * z):
+        fr_ = co >= 0 and (k == 0) == (co < 2)
+        if co >= 0 and lado:
+            if co in (0, 2): j, f = ((X + 7, hip + 5), (X + 12, y0 - 4)) if fr_ else ((X - 4, hip + 7), (X - 12.5, y0 - 9))
+            else: j, f = ((X + 2.5, hip + 7), (X - 2, y0 - 1.6)) if fr_ else ((X + 5.5, hip + 5), (X - 1.5, y0 - 7))
+            s.lin([(X, hip), j, f], [w, w * .85], pn); u = 1 if fr_ else -.2; s.lin([(f[0] - .6, f[1] + 1.2 + (0 if fr_ else -1.6)), (f[0] + 2.8, f[1] + (.6 if fr_ else 2.4))], 3.2, sap); return
+        if co >= 0:
+            m = 1 if k == 0 else -1; x = X + m * 2.8 * z; up = (0 if co in (1, 3) else 2) if fr_ else (8 if co in (0, 2) else 5)
+            if fr_ or L == 'b': s.lin([(x, hip), (x + m * .4, y0 - 2 - up)], [w, w * .85], pn); s.lin([(x - .8, y0 - .4 - up), (x + 1, y0 - .4 - up)], 3.4, sap)
+            else: s.lin([(x, hip), (x, y0 - 3 - up)], [w, w * .9], pn); s.eli(x, y0 - 2 - up, 2.5, 2.9, sap)
+            return
         if lado:
             f = q[k]; x = X + (1.4 if k == 0 else -1.4) + f; yy = y0 - (abs(f) > 5) * .6 - ((p == 'w1' and k == 1) or (p == 'w3' and k == 0)) * 3
             if p == 'k1' and k == 0: s.lin([(X + 1, hip), (X + 9, hip - 1), (X + 17, hip - 3)], [w, w * .85], pn); s.lin([(X + 17, hip - 5), (X + 18.4, hip - 1)], 3.6, sap); return
@@ -60,8 +72,15 @@ def boneco(sp, L, p):
             if p == 'gl' and k == 0: hx, hy = X + 5, omb - 7
             if p == 'hu': hx, hy = ox + m * 5, omb + 6
             if p in ('jo', 'ro', 'ro2', 'si'): hx, hy = X + m * 4, omb + 11
-        mx_, my = (ox + hx) / 2 + (0 if lado else m * 1.6), (oy + hy) / 2 + (1 if lado else .5); mgc = pl if g('nu') else c
+        if p in ('bo', 'ce') and k == 0: hx, hy = (XO + (3 if p == 'bo' else 8), omb + (5 if p == 'bo' else 4)) if lado else (X + (1 if p == 'bo' else 2.4), omb + (5.4 if p == 'bo' else 4.6) * (1 if L == 'b' else 1))
+        cot = None
+        if co >= 0:
+            fr_ = (k == 0) != (co < 2)  # braço contrário à perna da frente
+            if lado: cot, hx, hy = ((XO + 3, omb + 8), XO + 9.5, omb + 3) if fr_ else ((XO - 7, omb + 5), XO - 5.4, omb + 11); a = 60 if fr_ else 200
+            else: cot, hx, hy = ((ox + m * 3, omb + 7), X + m * 4.6, omb + 4.4) if fr_ else ((ox + m * 3.4, omb + 5.6), ox + m * 2.6, omb + 11); a = 30 * m if fr_ else 180 - m * 20
+        mx_, my = cot or ((ox + hx) / 2 + (0 if lado else m * 1.6), (oy + hy) / 2 + (1 if lado else .5)); mgc = pl if g('nu') else c
         s.lin([(ox, oy), (mx_, my), (hx, hy)], [w, w * .86], mgc); s.eli(hx, hy, 2.1 * z, 2.1 * z, mao)
+        if p == 'ce' and k == 0 and L != 'c': (s.pol([(hx + .4, hy - 6), (hx + 2.4, hy - 6.4), (hx + 1.4, hy + 1), (hx - .6, hy + 1)], '#7c8cac') if lado else s.pol([(hx - 3.4, hy - 5), (hx + 1.6, hy - 5), (hx + 1.6, hy + 1.4), (hx - 3.4, hy + 1.4)], '#7c8cac')); s.px(hx - 2.4 if not lado else hx + 1, hy - 4, '#90b8f0')
         if ar: arma(s, ar, hx, hy, a, z)
     def tronco():
         T = (4.6 if lado else 6.8) * z; bt = (4.2 if lado else 5.4) * z * g('cin', 1)
@@ -74,7 +93,7 @@ def boneco(sp, L, p):
             if g('num'): s.ret(fx + .5, omb + 3.4, 3, 2.2, '#e8e8e8', linha=0)
             if g('mancha'): s.pol([(fx - 3, omb + 5), (fx + 3, omb + 4), (fx + 3.4, hip + 2), (fx + 1, hip + 9), (fx - 1, hip + 2), (fx - 3, hip + 6)], '#7c2450', linha=0)
         if g('saia'):
-            r = 3 if p[:1] == 'w' else 2; s.pol([(X - bt, hip - 1), (X + bt, hip - 1), (X + bt + r, y0 - 4), (X - bt - r, y0 - 4)] if p != 'si' else [(X - bt, hip - 1), (X + bt + (6 if lado else 0), hip - 1), (X + bt + (6 if lado else 1), hip + 6), (X - bt, hip + 6)], c)
+            r = 3 if p[:1] == 'w' or co >= 0 else 2; s.pol([(X - bt, hip - 1), (X + bt, hip - 1), (X + bt + r, y0 - 4), (X - bt - r, y0 - 4)] if p != 'si' else [(X - bt, hip - 1), (X + bt + (6 if lado else 0), hip - 1), (X + bt + (6 if lado else 1), hip + 6), (X - bt, hip + 6)], c)
             if g('mancha') and L != 'c': s.pol([(X - 2, hip - 1), (X + 3, hip - 1), (X + 3, hip + 5), (X + 1, hip + 9), (X - .5, hip + 4), (X - 2, hip + 6)], '#7c2450', linha=0)
         if g('av') and p[:2] != 'ro': s.pol([(X - bt - .4, hip - 2), (X + bt + .4, hip - 2), (X + bt + .6, hip + 8), (X - bt - .6, hip + 8)] if p not in ('si', 'jo') else [(X - bt, hip - 2), (X + bt, hip - 2), (X + bt, hip + 4), (X - bt, hip + 4)], g('av')) if L != 'c' else s.lin([(X - bt, hip - 1), (X + bt, hip - 1)], 1.4, g('av'), linha=0)
         if g('len'): s.lin([(XO - 3, omb + .4), (XO + 3, omb + .4)], 2.4, g('len'), linha=0)
@@ -122,8 +141,10 @@ E_ = dict(novo=dict(c='#8c9098', pn='#6c7078', h='#23242f', num=1, vol=1.2), moc
 if __name__ == '__main__':
     from multiprocessing import Pool
     with Pool() as po: A = po.starmap(boneco, [(sp, L, p) for sp in E_.values() for L in 'bcl' for p in PO], 16)
-    folha(A, 20, '../img/bonecos.png', W, H); F = Image.open('../img/bonecos.png').convert('RGBA'); R = Image.new('RGBA', (20 * 44, 9 * 60), (150, 128, 104, 255))
+    folha(A, len(PO), '../img/bonecos.png', W, H); F = Image.open('../img/bonecos.png').convert('RGBA'); R = Image.new('RGBA', (20 * 44, 9 * 60), (150, 128, 104, 255))
     for l in range(3): [R.alpha_composite(F.crop((i * W + 20, (9 + l) * H + 18, i * W + 64, (9 + l) * H + 78)), (i * 44, l * 60)) for i in range(20)]
-    for n, e in enumerate([0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]):
-        for k, (l, p) in enumerate([(0, 0), (1, 0), (2, 14), (0, 16)]): R.alpha_composite(F.crop((p * W + 18, (e * 3 + l) * H + 12, p * W + 70, (e * 3 + l) * H + 78)), ((n % 4 * 4 + min(k, 4)) * 52, 184 + n // 4 * 68))
-    R = R.crop((0, 0, 880, 400)); R.resize((1760, 800), 0).save('/tmp/claude-0/s/517855248896/scratchpad/n11.png')
+    R = Image.new('RGBA', (12 * 60, 4 * 66), (150, 128, 104, 255))
+    for n, e in enumerate([3, 11, 12, 9]):
+        for l in range(3): [R.alpha_composite(F.crop(((20 + k) * W + 12, (e * 3 + l) * H + 12, (20 + k) * W + 72, (e * 3 + l) * H + 78)), ((l * 4 + k) * 60, n * 66)) for k in range(4)]
+    for k, (l, p) in enumerate([(0, 24), (0, 25), (2, 24), (2, 25), (1, 25)]): R.alpha_composite(F.crop((p * W + 12, (9 + l) * H + 12, p * W + 72, (9 + l) * H + 78)), (k * 60, 66))
+    R.resize((1440, 528), 0).save('/tmp/claude-0/s/517855248896/scratchpad/n11.png')

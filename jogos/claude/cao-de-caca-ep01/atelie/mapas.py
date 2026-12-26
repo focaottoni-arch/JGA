@@ -121,7 +121,7 @@ def objetos():
 if __name__ == '__main__':
     M = dict(restaurante=restaurante(), servico=servico(), cozinha=cozinha(), galpao=galpao(), rua=rua()); ob = objetos()
     for n, i in M.items(): i.quantize(128, dither=0).save(f'../img/{n}.png', optimize=True)
-    A = json.load(open('../img/atores.json')) if 0 else None; vel = open('../js/dados.js').read(); at = vel.split('const AT = ')[1].split(', OB = ')[0]
+    A = json.load(open('../img/atores.json')) if 0 else None; vel = open('../js/dados.js').read(); at = json.dumps(json.JSONDecoder().raw_decode(vel.split('const AT = ')[1])[0])
     open('../js/dados.js', 'w').write('// Gerado pelo atelie: retratos (AT), objetos (OB), bonecos (BN) e mapas (MP).\nconst AT = ' + at + ',\n OB = ' + json.dumps(dict(n=list(ob), s=ob, w=OW, h=OH, c=8)) + ',\n BN = ' + json.dumps(dict(p=PO, e=list(E_), w=BW, h=BH)) + ',\n MP = ' + json.dumps(SOL) + ';\n')
     R = Image.new('RGB', (1680, 1560), (60, 60, 70)); R.paste(M['restaurante'], (0, 0)); R.paste(M['cozinha'], (610, 0)); R.paste(M['servico'], (1140, 0)); R.paste(M['galpao'], (1140, 250)); o = Image.open('../img/objetos.png').convert('RGBA'); R.paste(o, (0, 580), o); R.paste(M['rua'].crop((0, 560, 1040, 1200)), (0, 900)); B = Image.open('../img/bonecos.png').convert('RGBA'); D = o
     def bo(e, l, p, x, y): b = B.crop((PO.index(p) * BW, (list(E_).index(e) * 3 + l) * BH, PO.index(p) * BW + BW, (list(E_).index(e) * 3 + l) * BH + BH)); R.paste(b, (x - 42, y - 70), b)
