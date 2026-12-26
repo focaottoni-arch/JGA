@@ -60,6 +60,15 @@ const USOS = {
   '9.5': 'objetos galpao bonecos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9h bustos9 bustos9r adm9 objetos9 fundoarq9',
   '9.6': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc ilha9g ilha9h bustos9 bustos9r ilha9 objetos9 fundoilha9',
   '9.7': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 lut_bcc bustos9 bustos9r objetos9 fundomar9',
-  '9.8': 'objetos objetos2 objetos3 objetos4 gente6 objetos6 lut_bra lut_l8 bustos7 bustos7r bustos8 bustos8r objetos7 praca9 objetos9 fundopraca'
+  '9.8': 'objetos objetos2 objetos3 objetos4 gente6 objetos6 lut_bra lut_l8 bustos7 bustos7r bustos8 bustos8r objetos7 praca9 objetos9 fundopraca',
+  '10.0': 'objetos bonecos2 objetos2 bonecos3 objetos3 jornal jornal2 ruafab bonecos5 objetos4 cartucho objetos6 objetos7 objetos9 ap10 objetos10',
+  '10.1': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 objetos7 objetos9 ap10 fundoap10 objetos10',
+  '10.2': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 policia objetos4 objetos6 objetos7 objetos9 ap10 fundoap10 objetos10',
+  '10.3': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 objetos7 objetos9 ap10 fundoap10 objetos10 foto10a foto10b',
+  '10.4': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 objetos7 objetos9 ap10 fundoap10 objetos10 fabrica ruafab bonecos2',
+  '10.5': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 policia objetos4 objetos6 rua7 objetos7 fone7 objetos9 ap10 fundoap10 objetos10',
+  '10.6': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 objetos7 objetos9 via10 fundovia10 homens10 homens10b bustos10 bustos10r objetos10',
+  '10.7': 'objetos objetos2 objetos3 jornal jornal2 bonecos5 objetos4 objetos6 lut_l8 homens8 beco8 objetos7 objetos9 via10 fundovia10 homens10 homens10b bustos10 bustos10r objetos10',
+  '10.8': 'objetos bonecos2 objetos2 objetos3 jornal jornal2 ruafab objetos4 objetos6 lut_l8 homens8 beco8 objetos7 fundovia10 bustos10 bustos10r'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');

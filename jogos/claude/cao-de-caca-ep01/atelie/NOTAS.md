@@ -112,3 +112,17 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Fatos do autor: os sentimentos não foram o motivo da saída; só #02-7 e #17-7 são "perfeitos"; os dois também estão na lista e o motivo é segredo; o 17 não acredita; ninguém luta no banco.
 - Inventado e provisório: 21 nomes na lista, as anotações sobre os integrantes, os guardas, o arquivista, o sorvete e as falas.
 - `q.esp = 1` espelha um busto: em `dupla7`, quem está à direita sempre olha para a esquerda.
+
+## EP 10 — O Cão de Caça (versão 2.0)
+- Joga-se com o detetive Michael Aurora. Cenas em `js/ep10.js`, minijogos do computador em `js/pc10.js`, imagens em `js/dados11.js` (geradas por `atelie/ep10.py`, `lutadores10.py` e `bustos10.py`).
+- Pedido do autor: a rede é toda inventada ("O Poço") e nada nela imita um jeito real de entrar em rede nenhuma. Não trocar por procedimento de verdade.
+- Os oito homens machucados (`h1x` a `h8x`) só existem no EP 10. Os originais (`h1` a `h8`) não mudaram e são eles que aparecem na gravação.
+- A gravação (`quadroVideo10`) é desenhada na hora, com trilhas em `TR10`: tempo, lugar e pose de cada um. Se o confronto do EP 08 mudar, rever as trilhas.
+- O símbolo da CCA é a mesma `marca()` das cápsulas do EP 04.
+- O detetive agora sabe: o nome CCA, a sigla por extenso, que o símbolo é a assinatura da munição, e como é o homem que ele perseguiu. Não sabe: o número 17, quantos são, quem manda, a equipe 7, a lista, o Brayan.
+- Fatos do autor: ele contratou os oito; o encontro no beco não foi coincidência; a última fala ("Então esse é..." / "O Cão de Caça.") não muda.
+- Inventado e provisório: o apartamento, o Poço, os fóruns, os três grupos descartados, o gelo, os relatos dos oito e as outras falas.
+
+## Galeria de personagens
+- `js/galeria.js`, lista `GENTE`: retratos, textos e o capítulo em que cada coisa se abre (`[episódio, capítulo]`, o capítulo conta do zero). Quem não apareceu fica em sombra, sem nome.
+- Personagem novo: uma linha em `GENTE`. Não escrever ali nada que a história ainda não mostrou.

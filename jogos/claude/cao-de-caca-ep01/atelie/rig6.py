@@ -111,14 +111,14 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
         def pe_(f=f, n=n):
             v = J['v' + n] / np.linalg.norm(J['v' + n]); d = V_(-v[2], 0, v[0]); d = d if d[0] > -.2 or v[2] > -.2 else -d; f0 = J[f]; a = pr(f0 + v * 1.2 - d * .8); b = pr(f0 + v * 1.4 + d * 3.); s.lin([a[:2], b[:2]], [3.8 * z, 3.2 * z], g('sap', pl)); (s.lin([xy(f), md(f, 'j' + n, .4)], 4.5 * z, g('sap')) if g('bota') else None)
         add(prof(f) - .2, pe_); o, m, h_ = 'o' + n, 'c' + n, 'm' + n; mg = g('manga', c)
-        def braco(o=o, m=m, h_=h_):
+        def braco(o=o, m=m, h_=h_, n=n):
             s.lin([xy(o), xy(m)], [4.8 * z * g('zb', 1), 4.2 * z * g('zb', 1)], mg); s.lin([xy(m), md(m, h_, .9)], [4.2 * z * g('zb', 1), 3.2 * z * g('zb', 1)], g('ante', mg), linha=0)
             if g('braca'): s.lin([md(o, m, .45), md(o, m, .7)], 4.6 * z, g('braca'), linha=0)
             if g('risca') and mg != pl: s.lin([md(o, m, .2), xy(m), md(m, h_, .7)], 1, g('risca'), linha=0)
             if g('pulso'): [s.lin([md(m, h_, .62 + .13 * i), md(m, h_, .66 + .13 * i)], 3.7, k_, linha=0) for i, k_ in enumerate(g('pulso'))]
-            if g('gaze'): s.lin([md(m, h_, .5), xy(h_)], 3.5 * z, g('gaze'), linha=0); s.lin([md(m, h_, .7), md(m, h_, .74)], 3.6 * z, esc(g('gaze'), .3), linha=0)
+            if g('gaze') and n in g('gazl', 'de'): s.lin([md(m, h_, .5), xy(h_)], 3.5 * z, g('gaze'), linha=0); s.lin([md(m, h_, .7), md(m, h_, .74)], 3.6 * z, esc(g('gaze'), .3), linha=0)
             if g('punho'): s.lin([md(m, h_, .8), md(m, h_, .86)], 3.4 * z, g('punho'), linha=0)
-        add(prof(o, m, h_) + (.6 if prof(h_) > prof('t') else -.6), braco); add(prof(h_) + (1.2 if prof(h_) > prof('t') else -.5), lambda h_=h_: s.eli(*xy(h_), *((4.1 * z, 3.9 * z) if g('luva') else (2.3 * z, 2.3 * z)), g('luva') or g('luv9') or g('gaze') or pl))
+        add(prof(o, m, h_) + (.6 if prof(h_) > prof('t') else -.6), braco); add(prof(h_) + (1.2 if prof(h_) > prof('t') else -.5), lambda h_=h_: s.eli(*xy(h_), *((4.1 * z, 3.9 * z) if g('luva') else (2.3 * z, 2.3 * z)), g('luva') or g('luv9') or (g('gaze') if h_[1] in g('gazl', 'de') else None) or pl))
     def tronco():
         X = lambda k, r: (*xy(k), r); T = [X('od', 2.3 * z), X('oe', 2.3 * z)]; b = [X('qd', 2.4 * z), X('qe', 2.4 * z)]; s.pol(casco(T + b), c); u = lambda f, l, k: pr(J['q'] + (J['t'] - J['q']) * k + (lambda r: V_(f * cs(p.get('tw', 0)) - l * sn(p.get('tw', 0)), f * sn(p.get('tw', 0)) + l * cs(p.get('tw', 0)), 0))(None))[:2]; fr = st > .3 or abs(st) < .7; de = st < -.7
         if c == pl and not de:  # peito e abdômen
@@ -130,6 +130,8 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             a = 0 if abs(st) > .7 else None
             if a == 0: s.pol([u(3, -1.9, 1.0), u(3, 1.9, 1.0), u(3, 0, .42)], g('camisa'), linha=0); s.lin([u(3, 0, .98), u(3, 0, .46)], 1.3, g('grav'), linha=0); [s.lin([u(3, q * 2.3, 1.0), u(3, 0, .4)], .8, g('lap'), linha=0) for q in (-1, 1)]; s.px(*u(3, 0, .24), g('lap'))
             else: s.pol([u(2, 0, 1.02), u(3.4, 0, 1.0), u(3.6, 0, .5)], g('camisa'), linha=0); s.lin([u(1.2, 0, 1.02), u(3.4, 0, .42)], .9, g('lap'), linha=0)
+        if g('amas') and not de: [s.lin([u(3, a, b), u(3.2, a + 1.6, b - .16), u(3, a - .4, b - .3)], .9, esc(c, .36), linha=0) for a, b in (((-3, .8), (1.4, .62), (-2, .36)) if abs(st) > .7 else ((0, .8), (1, .44)))]; s.px(*u(3, 2.4, .2), cla(c, .22))
+        if g('tip') and not de: s.lin([u(3, -4, 1.02), u(3.4, 2.6, .3)], 1.6, '#c4ccd4', linha=0)
         if g('gi'):
             k = g('gi')
             if not de and abs(st) > .7: s.pol([u(3, -1.7, 1.0), u(3, 1.7, 1.0), u(3, 0, .6)], pl, linha=0); s.lin([u(3, -2.4, 1.02), u(3, .5, .44), u(3, 1.4, .14)], 1.6, k, linha=0); s.lin([u(3, 2.4, 1.02), u(3, .2, .56)], 1.6, k, linha=0)
