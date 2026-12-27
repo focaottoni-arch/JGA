@@ -15,8 +15,24 @@ function praca9(x = 480, y = 300, z = 1.3) {
     for (let i = 0; i < 9; i++) { const k = (tempo * 1.1 + i / 9) % 1, a = i * .7; g.globalAlpha = .75 * (1 - k); g.fillStyle = '#d0ecf4'; g.fillRect(Math.round(480 - ox + Math.cos(a) * k * 24), Math.round(174 + k * k * 44 - Math.sin(k * Math.PI) * 12), 2, 3); } g.globalAlpha = 1; FO.forEach((f, i) => { f.y += f.s * dt; f.x += Math.sin(tempo + i) * 9 * dt; if (f.y > 500) { f.y = 150; f.x = (f.x * 7 + 131) % 960; } g.fillStyle = ['#c88c4c', '#b87440', '#d8a858'][i % 3]; g.fillRect(Math.round(f.x - ox), Math.round(f.y), 3, 2); });
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#ffbc70'; for (let i = 0; i < 4; i++) { g.globalAlpha = .06 + .015 * Math.sin(tempo * .6 + i); const x = 980 - i * 230 - ox * .9; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 70, 0); g.lineTo(x - 330, 500); g.lineTo(x - 450, 500); g.fill(); } g.restore(); }; return G;
 }
-// os dois sentados: 17 à esquerda, Brayan à direita. o.gelo: 0 inteiro, 1 derretendo, 2 no chão
-function sentados9(G, o = {}) { const a = ator('l8o', PR9.x - 20, PR9.y + 1, 0, { sem: 1, an: 'sen' }), b = o.so ? null : ator('bra', PR9.x + 20, PR9.y + 1, 0, { sem: 1, an: 'se0' }); G.a = a; G.b = b; G.gelo = o.gelo ?? -1; cena.mais.push([PR9.y + 6, (g, ox) => { if (G.gelo < 0) return; if (G.gelo < 2) { objeto(g, 'casq9', a.x + 10 - ox, a.y - 6 + (G.gelo ? 1 : 0)); if (G.gelo) { const k = tempo % 1.4 / 1.4; g.fillStyle = '#f0c8cc'; g.fillRect(Math.round(a.x + 10 - ox), Math.round(a.y - 6 + k * k * 10), 2, 2); g.globalAlpha = .7; g.fillRect(Math.round(a.x + 4 - ox), a.y + 5, 9, 2); g.globalAlpha = 1; } } else objeto(g, 'sorv9', a.x + 10 - ox, a.y + 9); }]); return [a, b]; }
+// Os dois sentados: 17 à esquerda, Brayan à direita. Sorvete na mão: -1 ausente, 0 inteiro, 1 derretendo.
+function sentados9(G, o = {}) {
+  const a = ator('l8o', PR9.x - 20, PR9.y + 1, 0, { sem: 1, an: 'sen' }), b = o.so ? null : ator('bra', PR9.x + 20, PR9.y + 1, 0, { sem: 1, an: 'se0' });
+  G.a = a; G.b = b; G.gelo = o.gelo ?? -1;
+  cena.mais.push([PR9.y + 6, (g, ox) => {
+    if (G.gelo < 0) return;
+    objeto(g, 'casq9', a.x + 10 - ox, a.y - 6 + (G.gelo ? 1 : 0));
+    if (G.gelo) {
+      const k = tempo % 1.4 / 1.4;
+      g.fillStyle = '#f0c8cc';
+      g.fillRect(Math.round(a.x + 10 - ox), Math.round(a.y - 6 + k * k * 10), 2, 2);
+      g.globalAlpha = .7;
+      g.fillRect(Math.round(a.x + 4 - ox), a.y + 5, 9, 2);
+      g.globalAlpha = 1;
+    }
+  }]);
+  return [a, b];
+}
 const dupla9 = (a, b, dur, k = 1.95, o = {}) => dupla7('fundopraca', a, b, dur, k, { dia: 1, luz: .7, ...o });
 const falaP = (q, s, o) => naTV(q, s, o);
 // ==== CENA 01 · o banco ====
@@ -147,7 +163,10 @@ function* comecoDoJogo() {
   D(12); yield naTV(A, 'Você sentiu primeiro e procurou um motivo depois. Esse documento serve a você. Por isso você acredita nele.'); yield naTV(B, 'Você acha que eu inventei uma lista dessas... pra dormir melhor?', { sobr: 'ergue' }); yield naTV(A, 'Acho que você usa o que sente para justificar o que fez. Você desertou. O resto é explicação.'); cena.tela = null; b.an = 'sen'; b.d = 0; a.d = 0; corta(480, 316, 2.4); yield 2.2; q = R('bra', 2.8, 3.3, 11, { olho: 'meio', sobr: 'calma' }); yield 1; yield naTV(q, 'E se o seu nome estiver lá mesmo? E se um dia mandarem alguém atrás de você? Alguém igual a você.', { olho: 'meio', sobr: 'ergue' }); q = R('l8', 3, 3.2, 6); yield naTV(q, 'Se for uma ordem da CCA, haverá um motivo.'); q = R('bra', 3.1, 3.4, 6, { olho: 'lado', sobr: 'ergue' }); yield 1.4; yield naTV(q, '...Você ouviu o que acabou de dizer?', { sobr: 'ergue' }); q = R('l8', 3.1, 3.2, 4); yield naTV(q, 'Ouvi.');
   D(12); yield naTV(A, 'A CCA me deu um número, um treinamento e um propósito. Ela nunca mentiu para mim.'); yield naTV(B, 'E como você saberia?', { sobr: 'calma' }); q = R('l8', 3, 3.6, 8, { olho: 'frente', vira: .5 }); som('coracao', .8); yield 2.4; yield naTV(q, 'Só um integrante da equipe 7 será eliminado. O #12-7.', { olho: 'frente' }); q = R('bra', 3.1, 3.4, 9, { olho: 'meio' }); yield 1.8; q.olho = 'fecha'; yield 1.2; yield naTV(q, 'Eu ensaiei esta conversa o ano inteiro, sabia? Em nenhuma das versões você acreditava de primeira.', { olho: 'meio', sobr: 'calma' }); yield naTV(q, 'Mas, em todas elas, no final você me fazia uma pergunta.', { olho: 'lado', sobr: 'ergue' }); q = R('l8', 2.9, 3, 5); yield 1.2; yield naTV(q, 'Não tenho perguntas.'); q = R('bra', 3.1, 3.3, 5, { olho: 'meio' }); yield naTV(q, 'É. Eu percebi.', { olho: 'meio', sobr: 'calma' });
   // o sorvete cai
-  cena.tela = null; corta(470, 322, 2.6); yield 1; G.gelo = 2; som('splash', 1.5); yield 1.3; yield fala('bra', 'Derreteu.'); yield fala('l8', 'Você disse para segurar.'); q = R('bra', 3, 3.3, 6, { olho: 'meio', sobr: 'ergue' }); yield 1.5; yield naTV(q, '...Eu disse, sim.', { olho: 'meio', sobr: 'ergue' });
+  cena.tela = null; corta(470, 322, 2.6); yield 1;
+  G.gelo = -1;
+  cena.obj.push({ n: 'sorv9', x: a.x + 10, y: a.y + 9 });
+  som('splash', 1.5); yield 1.3; yield fala('bra', 'Derreteu.'); yield fala('l8', 'Você disse para segurar.'); q = R('bra', 3, 3.3, 6, { olho: 'meio', sobr: 'ergue' }); yield 1.5; yield naTV(q, '...Eu disse, sim.', { olho: 'meio', sobr: 'ergue' });
   // levantam; o 17 põe os óculos de novo
   cena.tela = null; corta(480, 344, 1.6); som('tecido'); Object.assign(b, { x: PR9.x + 26, y: PR9.y + 12, sem: 0, an: 'bo', d: 0 }); yield 1.1; a.an = 'lev'; Object.assign(a, { x: PR9.x - 26, y: PR9.y + 12, sem: 0 }); som('tecido', .8); yield .4; a.an = 'id'; b.d = 3; a.d = 2; yield .8; yield fala('bra', 'Você não vai tentar nada aqui, vai?'); yield fala('l8', 'Há pessoas demais.'); yield fala('bra', 'Por isso eu escolhi a praça. Eu tenho sentimentos, 17. Não sou burro.'); a.d = 0; a.an = 'oc0'; yield .4; a.an = 'oc1'; som('botao'); yield .5; a.e = 'l8o'; const s = rosto9('l8o', 3, 3.3, 4, { olho: 'frente', vira: .5 }); let rb = 0; cena.tela = dt => { s(dt); rb += dt; const k = cl((rb - .2) / .55, 0, 1); if (k > 0 && k < 1) brilha2('255,240,210', VW / 2 - 60 + k * 170, 128, 130, 90, Math.sin(k * Math.PI)); }; yield 2; cena.tela = null; a.an = 'id'; a.d = 3; yield .5;
   // cada um para um lado
