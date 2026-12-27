@@ -4,6 +4,10 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.4.2
+
+- **Analógico travado:** agora ele fica sempre no mesmo lugar, no canto esquerdo. Antes aparecia onde o dedo encostava e ia atrás dele. As setas continuam nas opções.
+
 ## v3.4.1
 
 - Corrigidos o enquadramento dos diálogos na ala especial e a pose de Cícero após a luta.
