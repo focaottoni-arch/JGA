@@ -4,6 +4,12 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.4.3
+
+- **Episódios em ordem:** a temporada 2 fica trancada no menu até a temporada 1 terminar. Só o cheat "Liberar capítulos", nos ajustes, abre antes da hora.
+- **Opção do analógico:** nos ajustes dá para escolher "travado" (fica parado no canto) ou "solto" (aparece onde o dedo encosta). Começa travado.
+- Quem tinha entrado na temporada 2 sem querer volta para o episódio em que estava.
+
 ## v3.4.2
 
 - **Analógico travado:** agora ele fica sempre no mesmo lugar, no canto esquerdo. Antes aparecia onde o dedo encostava e ia atrás dele. As setas continuam nas opções.

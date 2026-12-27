@@ -23,7 +23,9 @@ const EP = () => EPISODIOS[REVER ? REVER.ep : S.ep] || EPISODIOS[0], doisN = n =
 // S.pos = cena atual (igual ao total de cenas quando o episódio acabou), S.max = cena mais longe já aberta
 function concluiEp() { const n = EP().n; if (ROT) S.fita[ROT.k] = 1; S.eps[n] = { ...S.eps[n], max: EP().caps.length - 1, est: { ...S.est } }; if (!EP().dev) S.eps[n].ok = 1; S.pos = EP().caps.length; S.max = S.pos - 1; if (S.ep === 0) S.zerou = 1; salva(); }
 const epMax = i => i === S.ep ? S.max : (S.eps[EPISODIOS[i].n] || {}).max || 0, epVisto = i => (i === S.ep ? S.pos : (S.eps[EPISODIOS[i].n] || {}).pos || 0) >= EPISODIOS[i].caps.length, epAcabou = i => { const e = EPISODIOS[i]; return epFeito(e.n) || epVisto(i) || !!S.fita[e.n + '.' + (e.caps.length - 1)] || !!(S.eps[e.n] || {}).livre; },  // terminou uma vez, vale para sempre: rever um capítulo ou começar um jogo novo não fecha o próximo
-  epAberto = i => i <= S.ep || epAcabou(i - 1) || (S.eps[EPISODIOS[i].n] || {}).max > 0 || !!(S.eps[EPISODIOS[i].n] || {}).livre;
+  // Regra do autor: joga-se em ordem. Um episódio só abre quando o anterior termina, ou pelo cheat 'Liberar capítulos' (livre).
+  // Na temporada 1 vale também o progresso já salvo, porque ali sempre se entrou em ordem. Na 2 não: até a v3.4.2 o cartão do menu deixava entrar sem jogar a 1.
+  epAberto = i => { const e = EPISODIOS[i], q = S.eps[e.n] || {}; if (!i || q.livre) return true; return e.temporada ? epAberto(i - 1) && epAcabou(i - 1) : epAcabou(i - 1) || q.max > 0 || (i <= S.ep && !EP().temporada); };
 const epNovo = () => { for (let i = EPISODIOS.length - 1; i > S.ep; i--) if (epAberto(i)) return (S.eps[EPISODIOS[i].n] || {}).max > 0 || (S.eps[EPISODIOS[i].n] || {}).pos > 0 || S.fita[EPISODIOS[i].n + '.0'] ? 0 : i; return 0; };  // o episódio mais novo, aberto e ainda não jogado
 function trocaEp(i) { const a = EP().n; S.eps[a] = { ...S.eps[a], max: S.max, pos: S.pos }; if (i !== S.ep) S.est = { quedas: 0, golpes: 0, perf: 0, t: 0 }; S.ep = i; S.max = (S.eps[EP().n] || {}).max || 0; }
 function abreEp(i, c) { trocaEp(i); const p = (S.eps[EP().n] || {}).pos || 0; comeca(c ?? (p < EP().caps.length ? p : 0)); }
@@ -33,3 +35,5 @@ function liberaTudo() { EPISODIOS.forEach(e => { S.eps[e.n] = { ...S.eps[e.n], m
 // O EP 01 da temporada 2 ficou em desenvolvimento até a 3.2: quem já tinha chegado ao fim dele conta como concluído.
 if (S.fita && S.fita['14.6'] && S.eps[14] && !S.eps[14].ok) S.eps[14].ok = 1;
 if (!S.visto || !S.fita) { S.visto = {}; S.fita = {}; EPISODIOS.forEach((e, i) => { const q = S.eps[e.n] || {}, at = i === S.ep, m = at ? S.max : q.max || 0, n = q.ok ? m + 1 : q.livre ? (at ? S.pos : q.pos || 0) : m; for (let c = 0; c < Math.min(n, e.caps.length); c++) { S.fita[e.n + '.' + c] = 1; if (e.n < 3 || c < 7) S.visto[e.n + '.' + c] = 9999; } }); if (S.eps[3] && S.eps[3].ok) { S.eps[3].pos = 7; if (S.ep === 2) S.pos = 7; } salva(); }
+// Quem está num episódio que ainda não abriu (entrou na temporada 2 sem querer) volta para o último que estava jogando. O que fez lá fica guardado.
+if (!epAberto(S.ep)) { let v = 0; for (let i = 0; i < S.ep; i++) { const q = S.eps[EPISODIOS[i].n] || {}; if (epAberto(i) && (q.pos > 0 || q.max > 0)) v = i; } trocaEp(v); S.pos = (S.eps[EPISODIOS[v].n] || {}).pos || 0; salva(); }
