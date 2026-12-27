@@ -148,7 +148,7 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 
 ## EP 13 — O Terceiro Cão, e o epílogo da primeira temporada (v2.3)
 - Arte: `atelie/ep13.py` (casa, delegacia, interrogatório, saguão, objetos, a palma e os punhos de perto), `bustos13.py` (rostos) e `lutadores13.py` (17 de moicano, a criança e a mãe). Código: `js/samurai13.js` (o chefe), `js/ep13.js` (capítulos 1 a 12) e `js/epilogo13.js` (entrevista e créditos). Dados em `js/dados_ep13.js`.
-- **O verdadeiro nome do 17 ainda não foi definido pelo autor.** Está em uma linha só, `NOME13`, no começo de `js/ep13.js`. Enquanto for o marcador, um som abafa a palavra; com o nome de verdade, o som some sozinho.
+- **O verdadeiro nome do 17 é segredo, por decisão do autor.** Na tela fica a tarja (`NOME13`, no começo de `js/ep13.js`) e um som abafa a palavra. Não é coisa faltando: não invente, não troque e não dê pistas do nome.
 - Rostos do 17: `l13` neutro, `l13s` abalado (`q.lag` desce a lágrima, `q.mao` sobe a mão), `l13r` com raiva. A troca acontece no capítulo "O despertar".
 - Samurai: cada corte deixa uma marca (`j.marca`), o SAQUE abre todas; "Silêncio" escurece a sala e risca o chão (`risca13`). Três fases. Quem cai volta para a fase em que estava (`VOLTA13`).
 - `perigo13` é uma parte de sobreviver sem inimigo na tela. `forca13` é o botão de toque rápido. `L.alg = 1` deixa só a ESQUIVA.

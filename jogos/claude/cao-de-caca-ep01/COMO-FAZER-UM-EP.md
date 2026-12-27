@@ -49,7 +49,7 @@ O primeiro comando cria três capítulos simples: cutscene, luta e encerramento.
 
 ### Onde a história parou (fim do EP 13, fim da primeira temporada)
 
-- Brayan morreu, e o Samurai (#05-6) foi quem o atacou, por ordem direta da CCA. Antes de morrer, Brayan devolveu ao 17 o nome verdadeiro, escolhido pela mãe. **O autor ainda não disse qual é o nome** (marcador `NOME13`, em `js/ep13.js`).
+- Brayan morreu, e o Samurai (#05-6) foi quem o atacou, por ordem direta da CCA. Antes de morrer, Brayan devolveu ao 17 o nome verdadeiro, escolhido pela mãe. **O nome é segredo, por decisão do autor**: o jogador vê só a tarja (`NOME13`, em `js/ep13.js`). Não invente nem revele.
 - O 17 lembrou da mãe, chorou pela primeira vez e sentiu raiva. Venceu o Samurai na delegacia: tomou a espada dele e o matou com um corte só. A raiva não passou.
 - O 17 ligou para a CCA e disse que vai atrás dela. É a primeira missão que ele escolhe. O paradeiro dele é segredo.
 - O detetive Michael Aurora sobreviveu. Derrubou a porta do arquivo, encontrou o 17 no saguão, ofereceu proteção e perguntou o nome. O 17 respondeu "Deixe em branco." e saiu na chuva.
