@@ -14,6 +14,6 @@ const PASTAS = {
   'temporada-1/ep-12-lealdade-e-traicao/img/': 'adm12 carga12 dep12 estrada12 lut_lid12 mala12 sede12a sede12b',
   'temporada-1/ep-13-o-terceiro-cao/img/': 'bustos13 bustos13r casa13 deleg13 fundocasa13 fundodel13 fundoint13 fundoquin13 fundosag13 gente13 interr13 lut_l13 objetos13 palma13 punhos13 saguao13',
   'temporada-2/ep-01-introducao/img/': 'armas14 bustosdan bustosdanr cabine14 carlado14 costas14 escrit14 fachadas14 fundoesc14 fundoporto14 fundosala14 gente14 mesa14 mirante14 painel14 porto14 sala14 volante14 xicara14',
-  'temporada-2/ep-02-quem-e-daniel/img/': 'avenida15 bustos15 bustos15r carlado15 carta15 esgoto15 fundoesg15 fundolav15 fundomanha15 fundopraca15 fundopris15 fundorua15 gente15 gente15b objetos15 praca15 prisao15 prisao15g rua15d rua15n'
+  'temporada-2/ep-02-quem-e-daniel/img/': 'avenida15 bustos15 bustos15r carlado15 carta15 cela15 esgoto15 fundoesg15 fundolav15 fundomanha15 fundopraca15 fundopris15 fundorua15 gente15 gente15b objetos15 praca15 prisao15 prisao15g rua15d rua15n'
 }, PASTA = {};
 for (const d in PASTAS) for (const n of PASTAS[d].split(' ')) PASTA[n] = d;

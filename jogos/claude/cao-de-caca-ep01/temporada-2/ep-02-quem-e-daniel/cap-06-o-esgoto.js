@@ -1,9 +1,62 @@
 // Temporada 2 · EP 02 · Capítulo 6: O esgoto
 function* oEsgoto15() {
-  // encurralado na lavanderia; a tampa do chão se mexe
-  HEROI = 'bcc'; A15 = null; prisao15(1180, 850, 1.4, ['pA', 'pC'], { mus: 'alerta9', breu: .34, tom: '26,6,12' }); alerta15(); Som.musica('alerta9'); const T = { n: 'bue15a', x: 1150, y: 886, sob: -40 }; cena.obj.push(T); const e = ator('bcc', 1190, 830, 0, { an: 'rg' }), Gs = [['pg4', 1040, 800, 2], ['pg5', 1056, 930, 2], ['pg3', 1010, 900, 2], ['pg4', 1330, 810, 3], ['pg5', 1320, 920, 3], ['pg1', 1370, 870, 3]].map(([k, x, y, d]) => ator(k, x, y, d, { an: 'id' })); preto = 1; yield abre(.5);
-  yield junto(...Gs.map((g, i) => vai(g, g.x + (g.d === 2 ? 30 : -30), g.y, 26))); Gs.forEach((g, i) => { g.an = i % 3 === 2 ? 't1' : 'wi'; }); yield fala('pg4', 'Acabou. Larga a arma e deita no chão.', 'fr'); e.d = 2; yield .3; e.d = 3; yield .3; TJ = { leg: 344 }; const A = p15('bcc'), B = p15('dap'), R = p15('dapr', { olho: 'fecha', sobr: 'ergue' }), F = 'fundolav15'; cena.tela = ros15(F, A, 2.6, 2.9, 5, { esp: 1 }); A.olho = 'frente'; yield .6; yield naTV(A, 'Seis. Eu contei seis. Eu não gosto de seis.', { olho: 'lado', sobr: 'franze' }); cena.tela = null; e.d = 0; som('pancada', .6); treme(2, .15); yield .7; som('pancada', .8); treme(3, .2); fx('num', { x: 1150, y: 886, z: 20, d: .8, s: 'TOC TOC', t2: 20, c: '#ffe08c' }); cam(1160, 850, 1.6, 3); yield .8; T.n = 'bue15b'; som('metal'); const d = ator('dab', 1150, 884, 0, { an: 'sob0', al: 0, sem: 1 }); yield move(.5, k => { d.al = k; d.z = -14 + 14 * k; }); d.an = 'olha'; Som.musica(null);
-  yield fala('dab', 'Ei! Mascarado! Quer continuar apanhando ou quer uma porta?'); e.d = 3; yield fala('bcc', 'Isso é um buraco.'); d.an = 'fala2'; yield fala('dab', 'Toda porta é um buraco. Vem logo!'); yield fala('pg4', 'Aquele não é o da A3?! Ele está solto! PEGA!', 'fr'); d.d = 2; d.an = 'p1'; som('vento'); yield .2; I9.breu = .86; I9.luzes = []; som('trinca'); treme(6, .4); cena.obj.filter(o => o.n === 'ces15').forEach(o => { o.x += 40; }); fx('num', { x: 1230, y: 800, z: 60, d: 1, s: 'CRAC!', t2: 26, c: '#ffe08c' }); yield .5; yield fala('pg5', 'A luz! Quem apagou a luz?!', 'fr'); d.al = 0; yield passos(e, 1156, 872, 130); som('salto'); yield move(.3, k => { e.z = Math.sin(k * 3.1) * 16; e.al = 1 - k * k; }); T.n = 'bue15a'; som('metal'); yield .5; yield some2(.4);
+  HEROI = 'bcc';
+  A15 = null;
+  cenario('cela15', 205, 210, 1.05);
+  cena.era = 2;
+  comeca9({
+    breu: .22, tom: '12,14,25', mus: 'bunker',
+    luzes: [[127, 86, 133, .68, '131,168,228'], [399, 163, 132, .52, '225,219,173']],
+  });
+  const tampa = { n: 'bue15a', x: 443, y: 227, sob: -40 };
+  cena.obj.push(tampa);
+  const d = ator('dab', 224, 156, 0, { an: 'id' });
+  const A = p15('bcc'), B = p15('dap');
+  J9(82, 246, 2);
+  I9.baixo = 1;
+  yield abre(.65);
+  yield ate9(226, 194, 30, 'Aproxime-se do Daniel', { s: 'FALAR' });
+  const brayan = sai9();
+  brayan.d = 1;
+  corta(224, 187, 1.3);
+  yield .25;
+  yield fala('bcc', 'Você é o da A3?');
+  d.an = 'fala';
+  yield fala('dab', 'Sou. Quer sair daqui? Vem comigo.');
+  d.an = 'id';
+  yield passos(d, 302, 216, 100);
+  d.d = 3;
+  J9(brayan.x, brayan.y, brayan.d);
+  cena.at = cena.at.filter(a => a !== brayan);
+  I9.baixo = 1;
+  yield ate9(306, 219, 25, 'Siga o Daniel até o banheiro');
+  const seguido = sai9();
+  yield passos(d, 393, 222, 104);
+  d.d = 3;
+  corta(374, 232, 1.20);
+  yield fala('dab', 'A passagem é no chão do banheiro.');
+  J9(seguido.x, seguido.y, 2);
+  cena.at = cena.at.filter(a => a !== seguido);
+  I9.baixo = 1;
+  yield ate9(430, 244, 26, 'Abra a passagem do banheiro', { s: 'ABRIR' });
+  const eu = sai9();
+  cam(431, 237, 1.42, 2.8);
+  yield passos(eu, 430, 242, 60);
+  eu.d = 1;
+  eu.an = 'jo';
+  som('metal', .6);
+  yield .4;
+  tampa.n = 'bue15b';
+  yield passos(d, 445, 227, 64);
+  d.sem = 1;
+  d.an = 'sob0';
+  yield move(.46, k => { d.z = -27 * k; d.al = 1 - k; });
+  yield passos(eu, 440, 228, 62);
+  eu.sem = 1;
+  eu.an = 'jo';
+  yield move(.46, k => { eu.z = -27 * k; eu.al = 1 - k; });
+  som('nado9', .72);
+  yield some2(.6);
   // o primeiro aperto de mão que quase acontece
   let X = esgoto15(110, 170, 1.8); Som.musica('misterio'); const b = ator('bcc', 90, 170, 2, { an: 'jo' }), a = ator('dab', 146, 166, 3, { an: 'id' }); preto = 1; som('nado9'); yield abre(.7); yield .5; b.an = 'id'; yield fala('bcc', 'Obrigado. Quem é você?'); const F2 = 'fundoesg15'; yield nome6('dan', 'Estava no lugar errado. Ou no certo.', 1); cena.tela = duo15(F2, A, B, 10); yield naTV(A, 'Você é guarda?', { sobr: 'franze' }); yield naTV(B, 'Com esta roupa?', { sobr: 'ergue' }); yield naTV(A, 'É. Justo.'); cena.tela = ros15(F2, B, 2.3, 2.5, 7); yield naTV(B, 'Daniel. E você deve ser o motivo de a rua inteira estar cheia de viatura.', { olho: 'lado', sobr: 'ergue' }); cena.tela = ros15(F2, A, 2.4, 2.6, 6, { esp: 1 }); yield naTV(A, 'Doze. Quer dizer... pode me chamar de Brayan.', { olho: 'lado', sobr: 'calma' });
   cena.tela = duo15(F2, A, B, 10); yield naTV(A, 'Um preso fugindo que para no meio do caminho pra me ajudar? O que você está fazendo aqui?'); yield naTV(B, 'Assunto meu. Juro que é menos interessante do que parece.', { olho: 'meio' }); cena.tela = ros15(F2, A, 2.6, 2.8, 5, { esp: 1 }); yield naTV(A, 'Isso é exatamente o que alguém interessante diria.', { olho: 'lado', sobr: 'ergue' }); cena.tela = null; som('pancada', .6); treme(3, .3); a.d = 1; b.d = 1; yield fala('pg4', 'Abram essa tampa! Desçam!', 'fr'); a.an = 'apt2'; a.d = 2; yield fala('dab', 'Conversa depois. Por aqui. Pisa onde eu pisar e reza onde eu rezar.'); TJ = null; cena.at = cena.at.filter(q => q !== a && q !== b);

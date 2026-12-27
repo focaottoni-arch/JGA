@@ -109,7 +109,7 @@ const USOS = {
   '15.2': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15',
   '15.3': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15',
   '15.4': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15',
-  '15.5': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15 gente15 esgoto15 fundoesg15',
+  '15.5': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15 gente15 cela15 esgoto15 fundoesg15',
   '15.6': 'gente15 rua15d avenida15 carlado15 roda14 carros14 fundomanha15 bustos9 bustos9r bustos15 bustos15r',
   '15.7': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 gente15b praca15 fundopraca15 bustos14 bustos14r bustos15 bustos15r',
   '15.8': 'ceu14 barco14 popa14 gaivota14 gente14m bustos14 bustos14r fundomar14 predios0 predios1 ceu'

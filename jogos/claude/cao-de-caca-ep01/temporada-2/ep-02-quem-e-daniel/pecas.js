@@ -58,7 +58,7 @@ const alerta15 = (f = 1) => { const ex = cena.extra; let si = -1; cena.extra = (
 function resiste15(seg, portas, max, falas = []) {  // aguentar até o tempo acabar, com gente chegando sem parar
   let t = 0, cd = .4, n = 0; const F = falas.slice(); return jogando(dt => {
     if (!ONDA) { ONDA = { rot: 'AGUENTE FIRME', falta: 0 }; t = Math.max(0, t - 6); } MODO = 'luta'; if (ONDA.perdeu || I9.pegou > 0) { cena.frente = null; return 0; } t += dt; if ((cd -= dt) < 0 && L.ini.filter(e => e.hp > 0).length < max + S.op.dif - 1 + Math.floor(t / 14)) { cd = 1.5; const [x, y, X, Y] = portas[n % portas.length]; poe(L, ['pg1', 'pg5', 'pg3', 'pg1', 'pg4', 'pg2'][n++ % 6], x, y, [X, Y]); } if (F.length && t > F[0][0]) F.shift()[1]();
-    cena.frente = () => { const w = 220, x = VW / 2 - w / 2; barra(x, VH - 20, w, 9, 1 - t / seg, '#e0a850'); txt('REFORÇOS CHEGANDO', VW / 2, VH - 30, { t: 15, a: 'center', c: '#ffd8a0' }); }; if (t < seg) return 0; cena.frente = null; return 1; }); }
+    cena.frente = () => { const w = 220, x = VW / 2 - w / 2; barra(x, VH - 20, w, 9, 1 - t / seg, '#e0a850'); txt('LAVANDERIA ABRE EM ' + Math.max(0, Math.ceil(seg - t)) + 's', VW / 2, VH - 30, { t: 15, a: 'center', c: '#ffd8a0' }); }; if (t < seg) return 0; cena.frente = null; return 1; }); }
 // ==== 5 · o esgoto ====
 let A15 = null;  // Daniel ao lado do Brayan: { a: ator, alvo: [x, y] ou null, ... }
 function ally15(x, y) { const a = ator('dab', x, y, 2); A15 = { a, alvo: null, cd: .6, gp: 0 }; return a; }
