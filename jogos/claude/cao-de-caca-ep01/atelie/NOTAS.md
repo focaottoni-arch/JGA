@@ -182,3 +182,9 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Rode `python atelie/ep14.py` para refazer a sala, o painel e as folhas do 17. `l14casa` usa o rosto do EP 13 e cabelo solto. `l14fantasma` usa o mesmo cabelo, jaqueta de gola alta, cargo, botas, luvas e balaclava pretas. A troca de roupa ocorre no meio da animação do guarda-roupa.
 - `js/ep14.js` liga a câmera, a exploração e a apresentação da pista. `js/direcao14.js` calcula tráfego, mudança de faixa, ultrapassagens e penalidades, com distâncias em metros. `rua14` desenha a cidade num quadro menor: cada coluna da tela usa uma fatia de `fachadas14`. `PISTA14.dura` é a duração do trecho. A direção recomeça ao retomar o quarto capítulo.
 - Definidos pelo autor: os planos da parede, os objetos, a fala do detetive e o traje. A abertura guarda o significado dos X, o estado do detetive, o tempo passado e o destino do 17. A direção termina com o carro sumindo na cidade e a tela "Continua..."; o episódio segue em aberto.
+
+## Temporada 2 · EP 01 — Cutscene 03 e classificação (v3.2)
+- **REGRA PERMANENTE DO AUTOR:** 17 (#17-7), SAMURAI (#05-6) e BRAYAN (#12-7) são **6 estrelas**, nunca 5. DANIEL OTTONI começa com **5**. Não mudar a classificação de mais ninguém sem o autor pedir. Tabela em `js/arena6.js` (`ESTRELA6` e `dif` em `DADOS6`); quem desenha é `estrelas()`.
+- Arte em `atelie/porto14.py` (gera imagens e `js/dados_porto14.js`); cenas em `js/litoral14.js` (`litoral14`, `daniel14`, `partida14`).
+- Daniel: chapéu bucket amarelo com duas faixas brancas (sem marca nenhuma), cabelo preto, cacheado e bem volumoso, traje todo preto, sem máscara. Falante e descontraído; o 17 é o contrário.
+- Não revelar: para onde o 17 vai, o passado do Daniel, nem o que ele é do 17. O episódio continua depois da viagem de barco.

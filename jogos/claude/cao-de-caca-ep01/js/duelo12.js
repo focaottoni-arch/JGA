@@ -3,7 +3,7 @@ Object.assign(F4, { l12o: F4.l8o, l12: F4.l8, b12: F4.bcc, lid12: F4.lid });
 Object.assign(FOL.b12.p, { ar0: FOL.b12.p.cb0, ar1: FOL.b12.p.cb, ag: FOL.b12.p.tr0, ag1: FOL.b12.p.tr1, mo: FOL.b12.p.tr2, s0: FOL.b12.p.es0, re1: FOL.b12.p.gri, cl0: FOL.b12.p.tr0, cl1: FOL.b12.p.tr1 });
 Object.assign(TIPO, { o1: { hp: 84, v: 60, d: 9, pre: .5, al: 42 }, o2: { hp: 128, v: 52, d: 12, pre: .58, al: 42, soco: 1, peso: .6 }, o3: { hp: 68, v: 58, d: 9, pre: .8, al: 40, atira: 1 }, o4: { hp: 64, v: 84, d: 8, pre: .42, al: 44 }, o5: { hp: 250, v: 46, d: 15, pre: .72, al: 48, soco: 1, peso: .22, r: 11 }, o6: { hp: 58, v: 62, d: 8, pre: .8, al: 40, atira: 1 },
   b12: { hp: 3700, v: 92, al: 46, chefe: 1, ia: 1, d12: 1, r: 9, fases: [] } });
-DADOS6.b12 = { nome: 'BRAYAN', arte: '#12-7', dif: 5, cor: '#6c9cc8', mus: 'duelo12' };
+DADOS6.b12 = { nome: 'BRAYAN', arte: '#12-7', dif: 6, cor: '#6c9cc8', mus: 'duelo12' };
 const ARTES12 = [['PONTO CEGO', 'k0'], ['FOGO CRUZADO', 'k1'], ['MEIA-VOLTA', 'k2'], ['CHUTE E TIRO', 'k3'], ['RASANTE', 'k4'], ['ÚLTIMA BALA', 'k5']];
 const J12 = (x, y, d = 2) => { cena.at = cena.at.filter(a => !souEu(a.e)); const j = J(x, y, d); pistolas(L); Object.assign(L, { a12: 1, mult: 1.75, artes: ARTES12, gran: [], cai: [] }); return j; };  // +75% de dano: só neste episódio
 function pose12(j) {

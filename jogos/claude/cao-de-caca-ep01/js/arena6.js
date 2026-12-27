@@ -1,5 +1,10 @@
 // EP 06 — regras da arena: cinco lutadores, cada um com movimentos, defesa e ritmo próprios. Nada aqui desenha; a tela lê e.po, e.mv e os avisos.
 // Passo de um golpe: p = pose de preparo, q = pose(s) do golpe, pre/at/pos = tempos, t = forma (arco, linha, circ, alvo, agarra), al = alcance, v = avanço, d = dano, f = derruba.
+// Classificação de poder (regra permanente do autor): 17, SAMURAI e BRAYAN são 6 estrelas, nunca 5. DANIEL OTTONI começa com 5. Os outros não mudam sem o autor pedir.
+const ESTRELA6 = { '17': 6, SAMURAI: 6, BRAYAN: 6, 'DANIEL OTTONI': 5 };
+function estrelas(x, y, n, r, passo, ate = 9) {  // cinco casas; a sexta só existe para quem é de 6, e brilha mais
+  for (let i = 0; i < Math.max(5, n) && i < ate; i++) { const X = x + i * passo; cx.fillStyle = i >= n ? '#3a3444' : n > 5 ? (tempo * 1.6 % 6 | 0) === i ? '#fff6d0' : '#ffb03c' : '#ffd050'; cx.beginPath(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + q * Math.PI / 5, R = q % 2 ? r * .43 : r; cx.lineTo(X + Math.cos(a) * R, y + Math.sin(a) * R); } cx.fill(); }
+}
 const DADOS6 = {
   mar: { nome: 'MARTELO', arte: 'BOXE', dif: 2, cor: '#c8303a', mus: 'martelo' }, ver: { nome: 'VÉRTICE', arte: 'TAEKWONDO', dif: 3, cor: '#4c80d8', mus: 'vertice' }, man: { nome: 'MANDINGA', arte: 'CAPOEIRA', dif: 3, cor: '#38a45c', mus: 'mandinga' }, tit: { nome: 'TITÃ', arte: 'JIU-JITSU', dif: 4, cor: '#a4a8b8', mus: 'tita' }, imp: { nome: 'IMPERADOR', arte: 'MUAY THAI', dif: 5, cor: '#e8b848', mus: 'imperador' } };
 Object.assign(TIPO, { mar: { hp: 780, v: 84, al: 44, chefe: 1, ia: 1, r: 10, fases: [.45] }, ver: { hp: 680, v: 96, al: 52, chefe: 1, ia: 1, r: 9, fases: [.5] }, man: { hp: 720, v: 88, al: 50, chefe: 1, ia: 1, r: 9, fases: [.5] }, tit: { hp: 920, v: 70, al: 44, chefe: 1, ia: 1, r: 11, fases: [.5] }, imp: { hp: 1380, v: 76, al: 48, chefe: 1, ia: 1, r: 10, fases: [.66, .33] } });

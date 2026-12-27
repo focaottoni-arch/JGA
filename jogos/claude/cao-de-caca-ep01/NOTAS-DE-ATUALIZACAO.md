@@ -4,6 +4,20 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.2 — Daniel Ottoni e a classificação de 6 estrelas
+
+**Temporada 2 · EP 01 — três capítulos novos, só de cutscene, depois da direção**
+- **O litoral:** o 17 estaciona, abre a porta, sai, fecha a porta e para diante do mar. Panorâmica do oceano e plano de costas.
+- **Daniel Ottoni:** personagem novo, de chapéu bucket amarelo com listras brancas, esperando ao lado do barco no porto.
+- **A partida:** o 17 embarca e assume o leme; o Daniel solta a corda e fica no cais vendo o barco ir.
+- Mar com ondas, reflexo do sol e espuma, vento no cabelo, gaivotas, sino do porto, brisa e motor.
+- O episódio continua em desenvolvimento. Quem já tinha terminado a direção segue direto para as cenas novas.
+
+**Classificação de poder**
+- 17, Samurai e Brayan agora são **6 estrelas**. Daniel Ottoni começa com **5**.
+- As estrelas mudaram nas apresentações dos lutadores, na barra das lutas e nas fichas da galeria, inclusive nos episódios antigos.
+- Os outros continuam com a classificação que já tinham. Nenhuma luta, fala ou resultado mudou.
+
 ## v3.1
 
 - O detetive ganhou olheiras roxas bem marcadas e o olhar pesado na introdução da temporada 2.

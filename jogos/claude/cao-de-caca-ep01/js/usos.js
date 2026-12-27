@@ -100,6 +100,9 @@ const USOS = {
   '14.0': 'gente14 sala14 painel14 armas14 fundosala14 bustos14 bustos14r',
   '14.1': 'escrit14 mesa14 xicara14 fundoesc14 jornal jornal2',
   '14.2': 'gente14 sala14 painel14 armas14 fundosala14 bustos14 bustos14r',
-  '14.3': 'bustos14 bustos14r cabine14 volante14 carros14 fachadas14 predios1'
+  '14.3': 'bustos14 bustos14r cabine14 volante14 carros14 fachadas14 predios1',
+  '14.4': 'ceu14 mirante14 carlado14 roda14 gaivota14 gente14m costas14 bustos14 bustos14r fundomar14',
+  '14.5': 'ceu14 porto14 barco14 gaivota14 gente14m bustos14 bustos14r bustosdan bustosdanr fundoporto14',
+  '14.6': 'ceu14 porto14 barco14 popa14 gaivota14 gente14m costas14 bustos14 bustos14r fundomar14 predios0 predios1 ceu'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');

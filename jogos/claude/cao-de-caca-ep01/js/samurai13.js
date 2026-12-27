@@ -4,7 +4,7 @@ Object.assign(F4, { s13: F4.sam, vul13: F4.sam, l13a: F4.l13, pol2: F4.pol2 || F
 FOL.s13 = { ...FOL.sam, p: { ...FOL.sam.p } }; { const p = FOL.s13.p; Object.assign(p, { ag: p.bl, ag1: p.pa, mo: p.bl, cl0: p.bl, cl1: p.pa, ar0: p.b0, ar1: p.b1, re1: p.fo }); }
 FOL.vul13 = FOL.s13;
 TIPO.s13 = { hp: 1900, v: 96, al: 50, chefe: 1, ia: 1, d13: 1, r: 9, fases: [.66, .33] };
-DADOS6.s13 = { nome: 'SAMURAI', arte: '#05-6', dif: 5, cor: '#7ca8c4', mus: 'chefe13' };
+DADOS6.s13 = { nome: 'SAMURAI', arte: '#05-6', dif: 6, cor: '#7ca8c4', mus: 'chefe13' };
 const gira13 = o => ({ p: 'c0', q: ['c1', 'c2', 'c3'], pre: .5, at: .26, pos: .42, t: 'circ', al: 62, d: 12, f: 1, s: 'lamina13', ...o });
 MOV6.s13 = {
   corte: [s12('a0', 'a1', .42, .14, .1, 50, 8, 110, { s: 'lamina13' }), s12('b0', 'b1', .22, .14, .36, 50, 9, 100, { s: 'lamina13' })],
