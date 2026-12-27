@@ -84,6 +84,8 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Inventado e provisório: nome do bar, aparência do Organizador e da balconista, falas fora do roteiro oficial.
 - Não decidido (não inventar): o que o Organizador sabe, onde está o #12-7 e como o episódio termina de verdade.
 
+- Continuidade com o EP 07 (v2.5, pedido do autor): na luta do Titã o Brayan entra pela esquerda e senta na cadeira do meio; na do Imperador já está sentado. `cadeiras6` em `js/ep06.js` copia pontos, velocidade e poses do EP 07. Não pode ter fala, som, marcador nem câmera. Só o analógico fica mais transparente quando está na frente dele (`cena.atras`).
+
 ## EP 07 — O Outro Lado da Moeda (versão 1.8)
 
 - Joga-se só com o Brayan (#12-7), ao mesmo tempo que o EP 06. `js/ep07.js` (cenas), `js/briga7.js` (homens comuns, o Bêbado e os golpes dele), `atelie/ep07.py` e `atelie/lutadores7.py` (imagens).
