@@ -16,7 +16,9 @@ function palco(k, o = {}) {
   cena.tela = dt => pintaPalco(P, dt); return P;
 }
 const diz13 = (a, s, o = {}) => naTV({ nome: a.nome || a.e, leg: 1, ator: a }, s, o);
-const anda13 = (P, a, x, v = 26, l = ['w0', 'w1', 'w2', 'w3']) => { let n = 0; return { ini() { a.rot = [l, v / 5]; a.d = x > a.x ? 2 : 3; }, p(dt) { const f = Math.sign(x - a.x); a.x += f * v * dt; n += v * dt; if (n > 15) { n = 0; som('passo', a.p < 1 ? .5 : .9); if (v > 60) P.po2(a.x, 0, 3); } return (x - a.x) * f <= 0; }, fim() { a.x = x; a.rot = null; a.an = FOL[a.e].p.id0 !== undefined && a.e === 'sam' ? 'id0' : 'id'; } }; };
+const anda13 = (P, a, x, v = 26, l = ['w0', 'w1', 'w2', 'w3']) => {  // ao chegar, a pessoa PARA: rot some e a pose volta para em pé
+  let n = 0; const para = () => { a.x = x; a.rot = null; a.an = a.e === 'sam' ? 'id0' : 'id'; };
+  return { ini() { a.rot = [l, v / 5]; a.d = x > a.x ? 2 : 3; }, p(dt) { const f = Math.sign(x - a.x); a.x += f * v * dt; n += v * dt; if (n > 15) { n = 0; som('passo', a.p < 1 ? .5 : .9); if (v > 60) P.po2(a.x, 0, 3); } if ((x - a.x) * f > 0) return 0; para(); return 1; }, fim: para }; };
 const lerpC = (a, b, k) => a + (b - a) * k;
 function fundoPal(P) {  // tudo atrás dos atores, em três distâncias
   const c = P.c, z = c.z, im = IMG[P.fu || (P.k === 'sag' ? 'fundosag13' : 'fundoarm12')], ch = 180 + c.y * z, par = (x, p) => VW / 2 + (x - c.x) * z * p; cx.fillStyle = P.k === 'sag' ? '#0b0f1c' : '#0c0d14'; cx.fillRect(-200, -200, VW + 400, VH + 400);
@@ -38,7 +40,7 @@ function atorPal(P, a, dt) {
   const D = (dx, dy, o, sy = 1) => { cx.save(); cx.translate(x, y); cx.scale(z, z * sy); cx.translate(dx, dy); if (a.gira) { cx.translate(0, -8); cx.rotate(a.gira); cx.translate(0, 8); } boneco(cx, a.e, a.d, a.an, 0, 0, o); cx.restore(); };
   if (P.k === 'sag' && a.p <= 1.05) D(0, a.y * 2, { ...im, al: .16 * a.al }, -.8);
   const lado = P.luz.x > a.x ? 1 : -1; cx.imageSmoothingEnabled = false; if (P.luz.a > 0 && a.al >= 1) D(lado * .8, -.6 - bob, { ...im, cor: `rgb(${P.luz.c})`, k: 1, al: P.luz.a * (1 - Math.min(.8, a.esc)) });
-  D(0, -bob + res * .5, { ...im, al: a.al, ...(esc > .02 ? { cor: a.cor || '#05060c', k: Math.min(1, esc) } : {}) }); if (a.depois) { cx.save(); cx.translate(x, y); cx.scale(z, z); a.depois(a); cx.restore(); }
+  D(0, -bob + res * .5, { ...im, al: a.al, corte: a.corte, ...(esc > .02 ? { cor: a.cor || '#05060c', k: Math.min(1, esc) } : {}) }); if (a.depois) { cx.save(); cx.translate(x, y); cx.scale(z, z); a.depois(a); cx.restore(); }
 }
 function pintaPalco(P, dt) {
   P.dt = dt; P.t += dt; const c = P.c, q = 1 - Math.exp(-dt * c.v * 1.6); c.x += (c.tx - c.x) * q; c.y += (c.ty - c.y) * q; c.z += (c.tz - c.z) * q; c.g += (c.tg - c.g) * q; P.treme = Math.max(0, P.treme - dt * 14); cx.save(); const T = P.treme, m = P.mao; cx.translate(VW / 2 + Math.sin(P.t * .9) * 2.2 * m + rnd(-T, T), 180 + Math.sin(P.t * 1.3 + 1) * 1.6 * m + rnd(-T, T)); cx.rotate(c.g + Math.sin(P.t * .7) * .003 * m); const f = 1 + Math.abs(c.g) * 1.1 + .02; cx.scale(f, f); cx.translate(-VW / 2, -180);

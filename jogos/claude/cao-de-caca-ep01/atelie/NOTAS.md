@@ -163,3 +163,9 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 
 ## Para continuar o jogo
 - O passo a passo de um episódio novo está em [COMO-FAZER-UM-EP.md](../COMO-FAZER-UM-EP.md). `ferramentas/novo_ep.py` cria o esqueleto, `previa.py` mostra uma animação e `robo.js` joga e fotografa.
+
+## v2.7 · acertos do EP 13
+- Corte na roupa: `a.corte = marca13(pontos, k)`. Ele é pintado dentro do quadro do boneco (`cortado13`), nunca por cima da tela. Desenho solto em `a.depois` não gira com `a.gira` e parece adesivo.
+- `anda13` para a animação de andar ao chegar; antes a pessoa conversava andando parada no lugar.
+- `perita.py` põe o coque e os óculos no boneco da Perita (rodar uma vez, depois de `ep04.py`).
+- No armazém visto de cima, o 17 e o Brayan são sólidos, e o Brayan fica coberto.
