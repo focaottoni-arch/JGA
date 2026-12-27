@@ -1,8 +1,14 @@
 # Cão de Caça · Notas de atualização
 
-[Baixar a versão mais nova (APK)](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo.
+[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo.
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
+
+## v3.4.1
+
+- Corrigidos o enquadramento dos diálogos na ala especial e a pose de Cícero após a luta.
+- A porta do refeitório fecha depois da travessia. O contador indica quando a porta da lavanderia abre.
+- No EP 02 da temporada 2, o jogador leva Brayan à cela A3. Ele se encontra com Daniel e os dois passam pelo banheiro antes de entrar no esgoto.
 
 ## v3.4
 
