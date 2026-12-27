@@ -4,6 +4,13 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.0 · Introdução da temporada 2
+
+- O primeiro episódio começa com 17 diante de uma parede e uma breve cena com o detetive.
+- Na preparação interativa, 17 troca de roupa e veste o **Fantasma Urbano**.
+- A direção arcade usa três faixas, tráfego variável, pontuação e penalidade por colisão.
+- O episódio está em desenvolvimento. A abertura vai até o minigame de direção.
+
 ## v2.8 · 27/12/2026
 - **Brayan ferido (EP 13):** agora ele fica sentado no chão, com as costas na caixa e a mão no corte, e vai perdendo a força aos poucos.
 - **Coberta nova:** segue o ombro, os joelhos e os pés dele. O 17 puxa a coberta dos pés até o pescoço.

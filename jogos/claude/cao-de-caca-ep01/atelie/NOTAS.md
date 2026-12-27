@@ -174,3 +174,10 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Poses novas `en0`, `en1` e `en2` (lutadores9.py, colunas 57 a 59 de `lut_bcc`): sentado no chão, costas na caixa.
 - A coberta sai de `manta13.py` (gera `js/manta13.js`) e é pintada dentro do boneco por `cortado13`, com `a.corte.manta` de 0 a 1. Se a pose `en2` mudar, rode `manta13.py` de novo.
 - No armazém visto de cima ele fica na mesma pose, com a mesma caixa e a mesma coberta.
+
+## Temporada 2 · EP 01 · Introdução
+
+- O índice interno do episódio é 14, com quatro pontos salvos. Os dois primeiros capítulos ficam disponíveis em Rever cenas. O jogador controla a preparação e a direção, e pode voltar ao menu enquanto dirige.
+- Rode `python atelie/ep14.py` para refazer a sala, o painel e as folhas do 17. `l14casa` usa o rosto do EP 13 e cabelo solto. `l14fantasma` usa o mesmo cabelo, jaqueta de gola alta, cargo, botas, luvas e balaclava pretas. A troca de roupa ocorre no meio da animação do guarda-roupa.
+- `js/ep14.js` liga a câmera, a exploração e a apresentação da pista. `js/direcao14.js` calcula tráfego, mudança de faixa, ultrapassagens e penalidades. A direção recomeça ao retomar o quarto capítulo.
+- Definidos pelo autor: os planos da parede, os objetos, a fala do detetive e o traje. A abertura guarda o significado dos X, o estado do detetive, o tempo passado e o destino do 17. A saída do minigame conserva o episódio em aberto.
