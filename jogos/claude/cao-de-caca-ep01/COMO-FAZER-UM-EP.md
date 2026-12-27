@@ -47,14 +47,13 @@ O primeiro comando cria três capítulos simples: cutscene, luta e encerramento.
 - Personagem novo é original, com nome novo.
 - Pausa de impacto existe, mas curta.
 
-### Onde a história parou (fim do EP 12)
+### Onde a história parou (fim do EP 13, fim da primeira temporada)
 
-- O 17 é da CCA e cumpre ordens. Usa moicano e terno, com duas pistolas douradas. Terminou sem os óculos, que caíram na luta.
-- Brayan é o antigo #12-7, saiu da CCA e está com o uniforme preto e a máscara. Ele viu a lista de eliminação da equipe 7, com o próprio nome e o do 17. O 17 não acredita.
-- O líder da organização entregou Brayan para se salvar, e Brayan o atacou. O fim dele só foi sugerido.
-- O 17 e Brayan **ainda estão lutando**. Ninguém venceu.
-- O detetive Michael Aurora conhece o nome CCA e a aparência do homem que persegue. Não conhece o número 17, a lista nem Brayan.
-- O Samurai (#05-6) foi contratado. Quem contratou é segredo.
+- Brayan morreu, e o Samurai (#05-6) foi quem o atacou, por ordem direta da CCA. Antes de morrer, Brayan devolveu ao 17 o nome verdadeiro, escolhido pela mãe. **O autor ainda não disse qual é o nome** (marcador `NOME13`, em `js/ep13.js`).
+- O 17 lembrou da mãe, chorou pela primeira vez e sentiu raiva. Venceu o Samurai na delegacia; o fim dele só foi sugerido.
+- O 17 ligou para a CCA e disse que vai atrás dela. É a primeira missão que ele escolhe. O paradeiro dele é segredo.
+- O detetive Michael Aurora foi à TV, chamou o caso de rixa pessoal e escondeu a CCA. O motivo não foi explicado, e só o autor pode dizer.
+- A cidade conhece o rosto do 17, mas não o nome.
 
 O que vem depois disso é decisão do autor. Se ele não disse, pergunte.
 

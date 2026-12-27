@@ -27,7 +27,7 @@ function acerta6(L, e, s) {  // o golpe do lutador encosta no 17?
   const j = L.j; if (s.t === 'alvo') return hyp(j.x - e.ax, (j.y - e.ay) * 1.3) < s.al; const dx = j.x - e.x, dy = j.y - e.y, d = hyp(dx, dy), p = dx * e.ux + dy * e.uy, l = Math.abs(-dx * e.uy + dy * e.ux); if (s.t === 'circ') return hyp(dx, dy * 1.25) < s.al; if (s.t === 'linha') return s.v > 150 ? d < 25 : p > -6 && p < s.al && l < s.lar; return d < s.al && (d < 15 || p > d * .45);
 }
 function ia6(L, e, dt) {
-  if (e.T.d12 && ia12(L, e, dt)) return;
+  if (e.T.d12 && ia12(L, e, dt)) return; if (e.T.d13 && ia13(L, e, dt)) return;
   const j = L.j, T = e.T, K = IA6[e.k], dx = j.x - e.x, dy = j.y - e.y, d = hyp(dx, dy) || 1, lento = L.dif.r > 1 ? 1.22 : L.dif.r < 1 ? .86 : 1; e.t += dt; e.mov = 0; e.esqT = (e.esqT || 0) - dt; e.brilha = 0; e.an0 = e.an0 || 0; e.sua = (e.sua || 0) - dt; e.esp = (e.esp || 0) + dt;
   if (e.st === 'anda') { olha(e, dx, dy); if (j.hp <= 0) { e.po = K.pp ? ciclo(e.t, K.pp, 3) : 'id'; return; } e.cd -= dt / L.dif.r; K.anda(L, e, dx, dy, d, dt); olha(e, dx, dy); if (Math.random() < dt * .5) e.gira *= -1; if (e.cd <= 0 && ['livre', 'golpe', 'defesa', 'esquiva', 'dor'].includes(j.st)) { const m = K.decide(L, e, d); if (m) { e.esp = 0; if (m === 'pose') { e.ult = m; muda(e, 'pose'); aviso(L, 'pose6', { e }); } else if (K.provoca && e.ultP !== 1 && Math.random() < .16) { e.ultP = 1; muda(e, 'provoca'); grita(L, e, sorteia(K.provoca)); } else { e.ultP = 0; comeca6(L, e, m); } } } }
   else if (e.st === 'mov') {
@@ -46,6 +46,7 @@ function ia6(L, e, dt) {
 }
 function fere6(L, e, d, emp, cai, ux, uy, foco) {  // 17 acerta: cada um se defende do próprio jeito
   const j = L.j, soco = j.g && j.g[0] === 's' && !cai, livre = e.st === 'anda' && !foco; if (e.st === 'fim' || e.st === 'furia') return 0; const foge = (s, v) => { muda(e, 'esq6'); e.gira *= -1; e.inv = .24; e.z = 0; e.vx = ux * v - uy * e.gira * v * .9; e.vy = uy * v + ux * e.gira * v * .9; aviso(L, 'esquivou', { x: e.x, y: e.y }); if (s) grita(L, e, s); };
+  if (e.T.d13 && fere13(L, e, cai, ux, uy, foco)) return 1;
   if (e.st === 'pose' && !foco) { aviso(L, 'bloqueou', { x: e.x - ux * 12, y: e.y - uy * 8, e }); comeca6(L, e, 'contra'); L.para = .06; return 1; }
   if (livre && e.k === 'mar') { if (soco && (e.sv = (e.sv || 0) + 1) % 3 !== 0) { foge(e.sv % 6 === 1 ? 'Lento!' : 0, 70); if (e.sv % 3 === 2) { e.revida = 1; e.cd = 0; } return 1; } if (!soco && j.g[0] === 'c') { if ((e.chu = (e.chu || 0) + 1) >= 3) { e.chu = 0; tonto6(L, e, 1.5, 'PERDEU O PASSO!'); } } }
   if (livre && e.k === 'ver' && e.esqT <= 0 && Math.random() < .6) { e.esqT = 1.7; foge(0, 230); return 1; }
@@ -54,7 +55,7 @@ function fere6(L, e, d, emp, cai, ux, uy, foco) {  // 17 acerta: cada um se defe
   if (L.mult) d *= L.mult; if (L.ch.forca) d *= 5; if (e.st === 'tonto') d *= e.k === 'tit' ? 1.3 : 1.5; d = Math.max(1, Math.round(d * k * rnd(.92, 1.08))); if (e.piso) d = Math.min(d, Math.max(1, e.hp - e.piso)); e.hp -= d; L.est.golpes++; if (!foco) j.foco = Math.min(100, j.foco + 3); e.piscar = .07; const fz = e.T.fases, ult = e.hp <= 0; aviso(L, 'acerta', { x: e.x - ux * 5, y: e.y - uy * 3, z: e.z + 26, d, forte: cai || ult, ux, uy }); aviso(L, 'publico', { v: cai || ult ? .3 : .08 }); L.para = Math.max(L.para, ult ? .13 : cai ? .08 : .045);
   if (ult) { e.hp = 0; e.inv = 9; e.z = 0; L.pr = null; muda(e, 'fim'); e.vx = ux * 120; e.vy = uy * 120; L.lento = 1.1; aviso(L, 'vence', { e }); return 1; }
   if (e.fase < fz.length && e.hp < e.max * fz[e.fase]) { if (L.pr) return 1; e.fase++; e.inv = 1.4; e.z = 0; e.mv = null; e.quebra = 0; muda(e, 'furia'); aviso(L, 'fase6', { e }); return 1; }
-  const s = e.st === 'mov' && MOV6[e.k][e.mv][e.i]; e.quebra += d; if (e.st !== 'tonto' && !(s && s.arm) && (e.cad = (e.cad || 0) + 1) >= { mar: 4, ver: 4, man: 4, tit: 3, imp: 4, beb: 5, b12: 5 }[e.k]) { e.cad = 0; e.mv = null; foge(0, e.k === 'tit' ? 60 : 190); e.inv = .34; e.revida = 1; e.cd = 0; return 1; }  // ninguém fica preso num combo sem fim: ele sai e revida
+  const s = e.st === 'mov' && MOV6[e.k][e.mv][e.i]; e.quebra += d; if (e.st !== 'tonto' && !(s && s.arm) && (e.cad = (e.cad || 0) + 1) >= { mar: 4, ver: 4, man: 4, tit: 3, imp: 4, beb: 5, b12: 5, s13: 5 }[e.k]) { e.cad = 0; e.mv = null; foge(0, e.k === 'tit' ? 60 : 190); e.inv = .34; e.revida = 1; e.cd = 0; return 1; }  // ninguém fica preso num combo sem fim: ele sai e revida
   if (e.st === 'tonto') { e.vx = ux * 26; e.vy = uy * 26; if (cai && e.t > .5) { e.t = Math.max(e.t, e.dur - .15); } } else if (s && s.arm) { } else if (cai || (e.st === 'anda' && k === 1) || (s && e.foi === 0 && s.pre > .3 && e.quebra > 55)) { e.quebra = 0; e.z = 0; e.mv = null; muda(e, 'dor'); const f = e.k === 'tit' ? .4 : 1; e.vx = ux * (cai ? 190 : 80) * f; e.vy = uy * (cai ? 190 : 80) * f; } return 1;
 }
 function aparou6(L, e) { e.apa = (e.apa || 0) + 1; aviso(L, 'publico', { v: .25 }); const s = e.st === 'mov' && MOV6[e.k][e.mv][e.i]; if (e.k !== 'imp' || e.apa >= 2 || (s && s.f)) { e.apa = 0; tonto6(L, e, e.k === 'imp' ? 1.6 : 1.3, 'DEFESA PERFEITA!'); } }

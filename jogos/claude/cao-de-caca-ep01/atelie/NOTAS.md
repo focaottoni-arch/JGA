@@ -144,5 +144,16 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Limites do autor: ninguém é definitivamente derrotado; o Brayan fica de máscara; o Samurai não aparece; o fim do Líder é só sugerido (o disparo é fora do quadro). O final fica em aberto.
 - Inventado e provisório: todas as falas, os nomes dos setores, os guardas do pátio, a maleta e os óculos que caem.
 
+## EP 13 — O Terceiro Cão, e o epílogo da primeira temporada (v2.3)
+- Arte: `atelie/ep13.py` (casa, delegacia, interrogatório, saguão, objetos, a palma e os punhos de perto), `bustos13.py` (rostos) e `lutadores13.py` (17 de moicano, a criança e a mãe). Código: `js/samurai13.js` (o chefe), `js/ep13.js` (capítulos 1 a 12) e `js/epilogo13.js` (entrevista e créditos). Dados em `js/dados_ep13.js`.
+- **O verdadeiro nome do 17 ainda não foi definido pelo autor.** Está em uma linha só, `NOME13`, no começo de `js/ep13.js`. Enquanto for o marcador, um som abafa a palavra; com o nome de verdade, o som some sozinho.
+- Rostos do 17: `l13` neutro, `l13s` abalado (`q.lag` desce a lágrima, `q.mao` sobe a mão), `l13r` com raiva. A troca acontece no capítulo "O despertar".
+- Samurai: cada corte deixa uma marca (`j.marca`), o SAQUE abre todas; "Silêncio" escurece a sala e risca o chão (`risca13`). Três fases. Quem cai volta para a fase em que estava (`VOLTA13`).
+- `perigo13` é uma parte de sobreviver sem inimigo na tela. `forca13` é o botão de toque rápido. `L.alg = 1` deixa só a ESQUIVA.
+- Epílogo: `TJ.nots`, `TJ.hora` e `TJ.arte` trocam letreiro, relógio e imagens da TV sem mexer na entrevista do EP 3.
+- Limites do autor: mortes só sugeridas; nada de poder; o detetive esconde a CCA, os números, as equipes, o projeto de eliminação e o interrogatório, e **ninguém explica por quê**; não dizer onde o 17 está; não adiantar a segunda temporada; não dizer se Brayan é o nome verdadeiro.
+- A frase do 190 é do autor e não muda: "Caso você veja este rapaz, não tente abordá-lo. Entre imediatamente em contato com a polícia pelo número 190."
+- Inventado e provisório: as falas, a folha com o nome escrito dez vezes, a casa, a denúncia anônima, o Protocolo Equipe 7 e a frase do Samurai de que ouviu o nome no escuro.
+
 ## Para continuar o jogo
 - O passo a passo de um episódio novo está em [COMO-FAZER-UM-EP.md](../COMO-FAZER-UM-EP.md). `ferramentas/novo_ep.py` cria o esqueleto, `previa.py` mostra uma animação e `robo.js` joga e fotografa.
