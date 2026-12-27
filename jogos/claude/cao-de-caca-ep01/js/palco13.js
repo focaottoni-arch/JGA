@@ -36,10 +36,10 @@ function fundoPal(P) {  // tudo atrás dos atores, em três distâncias
 }
 function atorPal(P, a, dt) {
   const c = P.c, z = c.z * a.p * a.k, x = VW / 2 + (a.x - c.x) * c.z * a.p, ch = 180 + c.y * c.z + (a.p - 1) * 46 * c.z, y = ch - a.y * z; a.t += dt; if (a.rot) a.an = a.rot[0][Math.floor(a.t * a.rot[1]) % a.rot[0].length]; if (a.al <= 0) return; const v = VOZ.atual, fala = v && v.q && v.q.ator === a && v.n < v.s.length, res = a.rot || a.parado ? 0 : Math.sin(a.t * 2.1) * .35, bob = fala ? Math.abs(Math.sin(a.t * 8)) * .7 : 0, esc = Math.max(a.esc, P.esc * (a.lit ? .3 : 1)), im = { gira: 0, al: 1 };
-  cx.save(); cx.translate(x, ch); cx.fillStyle = `rgba(0,0,0,${.42 * a.al})`; cx.beginPath(); cx.ellipse(0, 1.2 * z, (a.an === 'ca' ? 32 : 13) * z, 2.6 * z, 0, 0, 7); cx.fill(); cx.restore();
+  cx.save(); cx.translate(x, ch); cx.fillStyle = `rgba(0,0,0,${.42 * a.al})`; cx.beginPath(); cx.ellipse(0, 1.2 * z, (a.an === 'ca' ? 32 : a.an.startsWith('en') ? 24 : 13) * z, 2.6 * z, 0, 0, 7); cx.fill(); cx.restore();
   const D = (dx, dy, o, sy = 1) => { cx.save(); cx.translate(x, y); cx.scale(z, z * sy); cx.translate(dx, dy); if (a.gira) { cx.translate(0, -8); cx.rotate(a.gira); cx.translate(0, 8); } boneco(cx, a.e, a.d, a.an, 0, 0, o); cx.restore(); };
   if (P.k === 'sag' && a.p <= 1.05) D(0, a.y * 2, { ...im, al: .16 * a.al }, -.8);
-  const lado = P.luz.x > a.x ? 1 : -1; cx.imageSmoothingEnabled = false; if (P.luz.a > 0 && a.al >= 1) D(lado * .8, -.6 - bob, { ...im, cor: `rgb(${P.luz.c})`, k: 1, al: P.luz.a * (1 - Math.min(.8, a.esc)) });
+  const lado = P.luz.x > a.x ? 1 : -1; cx.imageSmoothingEnabled = false; if (P.luz.a > 0 && a.al >= 1) D(lado * .8, -.6 - bob, { ...im, cor: `rgb(${P.luz.c})`, k: 1, corte: a.corte, al: P.luz.a * (1 - Math.min(.8, a.esc)) });
   D(0, -bob + res * .5, { ...im, al: a.al, corte: a.corte, ...(esc > .02 ? { cor: a.cor || '#05060c', k: Math.min(1, esc) } : {}) }); if (a.depois) { cx.save(); cx.translate(x, y); cx.scale(z, z); a.depois(a); cx.restore(); }
 }
 function pintaPalco(P, dt) {

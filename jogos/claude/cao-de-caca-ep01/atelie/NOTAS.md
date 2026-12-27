@@ -169,3 +169,8 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - `anda13` para a animação de andar ao chegar; antes a pessoa conversava andando parada no lugar.
 - `perita.py` põe o coque e os óculos no boneco da Perita (rodar uma vez, depois de `ep04.py`).
 - No armazém visto de cima, o 17 e o Brayan são sólidos, e o Brayan fica coberto.
+
+## v2.8 · o Brayan sentado e a coberta
+- Poses novas `en0`, `en1` e `en2` (lutadores9.py, colunas 57 a 59 de `lut_bcc`): sentado no chão, costas na caixa.
+- A coberta sai de `manta13.py` (gera `js/manta13.js`) e é pintada dentro do boneco por `cortado13`, com `a.corte.manta` de 0 a 1. Se a pose `en2` mudar, rode `manta13.py` de novo.
+- No armazém visto de cima ele fica na mesma pose, com a mesma caixa e a mesma coberta.

@@ -46,7 +46,7 @@ def cabeca(s, x, y, sp, vis, ro, ex):  # vis: 'b' frente, 'c' costas, 'l' lado (
     s.eli(x, y, R, R * 1.0, pl)
     if vis == 'c': (s.eli(*T(-1.6 * m, -2), 2.2, 1.6, cla(pl, .22), linha=0) if not h else None)
     if lado: s.eli(*T(-1, 1.2), 1.2, 1.6, esc(pl, .22), linha=0)
-    br = ex in 'gG'; do = ex == 'd'; ri = ex == 's'
+    br = ex in 'gG'; do = ex in ('d', 'z'); ri = ex == 's'
     if vis == 'b' or lado:
         for q in ((-1, 1) if vis == 'b' else (1,)):
             e = q * 2.7 if vis == 'b' else 3.6
@@ -55,7 +55,7 @@ def cabeca(s, x, y, sp, vis, ro, ex):  # vis: 'b' frente, 'c' costas, 'l' lado (
             else: px(e, 0, K); px(e, 1, olho); px(e + (q if vis == 'b' else 1), 0, '#f4f0ec'); px(e + (q if vis == 'b' else 1), 1, '#e4dcd8'); [px(e + i * (q if vis == 'b' else 1), -1.6 - (.8 if (br and i == 1) else 0) + (.8 if br and i == -1 else 0), g('sob', K)) for i in (-1, 0, 1, 1.9)]
         bx = 0 if vis == 'b' else 4.6
         if g('barba'): s.pol(P([(-R + .5, 1), (-3.4, 2.4), (3.4, 2.4), (R - .5, 1), (4.8, 6), (0, 7.6), (-4.8, 6)] if vis == 'b' else [(-1, .6), (1, 2.6), (R - .2, 2.6), (R - .6, 5.6), (3, 7.4), (0, 6)]), g('barba'), linha=0)
-        if ex == 'G' or do: [px(bx + i, 3.6, '#5c1c28') for i in (-1, 0, 1)[:3 if vis == 'b' else 2]]; [px(bx + i, 4.4, '#8c3038') for i in (-1, 0, 1)[:3 if vis == 'b' else 2]]
+        if ex == 'G' or ex == 'd': [px(bx + i, 3.6, '#5c1c28') for i in (-1, 0, 1)[:3 if vis == 'b' else 2]]; [px(bx + i, 4.4, '#8c3038') for i in (-1, 0, 1)[:3 if vis == 'b' else 2]]
         elif ri: [px(bx + i, 3.4 + (0 if abs(i) < 2 else -.8), '#f4ece4' if abs(i) < 2 else K) for i in ((-2, -1, 0, 1, 2) if vis == 'b' else (-1, 0, 1))]
         else: [px(bx + i, 3.6, esc(pl, .42)) for i in ((-1, 0, 1) if vis == 'b' else (0, 1))]
         if g('oculos'):
