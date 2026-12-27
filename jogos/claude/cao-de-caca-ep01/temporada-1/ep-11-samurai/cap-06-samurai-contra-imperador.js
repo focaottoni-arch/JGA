@@ -1,0 +1,9 @@
+// EP 11 · Capítulo 6: Samurai contra Imperador
+// ==== 5 · Samurai contra Imperador ====
+function* aLuta11() {
+  HEROI = 'sam'; V11.f = .35; Som.musica(null); vazia11(400, 350, 1.8); AR.luz = .5; const e = ator('sam', 330, 366, 2, { an: 'id0' }), i = ator('imp', 470, 360, 3); i.an = 'g0'; yield abre(.3); yield .4; cam(330, 350, 2.6, 4); e.an = 'fo'; som('bainha11', .8); yield .6; e.an = 'li'; som('lamina11'); brilho = .25; yield .5; e.an = 'g0'; yield .3; cam(462, 350, 2.4, 5); som('luvas'); yield .5; yield nome6('imp', 'Campeão da arena. Desta vez, sem plateia.'); cam(400, 350, 1.2, 4); yield luzAr(.5, .9, .3);
+  J(330, 366, 2); L.sam = 1; S11.esc = 0; S11.r = []; cena.at = []; const ex = cena.extra; cena.extra = (g, ox, dt) => { ex(g, ox, dt); marcas11(g, ox, dt); }; const b = poe(L, 'imp', 470, 360); b.dir = 3; b.ux = -1; b.uy = 0; b.cd = .9; b.po = 'id'; Som.musica('lamina11'); yield { ini() { som('gongo'); dizer('COMECEM.'); }, p: () => 1, fim() { } };
+  yield* lutaCareca(['CORTE deixa marcas no adversário, até cinco', 'SAQUE atravessa e abre todas as marcas de uma vez', 'GUARDA na hora certa apara e revida sozinho', 'PASSO no último instante: o próximo corte sai em dobro', 'FOCO cheio: Silêncio']); AR.alvo = null; AR.foco = null;
+  // vitória: limpa a lâmina e guarda
+  const k = L.ini[0], bx = cl(k.x, 290, 510), by = cl(k.y, 300, 420), l = L.j.x < bx ? -1 : 1; ROT.semPular = 0; Som.musica(null); yield .8; L = null; cena.at = []; ator('impx', bx, by, l < 0 ? 3 : 2, { an: 'jo' }); const v = ator('sam', bx + l * 46, by + 3, l < 0 ? 2 : 3, { an: 'ba' }); cam(bx + l * 30, by, 2.2, 3); yield .8; v.an = 'li'; som('lamina11', .8); yield .5; v.d = l < 0 ? 3 : 2; v.an = 'ga0'; yield .6; v.an = 'ga1'; som('bainha11'); treme(1.5, .1); brilho = .2; yield 1.1; v.an = 'id0'; yield .7; POS11.x = bx; POS11.y = by; POS11.l = l; yield some2(.3);
+}

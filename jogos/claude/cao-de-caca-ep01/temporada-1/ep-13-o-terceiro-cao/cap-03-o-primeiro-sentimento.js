@@ -1,0 +1,15 @@
+// EP 13 · Capítulo 3: O primeiro sentimento
+function* sentimento13() {
+  HEROI = 'l13'; Som.musica(null); noChao13(); preto = 1; const P = palco('arm', { esc: .3 }); P.luz.a = .7; const h = P.a('l13', -150, 2, 'id'), b = ferido13(P, 24);
+  // ele vê, corre e cai de joelhos
+  P.corta(30, 24, 3); P.vai(6, 28, 2.6, .5); yield abre(1.2); yield 1.2; yield diz13(b, '...17...', { al: .8 }); P.vai(-40, 34, 3, 1.4); yield anda13(P, h, -84, 24); yield .5; h.an = 'hu'; som('coracao'); yield .7; P.vai(0, 26, 3.4, 2); yield anda13(P, h, -14, 92, ['r0', 'r1', 'r2', 'r3']); h.an = 'aj0'; som('punho', .7); P.po2(-6, 0, 10); P.bate(4); h.x = -8; yield .5; h.an = 'aj1'; h.x = 2; som('tecido', .7); yield .6;
+  // o corte, de perto
+  P.corta(22, 12, 8); P.vai(32, 11, 9.5, .5); som('coracao'); yield 1.7; h.an = 'aj2'; P.corta(8, 30, 5); yield diz13(h, 'Foi um corte só.'); yield .3;
+  Som.musica('mae13b'); preto = 1; b.x = 34; encosta13(P, b); h.x = 9; h.y = 2; h.an = 'aj2'; P.corta(20, 26, 4.2); P.vai(18, 28, 4.6, .3); yield abre(.5); yield .4; som('escudo', .8); yield diz13(b, 'Assim... melhor. Dá pra respirar sem aquela máscara.'); yield diz13(h, 'Você viu quem foi?'); yield diz13(b, 'Eu tava olhando pra você.'); yield .5;
+  // ele se levanta para buscar ajuda, e o Brayan segura a manga
+  h.an = 'lev'; yield .3; h.an = 'id'; h.d = 3; P.vai(4, 34, 3.8, 1.2); yield diz13(h, 'Fique parado. Eu vou chamar a Válvula.'); yield anda13(P, h, -14, 26); som('tecido', 1.1); P.corta(4, 30, 6.4); h.an = 'olp'; yield .4; h.d = 2; h.an = 'id'; yield .7; yield diz13(b, 'Ninguém vem, 17. Pra gente, ninguém nunca vem.'); yield diz13(b, 'Fica. Você nunca ficou.'); yield .6; h.an = 'aj3'; h.x = 9; som('tecido', .6); P.vai(16, 26, 5, .8); yield 1.2;
+  // os papéis
+  yield diz13(b, 'Eu não peguei só a lista. Eu peguei a sua ficha também. A de antes do número.'); h.an = 'aj2'; yield diz13(h, 'Antes do número não tem nada.'); P.vai(26, 30, 7, .5); yield diz13(b, 'Tem. Tem um nome. A sua mãe que escolheu.'); som('coracao'); yield .5; som('papel9'); cena.tela = folha13(); yield 3.4; yield diz13(b, 'Ela escreveu dez vezes. Como quem treina pra ficar bonito.'); yield .6;
+  const M = cl13('bcm', { olho: 'meio', sobr: 'ergue' }); cena.tela = ro13(M, 3.3, 4, 8); Som.musica(null); yield 1; M.olho = 'fecha'; yield .6; nome13(); yield naTV(M, `Você se chama ${NOME13}.`, { olho: 'lado', sobr: 'calma' }); som('coracao'); yield .6;
+  const S1 = cl13('l13s', { olho: 'meio', sobr: 'ergue' }); cena.tela = olhos13(S1); yield 1; S1.olho = 'firme'; som('coracao', .9); yield .7; let t = 0; const F = olhos13(S1, { k: 7, v: .7, h: 150 }); cena.tela = dt => { t += dt; F(dt); const k = cl((t - .8) / 2.6, 0, 1); if (k > 0) { brilha2('255,196,120', VW * .8, 120, 700 * k + 60, 560 * k + 60, .9 * k); cx.fillStyle = `rgba(255,226,180,${k * k})`; cx.fillRect(0, 0, VW, VH); } }; yield 1; som('vento13'); yield naTV({ nome: 'mae13', leg: 1 }, `...${NOME13}?`, { al: .8 }); yield 1; preto = 1; cena.tela = null; yield .3;
+}

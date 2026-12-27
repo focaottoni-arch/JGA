@@ -1,4 +1,4 @@
-# EP 02 — Alvo Novo: personagens, objetos e mapas. Não mexe nos arquivos do EP 01. Grava js/dados2.js
+# EP 02 — Alvo Novo: personagens, objetos e mapas. Não mexe nos arquivos do EP 01. Grava temporada-1/ep-02-alvo-novo/dados.js
 import json, random, sys
 import atores as A1
 from atores import *
@@ -101,7 +101,7 @@ if __name__ == '__main__':
     for n, i in M.items(): i.quantize(128, dither=0).save(f'../img/{n}.png', optimize=True)
     def rosto(m): K = m[..., 3] > 0; y = int(np.where(K.any(1))[0][0]); return [int(np.where(K[y:y + 24].any(0))[0].mean()), y]
     f = [rosto(G[i * len(P2)]) for i in range(len(E2))]
-    open('../js/dados2.js', 'w').write('// Gerado por atelie/ep02.py: personagens, objetos e mapas do EP 02.\nconst AT2 = ' + json.dumps(dict(p=P2, e=list(E2), f=f)) + ',\n OB2 = ' + json.dumps(dict(n=list(ob), s=ob)) + ',\n BN2 = ' + json.dumps(dict(e=list(B2))) + ';\nObject.assign(MP, ' + json.dumps(SOL) + '); Object.assign(OB.s, OB2.s);\n')
+    open('../temporada-1/ep-02-alvo-novo/dados.js', 'w').write('// Gerado por atelie/ep02.py: personagens, objetos e mapas do EP 02.\nconst AT2 = ' + json.dumps(dict(p=P2, e=list(E2), f=f)) + ',\n OB2 = ' + json.dumps(dict(n=list(ob), s=ob)) + ',\n BN2 = ' + json.dumps(dict(e=list(B2))) + ';\nObject.assign(MP, ' + json.dumps(SOL) + '); Object.assign(OB.s, OB2.s);\n')
     R = Image.new('RGBA', (1500, 1330), (110, 104, 100, 255)); at = Image.open('../img/atores2.png').convert('RGBA'); bn = Image.open('../img/bonecos2.png').convert('RGBA'); o = Image.open('../img/objetos2.png').convert('RGBA')
     for e in range(8): [R.alpha_composite(at.crop((p * W + 14, e * H, p * W + 104, e * H + H)), (e % 4 * 370 + k * 88, e // 4 * 116)) for k, p in enumerate((0, 1, 3, 4))]
     for e in range(7):

@@ -1,0 +1,17 @@
+// Temporada 2 · EP 01 · Capítulo 5: O litoral
+// ==== CENA 01 — chegada ao litoral ====
+function* litoral14() {
+  cenario(null); capsula14(); Som.musica('mar14'); const V = { x: 640, y: 180, z: 1 }, c = { x: 1240, y: 326, porta: 0, gira: 0, bal: 0, farol: 1, lig: 1 }, p = { x: 0, y: 332, d: 3, po: 'sent', on: 0 }; let t = 0, gv = 3;
+  const gaiv = dt => { if ((gv -= dt) < 0) { gv = rnd(4, 8); som('gaivota14', rnd(.8, 1.1)); } };
+  const cena1 = dt => { t += dt; gaiv(dt); if (c.lig) motor14(dt, .5 * c.lig); mundo14(V, w => { mar14(V.x - w / 2 - 2, w + 4, 158, t, { px: 300 + V.x * .3, sol: 860 + V.x * .1, fim: 210 }); gaivotas14(V.x - w / 2, w, t); cx.drawImage(IMG.mirante14, 0, 176, 1280, 184); const eu = () => p.on && gente14('l14m', p.d, p.po, p.x, p.y, t); if (p.y < 316) eu(); carro14(c, t, !p.on && (() => { cx.save(); cx.translate(c.x + 79 * CK, c.y - 4); cx.scale(1.55, 1.55); boneco(cx, 'l14m', 3, 'sent', 0, 0); cx.restore(); })); if (p.y >= 316) eu(); }); };
+  cena.tela = cena1; yield junto(abre(1.2), move(3.4, (k, u) => { const q = 1 - Math.pow(1 - Math.min(1, u / 3.4), 2), x = 1240 - 700 * q; c.gira += (c.x - x) / 18; c.x = x; c.bal = u > 2.7 ? Math.sin((u - 2.7) * 9) * 2 * (1 - (u - 2.7) / .7) : 0; })); c.bal = 0; c.lig = .6; yield .5; c.lig = 0; c.farol = 0; som('clique'); yield .9;
+  // a porta: abre em três tempos, ele gira no banco, apoia e sai
+  yield junto(move(1.6, k => { V.z = 1 + .55 * k; V.x = 640 + 30 * k; V.y = 180 + 58 * k; })); som('portacarro14', .8); c.porta = 1; yield .16; c.porta = 2; c.bal = 1; yield .55; p.x = c.x + 80 * CK; p.y = 330; p.on = 1; p.d = 3; yield poses14(p, ['sai0', 'sai0', 'sai1', 'sai1', 'sai2'], .17); c.bal = 0; som('passo'); yield .25; p.po = 'id'; p.d = 0; yield .5;
+  yield anda14(p, c.x + 104 * CK, 331, 70); p.d = 3; yield .2; yield poses14(p, ['porta0', 'porta0', 'porta1'], .13); c.porta = 1; yield .1; c.porta = 0; som('portacarro14', 1.1); c.bal = 2; yield .1; c.bal = 0; yield .3; p.po = 'id'; yield .5; p.d = 0; yield .4;
+  const pan = junto(move(2, k => { V.z = 1.55 - .4 * k; V.x = 670 + 170 * k; V.y = 238 - 48 * k; })); yield junto(pan, anda14(p, c.x + 188 * CK, 331)); yield junto(nome6('l14', 'O traje novo: Fantasma Urbano.', 1), { ini() { this.a = anda14(p, p.x + 20, 240, 60, 'id'); this.a.ini(); }, p(dt) { return this.a.p(dt); }, fim() { this.a.fim(); } }); p.d = 1; yield 1.2; yield some2(.6);
+  // a vista: a câmera corre pelo mar
+  let px = 0; cena.tela = dt => { t += dt; gaiv(dt); mar14(0, VW, 176, t, { px, sol: VW * 1.25 - px * .8 }); gaivotas14(0, VW, t, 10); veu6(); }; som('onda'); yield junto(abre(.6), move(7.5, k => { px = 900 * k; })); yield .8; yield some2(.5);
+  // de costas, olhando o horizonte
+  let u = 0; const vista = (k0, k1, d) => dt => { t += dt; u += dt; gaiv(dt); const K = entre(k0, k1, suave(cl(u / d, 0, 1))); mar14(0, VW, 168, t, { px: 900, sol: VW * .7 }); gaivotas14(0, VW, t); cx.imageSmoothingEnabled = false; cx.drawImage(IMG.costas14, vento14(t) * 190, 0, 190, 170, Math.round(VW * .42 - 95 * K), Math.round(364 - 170 * K), 190 * K, 170 * K); veu6(); };
+  cena.tela = vista(1.7, 2, 6); yield abre(.5); yield 4.6; const q = pessoa('l14fantasma', { vira: .5, v: .5, olho: 'frente', sobr: 'calma' }); q.por = () => cabelo14(q, 0); cena.tela = plano('fundomar14', [[q, .5, 2.4, 2.75, 150]], { dur: 5, dia: 1, luz: .75 }); yield 1.6; q.olho = 'lado'; yield 1.5; q.olho = 'fecha'; yield .8; q.olho = 'frente'; yield 1; yield some2(.9); yield .3;
+}

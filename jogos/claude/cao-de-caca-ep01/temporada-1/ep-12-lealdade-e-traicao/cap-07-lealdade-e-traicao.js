@@ -1,0 +1,6 @@
+// EP 12 · Capítulo 7: Lealdade e traição
+function* segundaFase12() {
+  HEROI = 'l12o'; Som.musica(null); const E = { fila: [] }; monta12('armaz12', 580, 440, 1.5, E); CAIXAS12(); for (const x of [330, 830]) { const o = cena.obj.find(o => o.n === 'cxg12' && o.x === x && o.y === 330); o.n = 'cxq12'; o.sob = -14; } const dn = volta12(2); if (!dn) yield* oculos12(); Som.musica('duelo12b'); preto = dn ? 1 : 0; if (dn) yield abre(.3); HEROI = 'l12';
+  cena.at = []; cena.mais = null; cena.luz = 1; J12(500, 486, 2); [[420, 400], [740, 400]].forEach(p => carga(...p)); [[220, 620], [960, 230], [950, 620], [180, 250]].forEach(p => barril(...p)); const f0 = cena.extra; cena.extra = (g, ox, dt) => { f0(g, ox, dt); const k = Math.max(0, Math.sin(tempo * .9)) * .1; g.fillStyle = `rgba(200,40,40,${.04 + k})`; g.fillRect(-10, -10, 1300, 900); if (Math.random() < dt * 3) { const x = cena.cam.x + rnd(-300, 300); for (let i = 0; i < 6; i++) fx('ponto', { x: x + rnd(-6, 6), y: 200, z: 120, vx: rnd(-40, 40), vy: rnd(30, 120), vz: rnd(-20, 40), g: 260, d: .9, c: i % 2 ? '#ffd890' : '#fff4d0', s: 1 }); } }; dica('FOCO cheio: seis tiros de pistola dourada seguidos', 4); yield* duelo12(1, FALAS12B, E);
+  yield* corte12();
+}

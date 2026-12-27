@@ -1,4 +1,4 @@
-# EP 03, cena "Ao vivo": detetive e apresentadora em camadas (corpo, braços, cabeça que vira, olhos, sobrancelhas, boca). Grava img/jornal.png e js/dados4.js
+# EP 03, cena "Ao vivo": detetive e apresentadora em camadas (corpo, braços, cabeça que vira, olhos, sobrancelhas, boca). Grava img/jornal.png e temporada-1/ep-03-primeiro-o-trafico/dados-investigadores.js
 import json, sys
 from pixel import *
 W, H, CX, CY = 190, 170, 95, 60; FX, FY, FW, FH = 63, 26, 64, 70  # janela do rosto

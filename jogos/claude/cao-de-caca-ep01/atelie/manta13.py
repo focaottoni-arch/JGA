@@ -1,5 +1,5 @@
 # A coberta do Brayan (EP 13), desenhada em cima do quadro 'en2' (sentado, encostado na caixa) da folha lut_bcc.
-# Gera js/manta13.js: uma letra por ponto, no mesmo quadro de 84x80 do boneco, para ela ser pintada DENTRO dele.
+# Gera temporada-1/ep-13-o-terceiro-cao/coberta.js: uma letra por ponto, no mesmo quadro de 84x80 do boneco, para ela ser pintada DENTRO dele.
 from PIL import Image, ImageDraw
 import numpy as np, math, sys
 W, H, K = 84, 80, 8
@@ -48,7 +48,7 @@ M = {
    [([(5, -14), (2, -7), (3, 3)], 1.6, .30), ([(8, -13), (11, -5), (10, 3)], 1.6, .30), ([(-6, -15), (-5, -7), (-8, 3)], 1.6, .28), ([(20, -8), (18, -3), (20, 3)], 1.5, .28), ([(-1, -14), (4, -10), (8, -11)], 1.4, .20)],
    [(-5, -15, 6, 6, .26), (7, -13, 6, 5, .32), (22, -8, 4, 5, .32), (14, -4, 14, 5, .06)], [(3, 4), (5, 6)], (-9, 5))}
 def linhas(o): return ['%d,%d,%s' % (y, min(np.nonzero(o[y] != '.')[0]), ''.join(o[y]).strip('.')) for y in range(H) if (o[y] != '.').any()]
-open('../js/manta13.js', 'w').write('// Gerado por atelie/manta13.py. Não edite à mão.\nconst COR13M = ' + repr(COR).replace("'", '"') + ', MANTA13 = {' + ',\n'.join('%s: "%s"' % (k, ' '.join(linhas(o))) for k, o in M.items()) + '};\n')
+open('../temporada-1/ep-13-o-terceiro-cao/coberta.js', 'w').write('// Gerado por atelie/manta13.py. Não edite à mão.\nconst COR13M = ' + repr(COR).replace("'", '"') + ', MANTA13 = {' + ',\n'.join('%s: "%s"' % (k, ' '.join(linhas(o))) for k, o in M.items()) + '};\n')
 if len(sys.argv) > 1:
     p = Image.new('RGBA', (W, H * 2), '#4a4a52')
     for i, (k, o) in enumerate(M.items()):

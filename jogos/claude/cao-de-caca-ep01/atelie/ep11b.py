@@ -1,14 +1,14 @@
-# EP 11 — mapas da continuação (alto do prédio, rua do bar de manhã, corte do prédio vazio) e o arquivo js/dados12.js.
+# EP 11 — mapas da continuação (alto do prédio, rua do bar de manhã, corte do prédio vazio) e o arquivo temporada-1/ep-11-samurai/dados.js.
 import json, random
 from ep07 import *
 import lutadores11 as L11, bustos11 as B11
 def topo11():  # laje com vista para a praça do EP 09
     w, h = 760, 440; H = 176; im, g = tela(w, h, '#8c8078'); R = lambda x, y, a, b, c: R_(g, x, y, a, b, c); r = random.Random(5)
-    pr = Image.open(IMGS + 'praca9.png').convert('RGBA'); O = Image.open(IMGS + 'objetos9.png').convert('RGBA'); D = json.loads(open('../js/dados10.js').read().split('OB9 = ')[1].split('; Object')[0]) if 'OB9 = ' in open('../js/dados10.js').read() else None
+    pr = Image.open(IMGS + 'praca9.png').convert('RGBA'); O = Image.open(IMGS + 'objetos9.png').convert('RGBA'); D = json.loads(open('../temporada-1/ep-09-o-projeto-de-eliminacao/dados.js').read().split('OB9 = ')[1].split('; Object')[0]) if 'OB9 = ' in open('../temporada-1/ep-09-o-projeto-de-eliminacao/dados.js').read() else None
     def ob(n, x, y, d=1): i = D['n'].index(n); c = O.crop((i % 8 * OW, i // 8 * OH, i % 8 * OW + OW, i // 8 * OH + OH)); c = c if d > 0 else c.transpose(0); pr.alpha_composite(c, (max(0, x - 64), max(0, y - 92))) if 0 <= x - 64 <= 832 and y - 92 >= 0 else None
     L = [('fonte9', 480, 236), ('arvd9', 110, 196), ('arvd9', 236, 182), ('arvd9', 724, 182), ('arvd9', 860, 196), ('banco9', 480, 338), ('banco9', 250, 268), ('banco9', 712, 268), ('arvd9', 902, 344), ('arvd9', 80, 340), ('arvd9', 190, 470), ('arvd9', 774, 472), ('lum9', 330, 214), ('lum9', 630, 214), ('lum9', 330, 446), ('lum9', 630, 446)]
     def gente_(f, K, e, L, k, x, y): i = K['e'].index(e) * 3 + 'bcl'.index(L); j = K['p'].index(k); a = Image.open(IMGS + f + '.png').convert('RGBA').crop((j * W, i * H_, j * W + W, i * H_ + H_)); pr.alpha_composite(a, (x - 42, y - 70))
-    H_ = 80; F7 = json.loads(open('../js/dados9.js').read().split('F7 = ')[1].split(', BU7')[0]); K = {n: f for f, n in F7}
+    H_ = 80; F7 = json.loads(open('../temporada-1/ep-07-o-outro-lado-da-moeda/dados.js').read().split('F7 = ')[1].split(', BU7')[0]); K = {n: f for f, n in F7}
     for n, x, y in sorted(L, key=lambda q: q[2]):
         ob(n, x, y)
         if n == 'banco9' and x == 480: gente_('lut_l8', K['lut_l8'], 'l8o', 'b', 'sen', 460, 339); gente_('lut_bra', K['lut_bra'], 'bra', 'b', 'se1', 500, 339)
@@ -49,6 +49,6 @@ if __name__ == '__main__':
     q = lambda im, n, c=200: im.quantize(c, dither=0).save(f'{IMGS}{n}.png', optimize=True); M = {}
     for n, f in (('topo11', topo11), ('rua11', rua11)): im, m = f(); q(im, n); M[n] = m
     q(corte11(), 'corte11'); F = L11.monta(); v = Image.open(IMGS + 'topo11.png').convert('RGB').crop((180, 0, 540, 176)).resize((160, 80), Image.LANCZOS); v = v.filter(ImageFilter.GaussianBlur(2.4)); v.save(IMGS + 'fundotopo.png', optimize=True); Image.open(IMGS + 'rua11.png').convert('RGB').crop((500, 0, 1040, 300)).filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(IMGS + 'fundorua11.png', optimize=True)
-    open('../js/dados12.js', 'w').write('// Gerado por atelie/ep11b.py: folhas, rostos e mapas do EP 11.\nconst F11 = ' + json.dumps(F) + ', BU11 = ' + json.dumps(list(B11.BU11)) + '; Object.assign(MP, ' + json.dumps(M) + ');\n')
+    open('../temporada-1/ep-11-samurai/dados.js', 'w').write('// Gerado por atelie/ep11b.py: folhas, rostos e mapas do EP 11.\nconst F11 = ' + json.dumps(F) + ', BU11 = ' + json.dumps(list(B11.BU11)) + '; Object.assign(MP, ' + json.dumps(M) + ');\n')
     Z = Image.new('RGB', (1830, 900), (40, 40, 40)); Z.paste(Image.open(IMGS + 'topo11.png').convert('RGB'), (0, 0)); Z.paste(Image.open(IMGS + 'rua11.png').convert('RGB'), (0, 450)); a = Image.open(IMGS + 'corte11.png').convert('RGB'); Z.paste(a.resize((520, 895)), (1070, 0)); a = Image.open(IMGS + 'lut_impx.png').convert('RGBA'); Z.paste((110, 100, 108), (780, 0, 1060, 440)); [Z.paste(a.crop((i * 84, 0, i * 84 + 84, 240)), (770 + i % 3 * 90, i // 3 * 110 - 0), a.crop((i * 84, 0, i * 84 + 84, 240)).crop((0, 0, 84, 80)).copy() if 0 else a.crop((i * 84, 0, i * 84 + 84, 240))) for i in range(0)]; [Z.paste(a.crop((i * 84, j * 80, i * 84 + 84, j * 80 + 80)), (776 + (i % 5) * 56, i // 5 * 222 + j * 72), a.crop((i * 84, j * 80, i * 84 + 84, j * 80 + 80))) for i in range(10) for j in range(3)]
     Z.save('/tmp/claude-0/s/517855248896/scratchpad/t16/m3.png')

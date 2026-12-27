@@ -4,6 +4,12 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.4
+
+- **Sala de preparação:** o painel das armas e da investigação ficou menor, na proporção do 17.
+- **Flashback do Brayan e do Daniel:** a passagem para o passado não treme nem rola mais a tela. Ficou lisa e mais leve, e o capítulo gasta menos memória.
+- **Pastas:** o projeto agora é separado por temporada, episódio e capítulo, com um `GUIA.md` em cada pasta. Comece por [GUIA.md](GUIA.md).
+
 ## v3.3 — Temporada 2 · EP 02: Quem é Daniel?
 
 **Episódio novo, com nove capítulos e um flashback dentro do outro**

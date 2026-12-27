@@ -1,0 +1,9 @@
+// Temporada 2 · EP 02 · Capítulo 9: Retorno ao presente
+// ==== 8 · retorno ao presente ====
+function* presente15() {
+  cenario(null); capsula14(); Som.musica('porto14'); const q = p15('l14fantasma', { olho: 'fecha' }); q.por = () => cabelo14(q, 0); const M = f => dt => { motor14(dt, .6); f(dt); }; cena.tela = M(plano('fundomar14', [[q, .5, 3.8, 2.7, 160]], { dur: 5, dia: 1, luz: .8 })); preto = 1; yield abre(1.4); yield 1.2; q.olho = 'meio'; yield .9; q.olho = 'frente'; yield 1.4;
+  cena.tela = barco15(); yield 3.4; cena.tela = M(plano('fundomar14', [[q, .44, 2.4, 2.6, 150]], { dur: 6, dia: 1, luz: .8 })); q.olho = 'lado'; yield 1.6; yield naTV(q, 'De chapéu...', { olho: 'meio', sobr: 'ergue' }); q.olho = 'fecha'; yield .7; q.olho = 'frente'; q.sobr = 'calma'; yield 1.4;
+  // o barco segue, de costas para nós, até sumir na luz
+  ESP14.length = 0; let u = 0, t = 0; const DUR = 9; cena.tela = dt => { t += dt; u += dt; const k = suave(cl(u / DUR, 0, 1)), H = 168, bk = entre(2.4, .14, Math.pow(cl(u / (DUR + 1), 0, 1), .62)), bx = VW * .5 + Math.sin(u * .5) * 8 * bk, by = H + 4 + 96 * Math.pow(bk / 2.4, 1.3); motor14(dt, Math.max(.06, .7 * (1 - k))); mar14(0, VW, H, t, { px: 700, sol: VW * .5 }); gaivotas14(0, VW, t); for (let i = 0; i < 26; i++) { const s = i / 26, y = by + (362 - by) * s * s, l = 4 + (y - by) * .32; cx.globalAlpha = (.75 - s * .6) * (.6 + .4 * Math.sin(t * 5 + i)); cx.fillStyle = '#f4f4fa'; for (const d of [-1, 1]) cx.fillRect(p2(bx + d * l - 4 * bk - 2), p2(y), p2(4 + 12 * s + 6 * bk), 2); } cx.globalAlpha = 1; cx.save(); cx.translate(bx, by + Math.sin(t * 2) * 2 * bk); cx.rotate(Math.sin(t * 1.4) * .03); cx.imageSmoothingEnabled = bk < .7; cx.drawImage(IMG.popa14, -35 * bk, -60 * bk, 70 * bk, 64 * bk); cx.restore(); cx.imageSmoothingEnabled = false; veu6(); };
+  yield DUR - 1; Som.musica(null); yield some2(2); Som.mar(.2); Som.brisa(0); yield .8; TJ = null; cena.tela = null; yield telaFinal(); paraMenu();
+}

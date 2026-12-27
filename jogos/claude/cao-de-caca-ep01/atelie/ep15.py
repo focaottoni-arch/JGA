@@ -199,7 +199,7 @@ def objetos15():
 if __name__ == '__main__':
     from multiprocessing import Pool; so = sys.argv[1:]; q = lambda im, n, c=200: im.convert('RGB').quantize(c, dither=0).save(D + n + '.png', optimize=True)
     F = []; T = {}
-    for t, S_, K, n in ((1, SP15, PO15, 'gente15'), (0, SPG, L9.PI9, 'prisao15g')): F.append([dict(p=list(K), e=list(S_)), n]); T[n] = [(t, e, l, k) for e in S_ for l in 'bcl' for k in K]
+    for t, S_, K, n in ((1, {k: SP15[k] for k in ('dab', 'bcx')}, PO15, 'gente15'), (1, {k: SP15[k] for k in ('dac', 'l15')}, PO15, 'gente15b'), (0, SPG, L9.PI9, 'prisao15g')): F.append([dict(p=list(K), e=list(S_)), n]); T[n] = [(t, e, l, k) for e in S_ for l in 'bcl' for k in K]
     if not so or 'gente' in so:
         with Pool() as po: [folha(po.map(cel15, T[n], 12), len(f['p']), D + n + '.png', SW, SH) for f, n in F]
     if not so or 'rostos' in so:
@@ -208,4 +208,4 @@ if __name__ == '__main__':
     for n, i, cx_ in (('fundopris15', a, (780, 20, 1240, 250)), ('fundoesg15', b, (1040, 20, 1540, 270)), ('fundopraca15', c, (240, 40, 720, 280)), ('fundorua15', rn, (60, 10, 340, 150)), ('fundomanha15', rd, (60, 10, 340, 150)), ('fundolav15', a, (930, 650, 1330, 850))): i.convert('RGB').crop(cx_).filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(D + n + '.png', optimize=True)
     mp = json.load(open('../js/mapas15.tmp')) if 0 else None
     pr = {**ma}; pc = {**dict(w=960, h=500)}
-    open('../js/dados_ep15.js', 'w').write('// Gerado por atelie/ep15.py: folhas, mapas e objetos da Temporada 2 · EP 02.\nF14.push(' + ', '.join(json.dumps(f) for f in F) + ');\nconst OB15 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + ', VIG15 = ' + json.dumps(VIG) + '; Object.assign(OB.s, OB15.s); Object.assign(MP, ' + json.dumps(dict(prisao15=ma, esgoto15=mb)) + ', { praca15: MP.praca9 });\n'); print('ok', len(PO15))
+    open('../temporada-2/ep-02-quem-e-daniel/dados.js', 'w').write('// Gerado por atelie/ep15.py: folhas, mapas e objetos da Temporada 2 · EP 02.\nF14.push(' + ', '.join(json.dumps(f) for f in F) + ');\nconst OB15 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + ', VIG15 = ' + json.dumps(VIG) + '; Object.assign(OB.s, OB15.s); Object.assign(MP, ' + json.dumps(dict(prisao15=ma, esgoto15=mb)) + ', { praca15: MP.praca9 });\n'); print('ok', len(PO15))

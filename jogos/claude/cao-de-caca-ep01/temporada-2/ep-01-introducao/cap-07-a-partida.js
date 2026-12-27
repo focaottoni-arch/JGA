@@ -1,0 +1,17 @@
+// Temporada 2 · EP 01 · Capítulo 7: A partida
+// ==== CENA 03 — a partida ====
+function* partida14() {
+  cenario(null); capsula14(); Som.musica('porto14'); const P = porto14(), { V, p, D, b } = P; p.x = 900; p.y = 256; D.x = 1000; D.y = 250; D.d = 2; V.x = 1080; V.z = 1.15; V.y = 178; cena.tela = P.tela;
+  yield abre(.6); yield junto(anda14(p, 1216, 200, 118), anda14(D, 1064, 204, 60, 'corda0')); p.d = 1; yield .35; p.d = 2; yield poses14(p, ['pula0', 'pula0', 'pula1'], .1); som('salto'); yield move(.42, k => { p.x = 1216 + 2 * k; p.z = Math.sin(k * 3.14) * 26 + 56 * k; }); p.on = 0; b.quem = 'cai'; b.y += 5; som('pouso'); yield move(.35, k => { b.y = 55 - 5 * k; }); b.quem = 'id'; yield .5; b.quem = 'leme'; yield .5;
+  yield { u: 0, p(dt) { this.u += dt; D.po = 'corda' + Math.floor(this.u * 5) % 2; return this.u > 1.5; }, fim() { D.po = 'id'; } }; som('tecido'); b.corda = 0; D.po = 'id'; yield .3; som('ronco'); P.lig = .7; yield .8; D.po = 'pol'; yield .6; b.quem = 'leme2';
+  yield junto(move(3.6, (k, u) => { b.v = Math.min(1, u / 2.4); b.x = 1086 + 62 * Math.pow(u, 2.2) * .62; V.x = 1080 + Math.min(110, u * 34); P.lig = .7 + b.v * .3; }), (() => { let u = 0; return { p(dt) { u += dt; if (u > 1) D.po = ['ac0', 'ac1'][Math.floor(u * 5) % 2]; return u > 3.4; }, fim() { D.po = 'ac0'; } }; })()); P.lig = 0;
+  // no mar: ele ao leme
+  let t = 0; const m = { x: 0, y: 0, v: 1 }; ESP14.length = 0; const K = 3; const mar = dt => { t += dt; motor14(dt, .95); mar14(0, VW, 150, t, { px: 500 + t * 14, sol: VW * .8, v: 3.4 }); gaivotas14(0, VW, t * 1.4); m.x = VW * .5 - 95 * K + Math.sin(t * .6) * 14 - 20; m.y = 118; solta14(m.x, m.y, K, dt, 1.1); barco14(m, t, K, (x, y) => gente14('l14m', 2, Math.sin(t * .9) > .5 ? 'leme2' : 'leme', x, y, t * 1.6, K, 0)); espuma14(dt, -120); veu6(); }; cena.tela = mar; yield 4.4;
+  const q = pessoa('l14fantasma', { vira: 1, v: 1, olho: 'lado', sobr: 'calma' }); q.por = () => cabelo14(q, 0); const cl_ = plano('fundomar14', [[q, .44, 2.3, 2.5, 150]], { dur: 4, dia: 1, luz: .8 }); cena.tela = dt => { motor14(dt, .7); cl_(dt); }; yield 2.6;
+  // Daniel no cais, vendo o barco ir; a câmera se afasta devagar
+  ESP14.length = 0; let u = 0; const DUR = 11; cena.tela = dt => { t += dt; u += dt; const k = suave(cl(u / DUR, 0, 1)), K = entre(2, 1.15, k), H = 172, bk = entre(2, .1, Math.pow(cl(u / (DUR + 1), 0, 1), .6)), bx = VW * .64 + Math.sin(u * .5) * 6 * bk, by = H + 3 + 84 * Math.pow(bk / 2, 1.3); motor14(dt, Math.max(.08, .7 * (1 - k)));
+    mar14(0, VW, H, t, { px: 700, sol: VW * .7 }); gaivotas14(0, VW, t); for (let i = 0; i < 26; i++) { const s = i / 26, y = by + (362 - by) * s * s, l = 4 + (y - by) * .32; cx.globalAlpha = (.75 - s * .6) * (.6 + .4 * Math.sin(t * 5 + i)); cx.fillStyle = '#f4f4fa'; for (const d of [-1, 1]) cx.fillRect(p2(bx + d * l - 4 * bk - 2), p2(y), p2(4 + 12 * s + 6 * bk), 2); } cx.globalAlpha = 1;
+    cx.save(); cx.translate(bx, by + Math.sin(t * 2) * 2 * bk); cx.rotate(Math.sin(t * 1.4) * .03); cx.imageSmoothingEnabled = bk < .7; cx.drawImage(IMG.popa14, -35 * bk, -60 * bk, 70 * bk, 64 * bk); cx.restore(); cx.imageSmoothingEnabled = false;
+    cx.drawImage(IMG.costas14, vento14(t) * 190, 170, 190, 170, Math.round(VW * .34 - 95 * K), Math.round(364 - 170 * K), 190 * K, 170 * K); veu6(); };
+  yield DUR - 1.4; yield 1.4; Som.musica(null); yield some2(2.2); Som.mar(.2); Som.brisa(0); yield .8; TJ = null; cena.tela = null; yield telaFinal(); paraMenu();
+}

@@ -1,4 +1,4 @@
-# EP 12 — a sede: pátio, galpão industrial, depósito, administração, o grande armazém, a estrada e a maleta. Grava js/dados13.js
+# EP 12 — a sede: pátio, galpão industrial, depósito, administração, o grande armazém, a estrada e a maleta. Grava temporada-1/ep-12-lealdade-e-traicao/dados.js
 import json, sys, random
 from ep06 import *
 import lutadores12 as L12
@@ -134,7 +134,7 @@ if __name__ == '__main__':
     q(estrada12(), 'estrada12'); q(mala12(), 'mala12', 90); ob = objetos12()
     for n, m, c in (('armaz12', 'fundoarm12', (260, 20, 900, 340)),): Image.open(f'{IMGS}{n}.png').convert('RGB').crop(c).filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(f'{IMGS}{m}.png', optimize=True)
     F = L12.monta('mapas' not in sys.argv)
-    open('../js/dados13.js', 'w').write('// Gerado por atelie/ep12.py: folhas, mapas e objetos do EP 12.\nconst F12 = ' + json.dumps(F) + ', OB12 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB12.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
+    open('../temporada-1/ep-12-lealdade-e-traicao/dados.js', 'w').write('// Gerado por atelie/ep12.py: folhas, mapas e objetos do EP 12.\nconst F12 = ' + json.dumps(F) + ', OB12 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB12.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
     D = '/tmp/claude-0/s/517855248896/scratchpad/t16/'; Z = Image.new('RGB', (1710, 1960), (110, 100, 108)); y = 0
     for n in ('patio12', 'carga12', 'dep12', 'adm12'): a = Image.open(f'{IMGS}{n}.png').convert('RGB'); Z.paste(a, (0, y)); y += a.height + 6
     Z.crop((0, 0, 1710, y)).save(D + 'm12a.jpg'); Z = Image.new('RGB', (1580, 1560), (110, 100, 108)); Z.paste(Image.open(IMGS + 'armaz12.png').convert('RGB'), (0, 0)); Z.paste(Image.open(IMGS + 'mala12.png').convert('RGB'), (1170, 0)); Z.paste(Image.open(IMGS + 'estrada12.png').convert('RGB'), (0, 730)); a = Image.open(IMGS + 'objetos12.png'); Z.paste(a, (0, 1100), a.convert('RGBA')); Z.save(D + 'm12b.jpg'); print(list(ob), a.size)

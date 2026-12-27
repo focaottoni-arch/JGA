@@ -1,0 +1,7 @@
+// EP 03 · Capítulo 7: A pergunta
+// ---- cena 4: a pergunta ----
+function* pergunta() {
+  HEROI = 'd17b'; const [P, E] = montaAla(3); P[2].y = 300; E.alarme = 0; Som.musica('bunker'); preto = 1; const c = ator('careca2', 1500, 236, 2), e = ator('d17b', 1440, 250, 2); E.ele = e; corta(1470, 230, 1.5); yield abre(.8); const segue = move(3.4, k => corta(entre(1470, 1580, k), entre(230, 190, k), 1.5)); yield junto(vai(c, 1596, 200, 34), vai(e, 1540, 214, 34), segue); yield fala('careca', 'É por ali. Ninguém vai encostar em você.', 'cs'); yield fala('careca', 'Tanto golpe, e a sua cara não mudou nenhuma vez...', 'cs'); yield junto(vai(c, 1640, 168, 32), vai(e, 1586, 186, 32)); Som.musica(null); yield .5; e.d = 0; som('passo'); cam(1606, 160, 2.1, 2); yield 1;
+  yield fala('d17b', 'Onde está o 12?'); c.d = 3; yield .7; { const d = dePerto('careca', 'cs', { c0: '#100c0e', c1: '#241a1c', luz: 'rgba(255,190,140,.24)', y: 0 }); cena.tela = d; yield 1.1; som('coracao'); d.p = 'so'; c.e = 'careca'; yield 1.1; yield fala('careca', 'Isso eu não vou te dizer.', 'so'); cena.tela = null; }
+  corta(1608, 158, 1.8); yield 1; som('tique', .5); yield 1; cena.tela = dePerto('d17b', 'id0', { c0: '#0a0a10', c1: '#181820', luz: 'rgba(200,205,225,.2)' }); yield 1.8; cena.tela = null; corta(1630, 160, 1.6); cam(1650, 146, 1.8, 1); yield vai(c, 1660, 112, 30); som('porta'); c.al = 0; c.sem = 1; yield .5; yield vai(e, 1660, 128, 30); yield vai(e, 1660, 110, 30); yield some2(.6);
+}

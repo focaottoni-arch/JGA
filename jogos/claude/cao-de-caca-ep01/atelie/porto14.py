@@ -173,7 +173,7 @@ def tudo():
     im = Image.new('RGB', (480, 240)); im.paste(A['ceu14'].convert('RGB').crop((200, 0, 680, 120)), (0, 0)); g = ImageDraw.Draw(im); R = lambda x, y, a, b, c: g.rectangle((x, y, x + a - 1, y + b - 1), fill=c); [R(0, 120 + y, 480, 1, '#%02x%02x%02x' % tuple(mist((214, 132, 128), (24, 44, 84), min(1, y / 70)))) for y in range(120)]; im.filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(D + 'fundomar14.png', optimize=True)
     p = im.copy(); q = A['porto14'].resize((760, 180)); p.paste(q.crop((90, 0, 570, 180)), (0, 50), q.crop((90, 0, 570, 180))); p.filter(ImageFilter.GaussianBlur(6)).resize((160, 80)).save(D + 'fundoporto14.png', optimize=True)
     for n, i in A.items(): i.save(D + n + '.png', optimize=True)
-    open('../js/dados_porto14.js', 'w').write('// Gerado por atelie/porto14.py.\nF14.push(' + json.dumps([{'p': list(PO), 'e': list(SP)}, 'gente14m']) + ');\n'); return A
+    open('../temporada-2/ep-01-introducao/dados-porto.js', 'w').write('// Gerado por atelie/porto14.py.\nF14.push(' + json.dumps([{'p': list(PO), 'e': list(SP)}, 'gente14m']) + ');\n'); return A
 if __name__ == '__main__':
     A = tudo()
     if len(sys.argv) > 1:

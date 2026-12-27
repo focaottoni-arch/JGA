@@ -1,4 +1,4 @@
-# EP 13 — rostos grandes: o 17 abalado (l13s), o 17 com raiva (l13r), ele criança (cri13) e a mãe (mae13). As lágrimas são desenhadas no jogo (js/ep13.js).
+# EP 13 — rostos grandes: o 17 abalado (l13s), o 17 com raiva (l13r), ele criança (cri13) e a mãe (mae13). As lágrimas são desenhadas no jogo (temporada-1/ep-13-o-terceiro-cao/pecas.js).
 from bustos7 import *
 import bustos6
 _cab, _tra, _olh, _sob, _boc = bustos6.cabeca6, bustos6.tras6, bustos6.olhos6, bustos6.sobr6, bustos6.boca6

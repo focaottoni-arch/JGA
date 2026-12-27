@@ -1,4 +1,4 @@
-# EP 13 — a casa de antes da CCA, a delegacia (corredor e salas), a sala de interrogatório, o saguão da luta e os objetos. Grava js/dados_ep13.js
+# EP 13 — a casa de antes da CCA, a delegacia (corredor e salas), a sala de interrogatório, o saguão da luta e os objetos. Grava temporada-1/ep-13-o-terceiro-cao/dados.js
 import json, sys, random
 from ep06 import *
 from ep12 import ab, chao, janelao, divisa, placa, cl12, portaA
@@ -127,7 +127,7 @@ if __name__ == '__main__':
     for n, m, c in (('casa13', 'fundocasa13', (400, 0, 840, 230)), ('casa13', 'fundoquin13', (900, 0, 1240, 230)), ('interr13', 'fundoint13', (60, 0, 400, 180)), ('saguao13', 'fundosag13', (300, 0, 820, 270)), ('deleg13', 'fundodel13', (560, 0, 1040, 240))): Image.open(f'{IMGS}{n}.png').convert('RGB').crop(c).filter(ImageFilter.GaussianBlur(6)).resize((160, 80)).save(f'{IMGS}{m}.png', optimize=True)
     palma13().save(IMGS + 'palma13.png', optimize=True); punhos13().save(IMGS + 'punhos13.png', optimize=True)
     F = L13.monta13('mapas' not in sys.argv)
-    open('../js/dados_ep13.js', 'w').write('// Gerado por atelie/ep13.py: folhas, mapas e objetos do EP 13.\nconst BU13 = ["l13", "l13s", "l13r", "cri13", "mae13"], F13 = ' + json.dumps(F) + ', OB13 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB13.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
+    open('../temporada-1/ep-13-o-terceiro-cao/dados.js', 'w').write('// Gerado por atelie/ep13.py: folhas, mapas e objetos do EP 13.\nconst BU13 = ["l13", "l13s", "l13r", "cri13", "mae13"], F13 = ' + json.dumps(F) + ', OB13 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB13.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
     Z = Image.new('RGB', (1670, 1930), (110, 100, 108)); y = 0
     for n in ('casa13', 'deleg13', 'saguao13'): a = Image.open(f'{IMGS}{n}.png').convert('RGB'); Z.paste(a, (0, y)); y += a.height + 6
     Z.paste(Image.open(IMGS + 'interr13.png').convert('RGB'), (1130, 920)); Z.save(D + 'm.png'); a = Image.open(IMGS + 'objetos13.png').convert('RGBA'); Z = Image.new('RGBA', a.size, (128, 120, 124, 255)); Z.alpha_composite(a); Z.convert('RGB').save(D + 'o.png'); print('EP 13: arte pronta', len(ob), a.size)

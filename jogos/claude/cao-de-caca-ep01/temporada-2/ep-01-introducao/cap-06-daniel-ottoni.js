@@ -1,0 +1,16 @@
+// Temporada 2 · EP 01 · Capítulo 6: Daniel Ottoni
+// ==== CENA 02 — Daniel Ottoni ====
+function* daniel14() {
+  cenario(null); capsula14(); Som.musica('porto14'); const P = porto14(), { V, p, D } = P; V.x = 420; cena.tela = P.tela; som('sinoporto14'); yield abre(1); p.x = 250; yield junto(anda14(p, 640, 266, 104), move(3.8, k => { V.x = 420 + 200 * k; })); p.po = 'id';
+  // corta para o cais: ele espera ao lado do barco
+  V.x = 1090; V.z = 1.35; V.y = 196; D.d = 2; D.po = 'quad'; yield 1; yield move(2.6, k => { V.x = 1090 - 40 * k; }); yield poses14(D, ['cab', 'chap', 'chap', 'chap', 'id2'], .3); yield .4;
+  p.x = 700; p.d = 2; yield junto(anda14(p, 862, 256, 92), (() => { let u = 0; return { p(dt) { u += dt; if (u > .9 && D.d !== 3) { D.d = 3; D.po = 'olha'; } return u > 1.2; }, fim() { D.d = 3; } }; })(), move(1.7, k => { V.x = 1050 - 106 * k; }));
+  const A = pessoa('l14fantasma', { vira: 1, v: 1, olho: 'lado', sobr: 'calma' }), B = pessoa('dan', { vira: 1, v: 1, olho: 'lado', sobr: 'ergue' }), R = pessoa('danr', { vira: 1, v: 1, olho: 'fecha', sobr: 'ergue' }); A.leg = B.leg = R.leg = 1; A.por = () => cabelo14(A, 0); B.por = () => cabelo14(B, 1); R.por = () => cabelo14(R, 1);
+  const acena = (() => { let u = 0; return () => dt => { u += dt; D.po = u < 1.8 ? ['ac0', 'ac1'][Math.floor(u * 5) % 2] : D.po; P.tela(dt); }; })(); cena.tela = acena(); yield naTV(B, 'Olha ele aí! Já ia comer o seu lanche.', { sobr: 'ergue' }); cena.tela = P.tela; D.po = 'id';
+  cena.tela = so14(B, 2.2, 2.45, 4); yield nome6('dan', 'O chapéu não é negociável.', 1);
+  cena.tela = duo14(A, B, 1.75, 1.85, 8); yield naTV(A, 'Você trouxe lanche?'); yield naTV(B, 'Trouxe. Aí você demorou.', { sobr: 'calma' }); cena.tela = so14(A, 2.5, 2.7, 3); A.olho = 'frente'; yield 1.1; yield naTV(A, 'Entendi.', { olho: 'meio' });
+  cena.tela = so14(B, 2.4, 2.6, 6); yield naTV(B, 'Traje novo, é? Todo preto, discreto...', { sobr: 'ergue' }); cena.tela = so14(A, 2.4, 2.6, 5); yield naTV(A, 'E você veio com um chapéu amarelo.'); cena.tela = so14(B, 2.7, 2.9, 5); B.olho = 'frente'; yield .6; yield naTV(B, 'Um de nós dois precisa ter estilo.', { olho: 'lado', sobr: 'ergue' });
+  cena.tela = P.tela; V.x = 960; V.z = 1.45; D.po = 'aponta'; D.d = 3; p.po = 'id'; yield naTV(B, 'Seu barco está pronto, aqui no porto. Tanque cheio, motor revisado.'); D.po = 'id'; yield move(1.2, k => { V.x = 960 + 200 * k; V.z = 1.45 - .25 * k; }); yield .7;
+  cena.tela = duo14(A, B, 1.75, 1.85, 10); yield naTV(A, 'Alguém perguntou por ele?'); yield naTV(B, 'Só uma gaivota. Eu não contei nada.', { olho: 'meio', sobr: 'calma' }); A.olho = 'frente'; yield 1.3; cena.tela = so14(R, 2.5, 2.7, 5); yield naTV(R, 'Era pra rir! Tudo bem, eu rio por nós dois.', { olho: 'fecha', sobr: 'ergue' });
+  cena.tela = P.tela; V.x = 944; D.po = 'riso'; yield 1; D.po = 'id'; const s = pessoa('dans', { vira: 1, v: 1, olho: 'lado', sobr: 'calma' }); s.leg = 1; s.por = () => cabelo14(s, 1); cena.tela = so14(s, 2.6, 2.8, 6); yield naTV(s, 'O mar está calmo. Mesmo assim, sai devagar.'); cena.tela = so14(A, 2.6, 2.8, 5); yield .5; yield naTV(A, 'Obrigado, Daniel.', { olho: 'lado' }); cena.tela = so14(B, 2.7, 2.95, 6); B.olho = 'frente'; B.sobr = 'ergue'; yield .9; yield naTV(B, 'Vai lá. Eu solto a corda.', { sobr: 'calma' }); yield some2(.45);
+}

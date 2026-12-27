@@ -1,5 +1,5 @@
 # EP __N__ — arte. Rode dentro de atelie/: python3 ep__N__.py
-# Gera img/gente__N__.png (bonecos), img/sala__N__.png (mapa) e js/dados__N__.js (nomes das poses e paredes).
+# Gera img/gente__N__.png (bonecos), img/sala__N__.png (mapa) e __PASTA__/dados.js (nomes das poses e paredes).
 import json
 from lutadores12 import *  # traz G, mix, figura, folha, W, H, AND, COR, SP12 e PO (poses prontas de capanga)
 from PIL import ImageDraw
@@ -28,4 +28,4 @@ def sala():
     return dict(w=w, h=h, s=[[0, 0, w, parede], [0, 0, 12, h], [w - 12, 0, w, h], [0, h - 12, w, h]])  # s = retângulos que ninguém atravessa: [x0, y0, x1, y1]
 
 if __name__ == '__main__':
-    open('../js/dados__N__.js', 'w').write('// Gerado por atelie/ep__N__.py\nconst F__N__ = ' + json.dumps(bonecos()) + '; Object.assign(MP, ' + json.dumps({'sala__N__': sala()}) + ');\n'); print('EP __N__: arte pronta')
+    open('../__PASTA__/dados.js', 'w').write('// Gerado por atelie/ep__N__.py\nconst F__N__ = ' + json.dumps(bonecos()) + '; Object.assign(MP, ' + json.dumps({'sala__N__': sala()}) + ');\n'); print('EP __N__: arte pronta')

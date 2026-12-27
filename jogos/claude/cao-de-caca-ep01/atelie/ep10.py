@@ -1,4 +1,4 @@
-# EP 10 — apartamento do detetive, estacionamento debaixo do viaduto, as duas fotos do depósito, objetos e o arquivo js/dados11.js.
+# EP 10 — apartamento do detetive, estacionamento debaixo do viaduto, as duas fotos do depósito, objetos e o arquivo temporada-1/ep-10-o-cao-de-caca/dados.js.
 import json, sys, random
 from multiprocessing import Pool
 from ep06 import *
@@ -73,5 +73,5 @@ if __name__ == '__main__':
     [q(foto10(v), 'foto10' + 'ab'[v]) for v in (0, 1)]; ob = objetos10()
     for n, m, c in (('ap10', 'fundoap10', (120, 0, 620, 250)), ('via10', 'fundovia10', (220, 20, 860, 340))): Image.open(f'{IMGS}{n}.png').convert('RGB').crop(c).filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(f'{IMGS}{m}.png', optimize=True)
     F = L10.monta('mapas' not in sys.argv)
-    open('../js/dados11.js', 'w').write('// Gerado por atelie/ep10.py: folhas, rostos, mapas e objetos do EP 10.\nconst F10 = ' + json.dumps(F) + ', BU10 = ' + json.dumps([e for e in L10.SP10]) + ', OB10 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB10.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
+    open('../temporada-1/ep-10-o-cao-de-caca/dados.js', 'w').write('// Gerado por atelie/ep10.py: folhas, rostos, mapas e objetos do EP 10.\nconst F10 = ' + json.dumps(F) + ', BU10 = ' + json.dumps([e for e in L10.SP10]) + ', OB10 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB10.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
     Z = Image.new('RGB', (1640, 880), (110, 100, 108)); [Z.paste(Image.open(f'{IMGS}{n}.png').convert('RGB'), p) for n, p in (('ap10', (0, 0)), ('via10', (650, 0)), ('foto10a', (0, 400)), ('foto10b', (240, 400)))]; a = Image.open(IMGS + 'objetos10.png'); Z.paste(a, (500, 460), a); Z.save(D_ + 'm10.png')

@@ -1,0 +1,7 @@
+// EP 12 · Capítulo 3: O depósito
+// ==== depósito ====
+function* deposito12() {
+  HEROI = 'l12o'; Som.musica('sede12'); const E = { fila: [] }; monta12('dep12', 80, 250, 1.1, E); const P = portoes12([700]); B12(['cx12', 60, 180], ['cxp12', 640, 420], ['cx12', 620, 180], ['cxp12', 760, 180], ['cx12', 1340, 420], ['cxg12', 960, 170], ['emp12', 90, 430], ['cx12', 420, 440]); preto = 1; yield abre(.3); J12(60, 256); [[180, 350], [310, 350], [500, 346], [230, 196], [520, 196], [860, 350], [990, 350], [1180, 350], [840, 196], [1220, 196]].forEach(p => estante(...p)); [[410, 330], [1090, 400], [760, 400]].forEach(p => barril(...p)); carga(370, 262); carga(1080, 256); carga(1300, 262); falando12(); dica('As estantes caem quando levam tiro', 4);
+  yield* sec12([[['o4', 300, 262], ['o1', 420, 280], ['o3', 640, 256]], [S12('o1', 366, 0), S12('o2', 366, 2), S12('o3', 366, 1), ['o4', 660, 260]], [S12('o4', 366, 0), S12('o4', 366, 2), S12('o1', 366, 1), ['o3', 640, 250]]], 'DEPÓSITO 1', () => porta12(366)); yield* abrePortao(P[0]); E.fila.push(['valvula', 'Eles estão chamando reforço. Tudo o que eles têm.'], ['l12o', 'Melhor. Fica mais rápido.']); yield passa(750, 256);
+  fecha12(P[0]); yield* sec12([[['o5', 960, 262], ['o3', 1120, 250], ['o3', 1340, 270]], [S12('o2', 1066, 0), S12('o1', 1066, 2), S12('o4', 1066, 1), ['o3', 1380, 256], ['o1', 1370, 280]]], 'DEPÓSITO 2', () => porta12(1066)); dica('Siga para a administração', 3); yield passa(1366, 256); yield some2(.3);
+}

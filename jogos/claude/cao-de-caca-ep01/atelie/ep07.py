@@ -1,4 +1,4 @@
-# EPs 07 e 08 — cenários (sala de reunião, rua da noite, rua de dia, barbearia, beco), objetos e o arquivo js/dados9.js. Os bonecos vêm de lutadores7.py e os rostos de bustos7.py.
+# EPs 07 e 08 — cenários (sala de reunião, rua da noite, rua de dia, barbearia, beco), objetos e o arquivo temporada-1/ep-07-o-outro-lado-da-moeda/dados.js. Os bonecos vêm de lutadores7.py e os rostos de bustos7.py.
 import json, sys, random
 from multiprocessing import Pool
 from ep06 import *
@@ -101,7 +101,7 @@ if __name__ == '__main__':
     for n, f in (('reun7', reun7), ('rua7', rua7), ('rua8', rua8), ('barb8', barb8), ('beco8', beco8)): im, m = f(); q(im, n); M[n] = m
     mesa7().save(IMGS + 'mesa7.png', optimize=True); ob = objetos7(); pecas()
     for n, m, c in (('reun7', 'fundoreun', (40, 0, 560, 260)), ('barb8', 'fundobarb', (20, 0, 450, 215)), ('rua8', 'fundodia', (240, 0, 960, 360)), ('beco8', 'fundobeco', (60, 0, 760, 350))): Image.open(f'{IMGS}{n}.png').convert('RGB').crop(c).filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(f'{IMGS}{m}.png', optimize=True)
-    open('../js/dados9.js', 'w').write('// Gerado por atelie/ep07.py: folhas, rostos, mapas e objetos dos EPs 07 e 08.\nconst F7 = ' + json.dumps(F) + ', BU7 = ' + json.dumps(K7) + ', BU8 = ' + json.dumps(K8) + ', OB7 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB7.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
+    open('../temporada-1/ep-07-o-outro-lado-da-moeda/dados.js', 'w').write('// Gerado por atelie/ep07.py: folhas, rostos, mapas e objetos dos EPs 07 e 08.\nconst F7 = ' + json.dumps(F) + ', BU7 = ' + json.dumps(K7) + ', BU8 = ' + json.dumps(K8) + ', OB7 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB7.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
     Z = Image.new('RGB', (1800, 1500), (110, 100, 108))
     for n, x, y, k in (('reun7', 0, 0, 1), ('barb8', 620, 0, 1), ('beco8', 0, 360, 1), ('rua8', 0, 810, 1), ('rua7', 0, 1250, .58)): a = Image.open(f'{IMGS}{n}.png').convert('RGB'); Z.paste(a.resize((int(a.width * k), int(a.height * k))), (x, y))
     a = Image.open(IMGS + 'mesa7.png'); Z.paste(a, (135, 186), a); a = Image.open(IMGS + 'objetos7.png'); Z.paste(a.crop((0, 0, 896, a.height)), (900, 360), a.crop((0, 0, 896, a.height))); x = 1110

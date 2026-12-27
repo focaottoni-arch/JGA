@@ -1,4 +1,4 @@
-# EP 09 — a ilha à noite (mar, praia, floresta, instalações), o galpão, o prédio administrativo com o arquivo, a praça do presente, objetos e js/dados10.js.
+# EP 09 — a ilha à noite (mar, praia, floresta, instalações), o galpão, o prédio administrativo com o arquivo, a praça do presente, objetos e temporada-1/ep-09-o-projeto-de-eliminacao/dados.js.
 import json, sys, random
 from ep06 import *
 import folhas9, bustos9 as B9, bustos6
@@ -138,4 +138,4 @@ if __name__ == '__main__':
     for n, m, c in (('praca9', 'fundopraca', (200, 60, 840, 380)), ('ilha9', 'fundomar9', (900, 1300, 1660, 1680)), ('adm9', 'fundoarq9', (520, 10, 1000, 250)), ('ilha9', 'fundoilha9', (520, 40, 1160, 360))): Image.open(f'{IMGS}{n}.png').convert('RGB').crop(c).filter(ImageFilter.GaussianBlur(7)).resize((160, 80)).save(f'{IMGS}{m}.png', optimize=True)
     F = folhas9.monta() if 'mapas' not in so else [[dict(p=list(folhas9.POS9[E[0]]), e=E), n] for n, E in folhas9.FO9]
     if 'mapas' not in so: bustos6.grava(B9.BU9, 'bustos9')
-    open('../js/dados10.js', 'w').write('// Gerado por atelie/ep09.py: folhas, rostos, mapas e objetos do EP 09. t = terreno da ilha em quadrados de 20 (0 fundo, 1 raso, 2 terra).\nconst F9 = ' + json.dumps(F) + ', BU9 = ' + json.dumps(list(B9.BU9)) + ', OB9 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB9.s); Object.assign(MP, ' + json.dumps(M) + ');\n')
+    open('../temporada-1/ep-09-o-projeto-de-eliminacao/dados.js', 'w').write('// Gerado por atelie/ep09.py: folhas, rostos, mapas e objetos do EP 09. t = terreno da ilha em quadrados de 20 (0 fundo, 1 raso, 2 terra).\nconst F9 = ' + json.dumps(F) + ', BU9 = ' + json.dumps(list(B9.BU9)) + ', OB9 = ' + json.dumps(dict(n=list(ob), s={k: v for k, v in ob.items() if v})) + '; Object.assign(OB.s, OB9.s); Object.assign(MP, ' + json.dumps(M) + ');\n')

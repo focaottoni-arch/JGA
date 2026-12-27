@@ -1,5 +1,5 @@
 # EP 11 — Samurai (#05-6): rosto grande, com quimono e haori, espada nas costas e o braço que segura o telefone.
-# O rabo de cavalo não está aqui: ele é desenhado no jogo (js/ep11.js), elo por elo, para o vento mexer nele.
+# O rabo de cavalo não está aqui: ele é desenhado no jogo (temporada-1/ep-11-samurai/pecas.js), elo por elo, para o vento mexer nele.
 from bustos7 import *
 import bustos6
 _cab, _cor, _boc = bustos6.cabeca6, bustos6.corpo6, bustos6.boca6

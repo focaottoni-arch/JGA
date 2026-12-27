@@ -1,0 +1,7 @@
+// EP 02 · Capítulo 1: A ligação
+function* ligacao() {
+  Som.musica(null); const [e, carro] = ruaNoite(520, 600, .8, { x: 470, d: 2 }); preto = 1; yield 1; const passa = { p(dt) { if (!carro.on) { carro.on = 1; carro.o.x = 200; som('carro'); } carro.o.x += 200 * dt; return carro.o.x > 1100; }, fim() { carro.on = 0; carro.o.x = -400; } };
+  yield junto(abre(2.2), vai(e, 600, 557, 38), depois(.8, passa), move(5.4, k => corta(entre(520, 600, k), entre(600, 562, k), entre(.8, 1.7, k)))); passa.fim(); yield .4; som('vibra'); yield .8; som('vibra'); yield .5; e.d = 0; yield .4; e.an = 'bo'; som('assobio', .4); yield .6; e.an = 'ce'; e.luz = 1; som('tique', 1.2); cam(600, 556, 2.4, 2.2); yield 1.1; e.an = 'ou'; e.luz = .4; som('estatica'); Som.musica('chamada'); cena.tela = chamada(); yield 1;
+  yield fala('valvula', '17, temos um novo contrato.'); yield fala('d17', 'Identificação do alvo.'); cam(570, 566, 1.5, 1.4); yield fala('valvula', '#12-7.'); yield fala('valvula', 'Traição. Abandonou a organização e agora trabalha para uma organização criminosa.'); yield fala('valvula', 'Está protegendo um traficante de drogas. A CCA ordenou a eliminação dele.'); cam(600, 556, 3.4, 2); yield .7; Som.musica(null); Som.clima(.35); som('coracao');
+  cena.tela = dePerto('d17', 'id0', { c0: '#0a0c1c', c1: '#1a1830', chuva: 1, en: .5 }); yield .9; som('coracao'); yield fala('d17', '12...'); som('coracao'); yield .7; som('vento'); brilho = 2.4; preto = 0; yield .12;
+}

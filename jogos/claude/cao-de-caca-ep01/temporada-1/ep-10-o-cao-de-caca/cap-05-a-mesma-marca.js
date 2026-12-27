@@ -1,0 +1,9 @@
+// EP 10 · Capítulo 5: A mesma marca
+// ==== 5 · a assinatura ====
+function* mesmaMarca10() {
+  HEROI = 'det'; Som.musica('segredo10'); const d = yield* mesaPC10(2); yield abre(.4); yield PV10('"Fica sempre o mesmo símbolo." Vamos ver o tamanho desse sempre.'); yield registros10(); yield PV10('Um palpite não prende ninguém. Preciso ter certeza.'); d.an = 'jo'; som('metal', 1.3); yield .6; d.an = 'id'; yield sobrepoe10(); Som.musica(null); som('chefao'); TJ = { leg: 344 };
+  // a marca acende em cima da outra; o rosto dele muda
+  let u = 0; cena.tela = dt => { u += dt; cx.fillStyle = '#0c0a10'; cx.fillRect(0, 0, VW, VH); const K = 3 + u * .12; cx.save(); cx.translate(VW / 2, 180); cx.scale(K, K); marca(cl(u * 1.4, 0, 1), 0, '#c02c44', '#3c1018'); cx.restore(); brilha2('192,44,68', VW / 2, 180, 620, 420, .16 + .05 * Math.sin(tempo * 3)); veu6(); }; yield 2.2; const D = det10({ olho: 'firme', sobr: 'franze' }); cena.tela = close10(D, 2.4, 3, 8); yield 1.2; D.olho = 'fecha'; yield .3; D.olho = 'firme'; yield naTV(D, 'É a mesma.', { olho: 'firme', sobr: 'franze' }); yield naTV(D, 'Foi a CCA que esteve naquele galpão.', { olho: 'firme', sobr: 'franze' }); yield naTV(D, 'Provavelmente.', { olho: 'meio' }); yield .5; TJ = null; Som.musica('apart10');
+  cena.tela = null; const e = d; e.d = 1; cam(375, 80, 2, 1.6); yield 1; yield PV10('Agora, no quadro. Só o que eu consigo provar.'); yield liga10([['gal', .04, 0], ['cap', .48, .06], ['sim', .95, 0], ['cam', .2, 1], ['fug', .74, 1]], [['gal', 'cap', 'As cápsulas estavam no chão do galpão.'], ['cap', 'sim', 'A assinatura é a mesma.'], ['gal', 'cam', 'O vulto saiu por aquela porta.'], ['cam', 'fug', 'De preto, sozinho, sem pressa. É o mesmo homem.']], { tit: 'O QUE LIGA O QUÊ?', vaga: ['fug', 'sim', 'Falta esta. O homem e o símbolo.'] });
+  yield .3; som('vibra'); yield .9; som('vibra'); e.d = 0; yield .7; yield some2(.25);
+}

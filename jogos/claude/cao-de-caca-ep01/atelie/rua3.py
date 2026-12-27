@@ -1,4 +1,4 @@
-# EP 03, saída refeita: 17 andando de frente (corpo inteiro), o homem sentado de cabeça baixa e a rua do galpão. Grava img/frente17.png, sentado.png, ruafab.png e js/dados5.js
+# EP 03, saída refeita: 17 andando de frente (corpo inteiro), o homem sentado de cabeça baixa e a rua do galpão. Grava img/frente17.png, sentado.png, ruafab.png e temporada-1/ep-03-primeiro-o-trafico/dados-rua.js
 import math, json
 from jornal_cenas import *
 W7, H7, X, NQ = 160, 280, 80, 16
@@ -73,7 +73,7 @@ def ruafab():
     R_(g, 0, F + 218, w, 3, '#8c90a0'); R_(g, 0, F + 221, w, 5, '#2c2f3a'); R_(g, 0, F + 226, w, h, '#454958'); [g.line([(x, F + 226), (x, h)], fill=hexc('#3a3d4a')) for x in range(0, w, 44)]; return im
 if __name__ == '__main__':
     folha([corpo17(i) for i in range(NQ)], 8, '../img/frente17.png', W7, H7); folha([cabeca17(0), cabeca17(1)], 2, '../img/cabeca17.png', W7, 110); se = sentado(); se.save('../img/sentado.png', optimize=True); fr = frentefab(); fr.quantize(200, dither=0).save('../img/frentefab.png', optimize=True); ru = ruafab(); ru.quantize(200, dither=0).save('../img/ruafab.png', optimize=True)
-    open('../js/dados5.js', 'w').write('// Gerado por atelie/rua3.py: rua em frente ao galpão (EP 03).\nObject.assign(MP, ' + json.dumps(dict(ruafab=dict(w=1000, h=560, s=[[0, 0, 1000, 300], [0, 540, 1000, 560]]))) + ');\n')
+    open('../temporada-1/ep-03-primeiro-o-trafico/dados-rua.js', 'w').write('// Gerado por atelie/rua3.py: rua em frente ao galpão (EP 03).\nObject.assign(MP, ' + json.dumps(dict(ruafab=dict(w=1000, h=560, s=[[0, 0, 1000, 300], [0, 540, 1000, 560]]))) + ');\n')
     A = Image.open('../img/frente17.png').convert('RGBA'); C = Image.open('../img/cabeca17.png').convert('RGBA'); R = Image.new('RGBA', (1600, 1500), (70, 76, 96, 255)); 
     for i in range(16):
         b = int(round(3.4 * abs(math.sin(i / NQ * math.tau)))); I = A.crop((i % 8 * W7, i // 8 * H7, i % 8 * W7 + W7, i // 8 * H7 + H7)); q = Image.new('RGBA', (W7, H7)); q.alpha_composite(I); q.alpha_composite(C.crop((0, 0, W7, 110)), (int(round(math.sin(i / NQ * math.tau) * 1)), b + 0)); R.alpha_composite(q, (i % 8 * 150, i // 8 * 280)) if i % 1 == 0 else None

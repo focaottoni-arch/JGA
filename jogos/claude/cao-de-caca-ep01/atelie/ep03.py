@@ -1,4 +1,4 @@
-# EP 03 — Primeiro, o Tráfico: homem careca, pistolas douradas, atirador, escudeiro e a nova ala. Grava js/dados3.js
+# EP 03 — Primeiro, o Tráfico: homem careca, pistolas douradas, atirador, escudeiro e a nova ala. Grava temporada-1/ep-03-primeiro-o-trafico/dados.js
 import json, random
 import atores as A1
 from atores import *
@@ -64,7 +64,7 @@ if __name__ == '__main__':
     f = [rosto(G[i * len(P3)]) for i in range(len(E3))]
     # no careca cada pose move a cabeça: guarda a posição de cada uma
     fp = {n: {p: (lambda K: K)(rosto(G[i * len(P3) + k])) for k, p in enumerate(P3) if p not in ('mao',)} for i, n in enumerate(E3)}
-    open('../js/dados3.js', 'w').write('// Gerado por atelie/ep03.py: personagens, objetos e mapa do EP 03.\nconst AT3 = ' + json.dumps(dict(p=P3, e=list(E3), f=f, fp=fp)) + ',\n OB3 = ' + json.dumps(dict(n=list(ob), s=ob)) + ',\n BN3 = ' + json.dumps(dict(p=PO3, e=list(B3))) + ';\nObject.assign(MP, ' + json.dumps(dict(ala=m)) + '); Object.assign(OB.s, OB3.s);\n')
+    open('../temporada-1/ep-03-primeiro-o-trafico/dados.js', 'w').write('// Gerado por atelie/ep03.py: personagens, objetos e mapa do EP 03.\nconst AT3 = ' + json.dumps(dict(p=P3, e=list(E3), f=f, fp=fp)) + ',\n OB3 = ' + json.dumps(dict(n=list(ob), s=ob)) + ',\n BN3 = ' + json.dumps(dict(p=PO3, e=list(B3))) + ';\nObject.assign(MP, ' + json.dumps(dict(ala=m)) + '); Object.assign(OB.s, OB3.s);\n')
     R = Image.new('RGBA', (1500, 1500), (110, 104, 100, 255)); at = Image.open('../img/atores3.png').convert('RGBA'); bn = Image.open('../img/bonecos3.png').convert('RGBA'); o = Image.open('../img/objetos3.png').convert('RGBA')
     [R.alpha_composite(at.crop((k * W + 14, H, k * W + 126, 2 * H)).resize((224, 232), 0), (k % 6 * 240, k // 6 * 236)) for k in range(12)]
     for e in (0, 2, 3): R.alpha_composite(at.crop((14, e * H, 126, e * H + H)), (0 + e * 100, 476)); R.alpha_composite(at.crop((12 * W + 14, e * H, 12 * W + 126, e * H + H)), (400 + e * 100, 476))

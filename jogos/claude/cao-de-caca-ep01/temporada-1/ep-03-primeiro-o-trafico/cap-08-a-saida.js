@@ -1,0 +1,7 @@
+// EP 03 · Capítulo 8: A saída
+function* aSaida() {
+  HEROI = 'd17b'; Som.musica(null); cenario('ruafab', 500, 300, 1.05); cena.extra = (g, ox) => breu(g, ox, .5, [[318, 262, 130, .95, '255,226,170', .6], [675, 262, 130, .95, '255,226,170', .6], [500, 300, 120, .8, '255,226,170', .5], [500, 90, 340, .5], ...cena.at.filter(a => a.al > 0).map(a => [a.x, a.y - 20, 62, .75])], '5,8,20'); preto = 1; som('portao'); yield .9; som('vento'); yield abre(.9); yield .5;
+  const c = ator('careca2', 500, 302, 0, { an: 'id' }); som('porta'); cam(545, 356, 1.3, 1.4); yield vai(c, 512, 356, 38); const e = ator('d17b', 500, 302, 0); yield junto(vai(c, 600, 384, 38), vai(e, 508, 360, 38)); c.d = 3; e.d = 2; yield .5; yield fala('careca', 'Pronto. Você tá na rua.', 'id0'); yield fala('careca', 'Eu cumpri a minha palavra. Agora some daqui.', 'cs'); yield fala('d17b', '...'); yield .3;
+  cam(610, 362, 1.4, 1.2); yield vai(c, 676, 390, 30); yield .2; cam(520, 342, 2.3, 2); yield .9; yield fala('d17b', 'Ei.'); cam(594, 368, 1.7, 4); c.an = 'id'; yield .35; c.d = 3; yield .6; e.e = 'd17g'; e.an = 't1'; som('recarga'); som('metal', .7); yield .45; cena.tela = mirando(); yield 1.5; cena.tela = dePerto('careca', 'cs', { c0: '#0c0c14', c1: '#1c1c28', luz: 'rgba(255,214,150,.2)', y: 0, en: .1 }); som('coracao'); yield 1.1; som('coracao'); yield .8;
+  cena.tela = null; preto = 1; pretoV = 0; yield .35; som('tiro', 1.2); yield 2.4; som('vento'); yield .8; pretoV = -.6; yield frontal(); cena.tela = null; preto = 1; pretoV = 0; yield 1.2;
+}

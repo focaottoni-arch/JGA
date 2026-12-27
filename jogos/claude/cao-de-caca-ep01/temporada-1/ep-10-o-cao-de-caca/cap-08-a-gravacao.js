@@ -1,0 +1,7 @@
+// EP 10 · Capítulo 8: A gravação
+// ==== 8 · a gravação ====
+function* aGravacao10() {
+  HEROI = 'det'; Som.musica(null); const H = via10(610, 280, 1.8), d = ator('det', 596, 292, 2, { an: 'gl' }); paraTodos10(H); H.h6x.an = 'env'; Object.assign(H.h1x, { x: 548, y: 272, d: 2 }); Object.assign(H.h3x, { x: 660, y: 262, d: 3 }); H.h8x.d = 2; yield abre(.5); yield fala('h6x', 'É só apertar. Eu ainda não tive coragem de ver de novo.', 'ba'); TJ = { leg: 344 }; V10 = { t: 0, v: 0, a: -1, leg: null }; cena.tela = dt => { celular10(dt, { h: 262 }); veu6(); }; yield .9; som('tique'); V10.v = 1; Som.musica('fita10'); yield 7.9; const D = det10({ olho: 'meio' }), f = so7('fundovia10', D, 2.4, 2.7, 9, { quente: 1, luz: .7 }), tela2 = dt => { V10.t = cl(V10.t + dt, 0, VFIM); V10.a = V10.t; f(dt); brilha2('150,190,255', VW * .42, 320, 420, 300, .3 + .08 * Math.sin(tempo * 11)); };
+  cena.tela = tela2; yield 1; D.olho = 'firme'; D.sobr = 'franze'; som('pancada', .5); yield 1.4; som('soco', .5); yield .3; som('soco', .4); yield .9; const h1 = encara10('h1x', 2.3, 2.5, 5, { esp: 1 }); cena.tela = dt => { V10.t = cl(V10.t + dt, 0, VFIM); h1(dt); }; yield naTV(h1.q, 'Agora ele arruma a manga. Olha isso. Arruma a manga.', { sobr: 'ergue' }); cena.tela = dt => { celular10(dt, { h: 262 }); veu6(); }; V10.t = 15.2; V10.a = 15.2; yield 3.6; cena.tela = tela2; som('coracao'); D.olho = 'firme'; yield 1.6; V10.v = 0; yield naTV(D, 'De novo. Do começo.', { olho: 'firme', sobr: 'franze' });
+  yield acha10(); Som.musica(null); cena.tela = null; yield .2; yield some2(.3);
+}

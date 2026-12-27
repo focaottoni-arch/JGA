@@ -7,7 +7,7 @@ Todos os comandos rodam dentro desta pasta (`jogos/claude/cao-de-caca-ep01`). Pr
 ## Caminho curto
 
 ```bash
-python3 ferramentas/novo_ep.py 13 "TÍTULO DO EPISÓDIO"   # cria um EP que já funciona e liga no jogo
+python3 ferramentas/novo_ep.py 2 3 "TÍTULO DO EPISÓDIO"   # temporada 2, EP 03: cria a pasta do episódio, que já funciona, e liga no jogo
 python3 ferramentas/previa.py ep13 n13 "id:.2 wi:.35 sw:.18 id:.25"   # vê uma animação antes de usar
 node ferramentas/robo.js 13 0                             # um robô joga o capítulo e tira fotos
 bash ferramentas/confere.sh                               # erro de escrita ou nome repetido
@@ -23,14 +23,14 @@ O primeiro comando cria três capítulos simples: cutscene, luta e encerramento.
 
 | O EP pede | Olhe |
 | --- | --- |
-| Várias salas com inimigos e portões | `js/ep12.js`, `js/ep03.js` |
-| Chefe com golpes próprios | `js/arena6.js`, `js/duelo12.js` |
-| Conversa sem parar a luta | `conversa12` em `js/duelo12.js` |
-| Personagem jogável com outro jeito de lutar | `js/samurai11.js` |
-| Perseguição | `js/ep05.js` |
-| Exploração, barco e furtividade | `js/ilha9.js`, `js/ep09.js` |
-| Investigação e computador | `js/pc10.js`, `js/ep10.js` |
-| Cutscene com rosto grande | `js/ep07.js`, `js/ep11.js` |
+| Várias salas com inimigos e portões | `temporada-1/ep-12-lealdade-e-traicao/pecas.js`, `temporada-1/ep-03-primeiro-o-trafico/pecas.js` |
+| Chefe com golpes próprios | `temporada-1/ep-06-o-preco-da-informacao/lutadores-da-arena.js`, `temporada-1/ep-12-lealdade-e-traicao/pistolas-e-duelo.js` |
+| Conversa sem parar a luta | `conversa12` em `temporada-1/ep-12-lealdade-e-traicao/pistolas-e-duelo.js` |
+| Personagem jogável com outro jeito de lutar | `temporada-1/ep-11-samurai/luta-do-samurai.js` |
+| Perseguição | `temporada-1/ep-05-caca-ao-fantasma/pecas.js` |
+| Exploração, barco e furtividade | `temporada-1/ep-09-o-projeto-de-eliminacao/exploracao-da-ilha.js`, `temporada-1/ep-09-o-projeto-de-eliminacao/pecas.js` |
+| Investigação e computador | `temporada-1/ep-10-o-cao-de-caca/computador-do-detetive.js`, `temporada-1/ep-10-o-cao-de-caca/pecas.js` |
+| Cutscene com rosto grande | `temporada-1/ep-07-o-outro-lado-da-moeda/pecas.js`, `temporada-1/ep-11-samurai/pecas.js` |
 
 ### Regras do autor que valem sempre
 
@@ -49,7 +49,7 @@ O primeiro comando cria três capítulos simples: cutscene, luta e encerramento.
 
 ### Onde a história parou (fim do EP 13, fim da primeira temporada)
 
-- Brayan morreu, e o Samurai (#05-6) foi quem o atacou, por ordem direta da CCA. Antes de morrer, Brayan devolveu ao 17 o nome verdadeiro, escolhido pela mãe. **O nome é segredo, por decisão do autor**: o jogador vê só a tarja (`NOME13`, em `js/ep13.js`). Não invente nem revele.
+- Brayan morreu, e o Samurai (#05-6) foi quem o atacou, por ordem direta da CCA. Antes de morrer, Brayan devolveu ao 17 o nome verdadeiro, escolhido pela mãe. **O nome é segredo, por decisão do autor**: o jogador vê só a tarja (`NOME13`, em `temporada-1/ep-13-o-terceiro-cao/pecas.js`). Não invente nem revele.
 - O 17 lembrou da mãe, chorou pela primeira vez e sentiu raiva. Venceu o Samurai na delegacia: tomou a espada dele e o matou com um corte só. A raiva não passou.
 - O 17 ligou para a CCA e disse que vai atrás dela. É a primeira missão que ele escolhe. O paradeiro dele é segredo.
 - O detetive Michael Aurora sobreviveu. Derrubou a porta do arquivo, encontrou o 17 no saguão, ofereceu proteção e perguntou o nome. O 17 respondeu "Deixe em branco." e saiu na chuva.
@@ -58,7 +58,7 @@ O primeiro comando cria três capítulos simples: cutscene, luta e encerramento.
 
 O que vem depois disso é decisão do autor. Se ele não disse, pergunte.
 
-Para cutscenes, use o palco de `js/palco13.js` (explicado em `atelie/NOTAS.md`, na parte do EP 13): corpo inteiro, câmera andando e fala curta. Rosto grande só no momento mais forte.
+Para cutscenes, use o palco de `temporada-1/ep-13-o-terceiro-cao/palco-das-cutscenes.js` (explicado em `atelie/NOTAS.md`, na parte do EP 13): corpo inteiro, câmera andando e fala curta. Rosto grande só no momento mais forte.
 
 ## 2. Planeje em capítulos
 
@@ -79,14 +79,24 @@ Cada parte de gameplay deve ter algo que a anterior não tinha: um objeto que ca
 | Pasta | O que é |
 | --- | --- |
 | `atelie/` | Python que desenha tudo. Não vai no APK |
-| `img/` e `js/dados*.js` | Saída do ateliê. Não edite à mão |
-| `js/luta.js`, `js/arena6.js` | Regras da luta. Não desenham nada |
-| `js/tela.js` | Desenho do mundo, câmera, efeitos |
-| `js/roteiro.js` | Motor das cenas |
-| `js/epN.js` | As cenas de cada episódio |
-| `js/som.js`, `js/voz.js` | Sons, músicas e fala em barulhinhos, tudo gerado por código |
+| `temporada-*/ep-*/img/`, `motor/img/` e `dados*.js` | Saída do ateliê. Não edite à mão |
+| `motor/luta.js`, `temporada-1/ep-06-o-preco-da-informacao/lutadores-da-arena.js` | Regras da luta. Não desenham nada |
+| `motor/tela.js` | Desenho do mundo, câmera, efeitos |
+| `motor/roteiro.js` | Motor das cenas |
+| `temporada-*/ep-*/` | As cenas de cada episódio, um arquivo por capítulo. Veja [GUIA.md](GUIA.md) |
+| `motor/som.js`, `motor/voz.js` | Sons, músicas e fala em barulhinhos, tudo gerado por código |
 
-Os arquivos de `js/` **dividem o mesmo espaço de nomes**. Dois `const` iguais em arquivos diferentes param o jogo inteiro. Por isso tudo termina com o número do EP: `sala13`, `foge13`.
+Todos os arquivos `.js` do jogo **dividem o mesmo espaço de nomes**. Dois `const` iguais em arquivos diferentes param o jogo inteiro. Por isso tudo termina com o número do EP: `sala13`, `foge13`.
+
+### Antes de rodar o ateliê
+
+Os programas do ateliê leem e gravam em `img/`, que é só uma pasta de passagem:
+
+```
+python3 ferramentas/pastas.py junta    # traz todas as imagens para img/
+(cd atelie && python3 epN.py)
+python3 ferramentas/pastas.py separa   # devolve cada uma para a pasta do episódio
+```
 
 ### O que o `novo_ep.py` liga
 
@@ -94,12 +104,12 @@ Se precisar ligar algo a mais, os lugares são estes:
 
 | Arquivo | O que entra |
 | --- | --- |
-| `index.html` | `dados_epN.js` antes de `usos.js`; `epN.js` antes de `galeria.js` |
-| `js/base.js` | nome de cada imagem nova, na lista `Promise.all` |
-| `js/tela.js` | folhas de bonecos em `FOL` (`...F13`); folhas de objetos em `EXO` |
-| `js/tela.js` | rosto pequeno de figurante: a regra de `retrato`. Nome na caixa: `NOMES` |
-| `js/episodios.js` | título, capítulos e cenas. `semFita` = capítulos que são só luta |
-| `js/usos.js` | imagens de cada capítulo. O robô escreve essa linha pronta no fim do teste |
+| `index.html` | o `dados.js` do episódio antes de `usos.js`; `pecas.js` e os `cap-….js` antes de `galeria.js` |
+| `motor/pastas.js` | em que pasta está cada imagem. `ferramentas/pastas.py separa` escreve sozinho |
+| `motor/tela.js` | folhas de bonecos em `FOL` (`...F13`); folhas de objetos em `EXO` |
+| `motor/tela.js` | rosto pequeno de figurante: a regra de `retrato`. Nome na caixa: `NOMES` |
+| `motor/episodios.js` | título, capítulos e cenas. `semFita` = capítulos que são só luta |
+| `motor/usos.js` | imagens de cada capítulo. O robô escreve essa linha pronta no fim do teste |
 
 ## 4. Animações
 
@@ -247,9 +257,9 @@ yield chega(924, 150, 'ENTRAR', { x: 924, y: 110 }, 40);   // anda até a seta e
 
 - **Mapa:** uma imagem e a lista `s` de retângulos que ninguém atravessa. Os dois saem do mesmo código, para o desenho e a parede baterem. O exemplo está em `atelie/epN.py`.
 - **Móveis e caixas** são objetos à parte (`cena.obj`), desenhados pela ordem do `y`. Assim o boneco passa na frente e atrás.
-- **Som:** `som('pancada')`. A lista está em `FX`, em `js/som.js`. O segundo número muda o tom.
+- **Som:** `som('pancada')`. A lista está em `FX`, em `motor/som.js`. O segundo número muda o tom.
 - **Música:** uma linha em `MUS`, com `bpm`, nota base `r`, acordes `ac`, melodia `m` e bateria `bat`. Copie uma parecida e mude.
-- **Fala:** um timbre por personagem em `BIP`, em `js/voz.js`. O do 17 nunca varia.
+- **Fala:** um timbre por personagem em `BIP`, em `motor/voz.js`. O do 17 nunca varia.
 
 ## 9. Teste de verdade
 
@@ -276,9 +286,9 @@ O alvo é 60 quadros por segundo e até 120 MB de imagens. O jogo já fechou soz
 
 ## 10. Entrega
 
-1. Aumente `versionCode` e `versionName` em `android/AndroidManifest.xml` e a versão em `js/tela.js`.
+1. Aumente `versionCode` e `versionName` em `android/AndroidManifest.xml` e a versão em `motor/tela.js`.
 2. Escreva a parte do EP em `atelie/NOTAS.md`: arquivos, limites do autor e o que foi inventado.
-3. Personagem importante entra em `GENTE`, em `js/galeria.js`, sem contar o que a história ainda não mostrou.
+3. Personagem importante entra em `GENTE`, em `motor/galeria.js`, sem contar o que a história ainda não mostrou.
 4. Monte o APK: `CHAVE=… SENHA=… bash android/montar.sh cao-de-caca.apk`.
 5. Atualize os números de EP no README, na Academia e nas Anotações da galeria.
 6. Na mensagem ao autor, diga o que foi inventado e o que não foi testado.
