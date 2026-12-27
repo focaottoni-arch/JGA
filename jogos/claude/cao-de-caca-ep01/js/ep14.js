@@ -63,15 +63,20 @@ function sala14det() {
   cena.piso = (g, ox) => { chuvaJanela14(g, 196 - ox, 10, 150, 62); luz14(g, 271 - ox, 176, 120, 56, '100,136,235', .18); g.fillStyle = 'rgba(4,4,12,.45)'; g.fillRect(218 - ox, 236, 128, 6); g.drawImage(IMG.mesa14, 214 - ox, 174); };
   cena.extra = (g, ox) => { luz14(g, 236 - ox, 192, 70, 46, '255,206,130', .42 + .02 * Math.sin(tempo * 6)); };
 }
+function olheira14(q) {  // noites sem dormir: a pele funda e roxa embaixo dos olhos, presa ao rosto
+  const p = poseGente(q), L = [['#8a5a78', .55, [[1, 0, 9], [0, 1, 11], [1, 2, 10], [2, 3, 7]]], ['#5c3460', .6, [[1, 1, 8], [3, 2, 5]]], ['#3e2348', .55, [[0, 0, 2], [1, 1, 2]]]];
+  cx.save(); cx.translate(Math.round(p.hx), Math.round(p.hy)); for (const [x, v] of [[OX14[0], 1], [OX14[1], -1]]) for (const [c, a, l] of L) { cx.fillStyle = c; cx.globalAlpha = a; for (const [dx, dy, w] of l) cx.fillRect(v > 0 ? x + dx : x + 11 - dx - w, OX14[2] + dy, w, 1); } cx.restore();
+}
+const OX14 = [80, 96, 63];
 function cafe14(q, t, gole) {  // a mão sobe com a xícara até a boca; o vapor acompanha
   const p = poseGente(q), x = Math.round(p.x + 100 - gole * 27), y = Math.round(p.y + 92 - gole * 40); cx.save(); cx.imageSmoothingEnabled = false; cx.translate(x + 20, y + 20); cx.rotate(-gole * .2); cx.drawImage(IMG.xicara14, -20, -20); cx.restore();
   if (gole < .7) for (let i = 0; i < 5; i++) { const k = (t * .42 + i / 5) % 1; cx.globalAlpha = Math.sin(k * 3.14) * .34 * (1 - gole); cx.fillStyle = '#e8ecf8'; cx.fillRect(Math.round(x + 14 + i * 3 + Math.sin(t * 2 + i * 1.7 + k * 4) * 3), Math.round(y + 8 - k * 30), 2, 4); } cx.globalAlpha = 1;
 }
 function* detetive14() {
   Som.musica(null); Som.clima(.5); sala14det(); ator('det', 322, 172, 1, { an: 'id', sem: 1 }); corta(280, 140, .8); yield junto(abre(.9), move(3.4, k => corta(entre(280, 290, k), entre(140, 146, k), entre(.8, 1, k)))); yield .2;
-  const q = pessoa('det', { olho: 'meio', sobr: 'calma', vira: .5, v: .5 }); q.semBraco = 1; let t = 0, gole = 0; q.por = () => cafe14(q, t, gole); const tela = p => { cena.tela = dt => { t += dt; p(dt); }; };
+  const q = pessoa('det', { olho: 'meio', sobr: 'calma', vira: .5, v: .5 }); q.semBraco = 1; let t = 0, gole = 0; q.por = () => { olheira14(q); cafe14(q, t, gole); }; const tela = p => { cena.tela = dt => { t += dt; p(dt); }; };
   tela(plano('fundoesc14', [[q, .47, 2.15, 2.3, 122]], { dur: 7, luz: .2 })); yield 1.3; yield move(1.1, k => { gole = suave(k); }); q.olho = 'fecha'; som('tique', .3); yield .8; yield move(1.2, k => { gole = 1 - suave(k); }); q.olho = 'meio'; yield 1.2;
-  tela(plano('fundoesc14', [[q, .5, 2.35, 2.6, 104]], { dur: 5, luz: .24 })); q.olho = 'lado'; q.sobr = 'franze'; yield 1.2; yield naTV(q, '17...', { olho: 'meio', sobr: 'franze', vol: .55 }); yield 1.2; yield some2(.6); cena.tela = null; TJ = null;
+  tela(plano('fundoesc14', [[q, .5, 2.35, 2.6, 104]], { dur: 5, luz: .24 })); q.olho = 'meio'; q.sobr = 'franze'; yield 1.2; yield naTV(q, '17...', { olho: 'meio', sobr: 'franze', vol: .55 }); yield 1.2; yield some2(.6); cena.tela = null; TJ = null;
 }
 // ---- a preparação ----
 function lista14(feito, ocupado) {

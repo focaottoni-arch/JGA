@@ -4,6 +4,10 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.1
+
+- O detetive ganhou olheiras roxas bem marcadas e o olhar pesado na introdução da temporada 2.
+
 ## v3.0 · Introdução da temporada 2
 
 - Começa a temporada 2, com quatro cenas: a parede, o detetive, a preparação e a direção.
