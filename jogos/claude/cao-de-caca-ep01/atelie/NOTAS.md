@@ -188,3 +188,10 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Arte em `atelie/porto14.py` (gera imagens e `js/dados_porto14.js`); cenas em `js/litoral14.js` (`litoral14`, `daniel14`, `partida14`).
 - Daniel: chapéu bucket amarelo com duas faixas brancas (sem marca nenhuma), cabelo preto, cacheado e bem volumoso, traje todo preto, sem máscara. Falante e descontraído; o 17 é o contrário.
 - Não revelar: para onde o 17 vai, o passado do Daniel, nem o que ele é do 17. O episódio continua depois da viagem de barco.
+
+## Temporada 2 · EP 02 — QUEM É DANIEL? (v3.3, índice interno 15)
+- Arte em `atelie/ep15.py` (gera imagens e `js/dados_ep15.js`); cenas e fases em `js/ep15.js`. `cena.era` = 1 (praça à noite, azul) ou 2 (anos da CCA, filme antigo); `troca15` faz as passagens (`agua` e `fita`).
+- **Do autor:** a estrutura do episódio, as duas instruções, a carta, o alvo único, e a roupa do Daniel na prisão: **de prisioneiro, sem o chapéu amarelo**. O chapéu só aparece no EP 01 (presente).
+- **Inventado (o autor pode trocar):** Cícero Vance (3 estrelas) e a cela E5, a van da lavanderia, o Daniel ser "o da A3", o carro azul, o café, o sorvete, as falas, e o 17 pedir um barco.
+- **Não revelar:** o conteúdo da carta, o que o Daniel fazia na prisão, o passado dele, o destino do barco. A cena do alvo termina fora do quadro.
+- Aliado: `ally15`/`passoAlly15` (segue, vai a um ponto combinado em `A15.alvo` ou briga ao lado). O robô (`ferramentas/robo.js`) agora sabe explorar.

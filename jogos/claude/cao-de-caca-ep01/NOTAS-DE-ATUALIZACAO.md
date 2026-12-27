@@ -4,6 +4,17 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.3 — Temporada 2 · EP 02: Quem é Daniel?
+
+**Episódio novo, com nove capítulos e um flashback dentro do outro**
+- **A praça, à noite:** o Daniel, sem o chapéu e com os cachos soltos, chama o 17 para conversar no banco onde ele falou com o Brayan. Tem uma carta lacrada e duas instruções.
+- **A prisão:** você joga com o Brayan na época da CCA. Lavanderia, pátio, recepção, administração, controle, refeitório e duas alas de celas, com um alvo só. Os guardas apenas desmaiam.
+- **Os reforços:** o alarme toca e a prisão enche. Atravesse as alas, aguente no refeitório até a porta abrir e resista na lavanderia.
+- **O esgoto:** o Daniel, com roupa de prisioneiro, ajuda o Brayan a fugir. Jatos de vapor, duas válvulas giradas ao mesmo tempo, uma luta lado a lado com ele e uma corrida contra a enchente.
+- **O começo da amizade:** o cumprimento, o carro do Daniel e a avenida ao amanhecer.
+- Cada época tem a sua cara: a praça é azul, e os anos da CCA parecem filme antigo. As passagens entre elas também são diferentes.
+- Daniel e Cícero Vance têm fichas na galeria. O EP 01 da temporada 2 agora conta como concluído, e o progresso é salvo no fim do episódio.
+
 ## v3.2 — Daniel Ottoni e a classificação de 6 estrelas
 
 **Temporada 2 · EP 01 — três capítulos novos, só de cutscene, depois da direção**

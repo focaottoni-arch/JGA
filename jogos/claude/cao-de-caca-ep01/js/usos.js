@@ -103,6 +103,15 @@ const USOS = {
   '14.3': 'bustos14 bustos14r cabine14 volante14 carros14 fachadas14 predios1',
   '14.4': 'ceu14 mirante14 carlado14 roda14 gaivota14 gente14m costas14 bustos14 bustos14r fundomar14',
   '14.5': 'ceu14 porto14 barco14 gaivota14 gente14m bustos14 bustos14r bustosdan bustosdanr fundoporto14',
-  '14.6': 'ceu14 porto14 barco14 popa14 gaivota14 gente14m costas14 bustos14 bustos14r fundomar14 predios0 predios1 ceu'
+  '14.6': 'ceu14 porto14 barco14 popa14 gaivota14 gente14m costas14 bustos14 bustos14r fundomar14 predios0 predios1 ceu',
+  '15.0': 'ceu14 barco14 gaivota14 gente14m bustos14 bustos14r fundomar14',
+  '15.1': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 gente15 rua15n praca15 fundorua15 fundopraca15 carta15 bustos14 bustos14r bustos15 bustos15r',
+  '15.2': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15',
+  '15.3': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15',
+  '15.4': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15',
+  '15.5': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 lut_bcc prisao15g bustos9 bustos9r bustos15 bustos15r prisao15 fundopris15 fundolav15 gente15 esgoto15 fundoesg15',
+  '15.6': 'gente15 rua15d avenida15 carlado15 roda14 carros14 fundomanha15 bustos9 bustos9r bustos15 bustos15r',
+  '15.7': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 gente15 praca15 fundopraca15 bustos14 bustos14r bustos15 bustos15r',
+  '15.8': 'ceu14 barco14 popa14 gaivota14 gente14m bustos14 bustos14r fundomar14 predios0 predios1 ceu'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');
