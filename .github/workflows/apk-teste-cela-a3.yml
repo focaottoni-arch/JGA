@@ -1,0 +1,73 @@
+name: APK de teste da cela A3
+on:
+  push:
+    branches: [codex/apk-teste-cela-a3]
+    paths: [.github/workflows/apk-teste-cela-a3.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b4ffa3dd2fccd554264422bef6763916dfca2ac2
+          persist-credentials: false
+      - name: Montar e conferir o APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          raiz="$GITHUB_WORKSPACE/jogos/claude/cao-de-caca-ep01"
+          etapa="$(mktemp -d)"
+          trap 'rm -rf "$etapa"' EXIT
+          mkdir -p "$etapa/assets" "$etapa/classes" "$etapa/dex" "$GITHUB_WORKSPACE/saida"
+          bt="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          jar="$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1)"
+          test -x "$bt/d8"
+          test -f "$jar"
+          sed -e 's/package="jogo.caodecaca"/package="jogo.caodecaca.celaa3previa"/' \
+              -e 's/android:label="Cão de Caça"/android:label="Cão de Caça A3"/' \
+              "$raiz/android/AndroidManifest.xml" > "$etapa/AndroidManifest.xml"
+          cp -r "$raiz/index.html" "$raiz/motor" "$raiz"/temporada-* "$raiz/fonte" "$etapa/assets/"
+          find "$etapa/assets" -name '*.md' -delete
+          javac -nowarn -source 8 -target 8 -bootclasspath "$jar" -encoding UTF-8 \
+              -d "$etapa/classes" "$raiz/android/src/jogo/surpresa/Principal.java"
+          find "$etapa/classes" -name '*.class' -print0 \
+              | xargs -0 "$bt/d8" --min-api 24 --lib "$jar" --output "$etapa/dex"
+          "$bt/aapt" package -f -M "$etapa/AndroidManifest.xml" -S "$raiz/android/res" \
+              -A "$etapa/assets" -I "$jar" -F "$etapa/unsigned.apk"
+          (cd "$etapa/dex" && "$bt/aapt" add "$etapa/unsigned.apk" classes.dex)
+          "$bt/zipalign" -f -p 4 "$etapa/unsigned.apk" "$etapa/aligned.apk"
+          openssl rand -hex 24 > "$etapa/pass"
+          keytool -genkeypair -keystore "$etapa/teste.p12" -storetype PKCS12 -alias teste \
+              -storepass:file "$etapa/pass" -keypass:file "$etapa/pass" -keyalg RSA \
+              -keysize 2048 -validity 3650 -dname 'CN=Cao de Caca A3 teste' -noprompt
+          apk="$GITHUB_WORKSPACE/saida/Cao-de-Caca-v3.4.1-Cela-A3.apk"
+          "$bt/apksigner" sign --ks "$etapa/teste.p12" --ks-pass "file:$etapa/pass" \
+              --ks-key-alias teste --v4-signing-enabled false --min-sdk-version 24 \
+              --out "$apk" "$etapa/aligned.apk"
+          "$bt/apksigner" verify --verbose "$apk"
+          "$bt/zipalign" -c -p 4 "$apk"
+          "$bt/aapt" dump badging "$apk" | sed -n '1,6p'
+          unzip -tq "$apk"
+          unzip -p "$apk" 'assets/temporada-2/ep-02-quem-e-daniel/cap-06-o-esgoto.js' \
+              | cmp - "$raiz/temporada-2/ep-02-quem-e-daniel/cap-06-o-esgoto.js"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cao-de-Caca-v3.4.1-Cela-A3
+          path: saida/*.apk
+          if-no-files-found: error
+      - name: Disponibilizar o download de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create teste-cao-de-caca-3.4.1-cela-a3 saida/Cao-de-Caca-v3.4.1-Cela-A3.apk \
+            --repo "$GITHUB_REPOSITORY" --target b4ffa3dd2fccd554264422bef6763916dfca2ac2 \
+            --title 'Cão de Caça v3.4.1 · Teste da cela A3' --prerelease --latest=false \
+            --notes 'APK de teste com a correção da porta do refeitório e o percurso até o esgoto pela cela A3. Instala como Cão de Caça A3, em um app separado do oficial.'
