@@ -1,0 +1,53 @@
+# Cão de Caça · Notas de atualização
+
+[Baixar a versão mais nova (APK)](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo.
+
+> **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
+
+## v2.8 · 27/12/2026
+- **Brayan ferido (EP 13):** agora ele fica sentado no chão, com as costas na caixa e a mão no corte, e vai perdendo a força aos poucos.
+- **Coberta nova:** segue o ombro, os joelhos e os pés dele. O 17 puxa a coberta dos pés até o pescoço.
+- O 17 se ajoelha ao lado, sem tampar o rosto do Brayan.
+- Quando o detetive chega ao armazém, o Brayan está na mesma posição e com a mesma coberta.
+
+## v2.7 · 27/12/2026
+- **Corte na roupa:** faz parte do boneco e acompanha o corpo, no Brayan e no Samurai.
+- Ninguém mais anda parado no lugar enquanto conversa.
+- O detetive não atravessa mais o 17 e o Brayan no armazém, nem fica em cima do policial na cela.
+- A espada fica na mão do 17 depois do golpe final.
+- A silhueta aparece na lembrança de "Esse som. Foi você.".
+- A Perita ganhou coque e óculos no boneco, igual ao retrato.
+- Tarjas separadas na folha com o nome do 17.
+
+## v2.6 · 27/12/2026
+- **EP 06:** dá para ver o Brayan chegando e se sentando durante a luta 4, sem parar a luta.
+
+## v2.5 · 27/12/2026
+- **EP 06:** o Brayan está na plateia nas lutas 4 e 5, no mesmo lugar em que aparece no EP 07.
+
+## v2.4 · 27/12/2026
+- Cutscenes dos **EPs 12 e 13** refeitas.
+- Rosto bravo do 17 redesenhado.
+- Tela **Rever cenas** separada em páginas.
+
+## v2.3 · 27/12/2026
+- **EP 13, O Terceiro Cão**, e o epílogo da primeira temporada.
+
+## Versões anteriores · 26/12/2026
+| Versão | O que chegou |
+|---|---|
+| 2.2 | EP 12, Lealdade e Traição |
+| 2.1 | EP 11, Samurai |
+| 2.0.1 | O EP 10 abre mesmo depois de rever capítulos |
+| 2.0 | EP 10 e galeria de personagens |
+| 1.9.1 | Nas conversas em dupla, um olha para o outro |
+| 1.9 | EP 09, O Projeto de Eliminação |
+| 1.8 | EPs 07 e 08, falas com barulhinhos e menos uso de memória |
+| 1.7 | EP 06, O Preço da Informação |
+| 1.6 | EP 05, Caça ao Fantasma, e ajuste na saída do EP 03 |
+| 1.5 | EP 04, Marcas do Passado |
+| 1.4 | Saída na rua, gravador de cenas e PULAR só no que já foi visto |
+| 1.3 | Cena "Ao vivo" no fim do EP 03 |
+| 1.2 | EP 02, Alvo Novo, e EP 03, Primeiro, o Tráfico |
+| 1.1 | Encerramento, corrida e cenas de fuga no EP 01 |
+| 1.0 | EP 01, O Piloto |
