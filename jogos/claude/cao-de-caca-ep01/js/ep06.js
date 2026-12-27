@@ -36,7 +36,7 @@ function arena6(x, y, z = 1, tela = { s: 'ARENA' }) {
   };
 }
 const luzAr = (de, ate, s) => move(s, k => { AR.luz = entre(de, ate, k); });
-function cam6(c) { const e = L.ini[0], j = L.j, P = L.pr; const mx6 = e ? (j.x + e.x) / 2 : j.x, my6 = e ? (j.y + e.y) / 2 : j.y; c.v = 4; c.az = P ? 1.35 : MW >= 560 ? 1 : MW / 560; c.ax = P ? mx6 : 400 + (mx6 - 400) * .8; c.ay = (P ? my6 - 26 : 318 + (my6 - 356) * .85) + 4; }
+function cam6(c) { const e = L.ini[0], j = L.j, P = L.pr; const mx6 = e ? (j.x + e.x) / 2 : j.x, my6 = e ? (j.y + e.y) / 2 : j.y; c.v = 4; c.az = P ? 1.35 : MW >= 560 ? 1 : MW / 560; c.ax = P ? mx6 : 400 + (mx6 - 400) * .8; c.ay = (P ? my6 - 26 : 318 + (my6 - 356) * .85) + 4; if (cena.corredor && !P) { c.az = Math.min(1, MW / 610); c.ax = Math.min(400, 392 + (mx6 - 400) * .5); c.ay = 350 + (my6 - 356) * .5; } }  // luta 4: enquadramento aberto do começo ao fim, com o corredor e as cadeiras da esquerda sempre à vista
 // ---- chão da luta: cada golpe avisa a forma e o alcance ----
 function chao6(g, ox) {
   for (const e of L.ini) { const s = e.st === 'mov' && MOV6[e.k][e.mv][e.i]; if (!s || s.falso || e.foi || !e.tel) continue; const vel = (1 + e.fase * (e.k === 'imp' ? .1 : .14)) / (L.dif.r > 1 ? 1.22 : L.dif.r < 1 ? .86 : 1), p = cl(e.t / (s.pre / vel), 0, 1), x = e.x - ox, y = e.y, a = Math.atan2(e.uy, e.ux), C1 = s.ag ? '#e8a030' : '#d83038', C2 = s.ag ? '#ffe090' : '#ff8078'; g.save(); g.lineWidth = 2;
@@ -204,14 +204,16 @@ function* vsMandinga() {
 // são os de arena7, oRingue e fimBrayan (js/ep07.js): se mudar lá, mude aqui. Só acontece ao fundo: sem som, sem fala, sem câmera, sem aviso.
 function cadeiras6(sentado) {
   cena.obj = [...cena.obj, ...[[122, 330], [122, 374], [122, 418]].map(([x, y]) => ({ n: 'assento7', x, y }))]; const gente = (e, y, l, v) => { const a = ator(e, 124, y, 2, { sem: 1 }); rot(a, l, v); return a; }, senta = d => { Object.assign(d, { x: 124, y: 376, d: 2, sem: 1, an: 'sen', rot: null }); };
-  const v1 = gente('c5', 332, ['sen', 'se1', 'sen', 'be'], 1.2), v2 = gente('c3', 420, ['se1', 'sen'], 1.6), B = { v1, v2, d: null, em: sentado ? 5 : 0, t: 0 }; if (sentado) { B.d = ator('bra', 124, 376, 2); senta(B.d); }
+  const v1 = gente('c5', 332, ['sen', 'se1', 'sen', 'be'], 1.2), v2 = gente('c3', 420, ['se1', 'sen'], 1.6), B = { v1, v2, d: null, em: sentado ? 5 : 0, t: 0 }; if (sentado) { B.d = ator('bra', 124, 376, 2); senta(B.d); } else cena.corredor = 1;
   const anda = (y, x, dt) => { const d = B.d, dx = x - d.x, dy = y - d.y, n = Math.hypot(dx, dy), q = 46 * dt; d.d = 1; if (n <= q) { d.x = x; d.y = y; rot(d, ['bo'], 1); return 1; } if (!d.rot || d.rot[0].length < 4) rot(d, ['wp0', 'wp1', 'wp2', 'wp3'], 7); d.x += dx / n * q; d.y += dy / n * q; }, vai6 = n => { B.em = n; B.t = 0; };
   const ex = cena.extra; cena.extra = (g, ox, dt) => {
-    ex(g, ox, dt); const d = cena.atras = B.d; if (B.em || L) B.t += dt;
+    ex(g, ox, dt); const d = cena.atras = B.d; if (L && L.pr && B.em < 4) { if (d && B.em) rot(d, ['bo'], 1); return; }  // no agarrão a câmera fecha: ele espera, para ninguém perder a chegada
+    if (B.em || L) B.t += dt;
     if (B.em === 0 && B.t > 6 && (ox < 112 || B.t > 20)) { B.d = ator('bra', 150, 530, 1); vai6(1); }  // a luta já começou, e de preferência com o corredor da esquerda na tela
     else if (B.em === 1 && anda(470, 150, dt)) { vai6(2); v2.d = 1; }  // "Ei, cuidado com o meu pé!"
     else if (B.em === 2 && B.t > 2.4) { v2.d = 2; vai6(3); }
-    else if (B.em === 3 && anda(384, 148, dt)) { senta(d); vai6(4); }
+    else if (B.em === 3 && anda(384, 148, dt)) { d.d = 3; rot(d, ['wp0', 'wp1', 'wp2', 'wp3'], 7); vai6(3.5); }
+    else if (B.em === 3.5) { const k = Math.min(1, B.t / .45); d.x = entre(148, 126, k); d.y = entre(384, 376, k); d.d = 3; if (k >= 1) { senta(d); vai6(4); } }  // o passo até a cadeira (no EP 07 um corte esconde isso)
     else if (B.em === 4) { if (B.t > .7 && !d.rot && B.t < 6) rot(d, ['sm0', 'sm0', 'se4', 'sm0'], 1.4); if (B.t > 7) { d.rot = null; d.an = 'se0'; v1.d = 0; rot(v1, ['se1'], 1); vai6(6); } }  // reconhece; o vizinho puxa assunto
     else if (B.em === 6 && B.t > 4) { v1.d = 2; rot(v1, ['se1', 'sen'], 2); vai6(5); }
     else if (B.em === 5) { const k = B.t % 13; d.rot = null; d.an = k < 5 ? 'se0' : k < 8 ? 'sen' : k < 11 ? 'sm0' : 'se3'; }
