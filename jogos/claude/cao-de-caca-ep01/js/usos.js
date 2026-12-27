@@ -97,9 +97,9 @@ const USOS = {
   '13.10': 'lut_l13 bustos13 bustos13r objetos13 saguao13 objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos10 bustos11 bustos11r lut_sam objetos12 fundosag13 bonecos',
   '13.11': 'lut_l13 bustos13 bustos13r objetos13 saguao13 fundosag13 objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos10 objetos12 jornal jornal2 estudio mesa camera fabrica viatura sala bonecos4 bonecos5 bustos9 bustos9r bustos11 bustos11r lut_sam patio12',
   '13.12': 'saguao13 jornal jornal2 estudio mesa camera fabrica viatura sala bonecos4 patio12 bustos13 bustos13r bustos9 bustos9r bustos11 bustos11r',
-  '14.0': 'gente14 sala14 painel14 bustos14 bustos14r',
-  '14.1': 'fundorec jornal jornal2',
-  '14.2': 'gente14 sala14 painel14',
-  '14.3': 'bustos14 bustos14r'
+  '14.0': 'gente14 sala14 painel14 armas14 fundosala14 bustos14 bustos14r',
+  '14.1': 'escrit14 mesa14 xicara14 fundoesc14 jornal jornal2',
+  '14.2': 'gente14 sala14 painel14 armas14 fundosala14 bustos14 bustos14r',
+  '14.3': 'bustos14 bustos14r cabine14 volante14 carros14 fachadas14 predios1'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');

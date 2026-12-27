@@ -6,10 +6,14 @@
 
 ## v3.0 · Introdução da temporada 2
 
-- O primeiro episódio começa com 17 diante de uma parede e uma breve cena com o detetive.
-- Na preparação interativa, 17 troca de roupa e veste o **Fantasma Urbano**.
-- A direção arcade usa três faixas, tráfego variável, pontuação e penalidade por colisão.
-- O episódio está em desenvolvimento. A abertura vai até o minigame de direção.
+- Começa a temporada 2, com quatro cenas: a parede, o detetive, a preparação e a direção.
+- O quarto do 17 tem parede de tijolo, chuva na janela, guarda-roupa que abre, cama, bancada e a luz em cima da parede.
+- A parede tem as duas pistolas douradas e a katana nos ganchos, o mapa, as fotos e os papéis.
+- O detetive aparece na sala dele, de madrugada, tomando café.
+- Na preparação você troca de roupa e pega as armas. A troca mostra o traje Fantasma Urbano de perto.
+- A direção tem a cidade em perspectiva, letreiros, chuva e asfalto molhado. São três faixas, com pontos, recorde, bônus por desviar em cima da hora e perda por batida.
+- O trecho de direção dura pouco mais de um minuto e termina com o carro sumindo na cidade.
+- A tela inicial muda de fundo na temporada 2, e Capítulos e Rever cenas ficaram separados por temporada.
 
 ## v2.8 · 27/12/2026
 - **Brayan ferido (EP 13):** agora ele fica sentado no chão, com as costas na caixa e a mão no corte, e vai perdendo a força aos poucos.

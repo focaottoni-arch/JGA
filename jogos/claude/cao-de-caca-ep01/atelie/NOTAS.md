@@ -178,6 +178,7 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 ## Temporada 2 · EP 01 · Introdução
 
 - O índice interno do episódio é 14, com quatro pontos salvos. Os dois primeiros capítulos ficam disponíveis em Rever cenas. O jogador controla a preparação e a direção, e pode voltar ao menu enquanto dirige.
+- `atelie/arte14.py` desenha os cenários, a parede, as armas, a xícara, o carro por dentro, os carros e as fachadas. Rode `python arte14.py previa.png` para ver tudo numa folha.
 - Rode `python atelie/ep14.py` para refazer a sala, o painel e as folhas do 17. `l14casa` usa o rosto do EP 13 e cabelo solto. `l14fantasma` usa o mesmo cabelo, jaqueta de gola alta, cargo, botas, luvas e balaclava pretas. A troca de roupa ocorre no meio da animação do guarda-roupa.
-- `js/ep14.js` liga a câmera, a exploração e a apresentação da pista. `js/direcao14.js` calcula tráfego, mudança de faixa, ultrapassagens e penalidades. A direção recomeça ao retomar o quarto capítulo.
-- Definidos pelo autor: os planos da parede, os objetos, a fala do detetive e o traje. A abertura guarda o significado dos X, o estado do detetive, o tempo passado e o destino do 17. A saída do minigame conserva o episódio em aberto.
+- `js/ep14.js` liga a câmera, a exploração e a apresentação da pista. `js/direcao14.js` calcula tráfego, mudança de faixa, ultrapassagens e penalidades, com distâncias em metros. `rua14` desenha a cidade num quadro menor: cada coluna da tela usa uma fatia de `fachadas14`. `PISTA14.dura` é a duração do trecho. A direção recomeça ao retomar o quarto capítulo.
+- Definidos pelo autor: os planos da parede, os objetos, a fala do detetive e o traje. A abertura guarda o significado dos X, o estado do detetive, o tempo passado e o destino do 17. A direção termina com o carro sumindo na cidade e a tela "Continua..."; o episódio segue em aberto.

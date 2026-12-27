@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+import arte14
 import bustos6
 from bustos13 import BU13
 from lutadores13 import AND, COR, G, SP13, W, H, figura, folha, interp
@@ -40,68 +41,9 @@ POS14 = {nome: POSES14 for nome in SP14}
 
 # Os pontos interativos e as paredes saem das mesmas medidas usadas no desenho.
 PAREDES = [[0, 0, 700, 133], [0, 0, 16, 420], [683, 0, 700, 420],
-           [0, 403, 700, 420], [462, 310, 579, 372], [35, 289, 171, 381]]
+           [0, 403, 700, 420], [462, 310, 579, 372], [35, 289, 171, 381],
+           [198, 350, 246, 374], [636, 290, 684, 334]]
 PAINEL = [211, 29, 269, 96]
-
-
-def quadro():
-    im = Image.new('RGB', (538, 192), '#29272c')
-    d = ImageDraw.Draw(im)
-    d.rectangle((1, 1, 536, 190), outline='#665749', width=5)
-    d.rectangle((7, 7, 530, 184), outline='#3e3836', width=2)
-    for y in range(14, 181, 10):
-        d.line((12, y, 525, y), '#302b2e')
-    for x, y, w, h, cr in (
-        (258, 23, 83, 89, '#b6a593'), (350, 41, 72, 109, '#948984'),
-        (434, 23, 72, 78, '#b9ae9d'), (458, 108, 56, 63, '#8f8580'),
-        (276, 117, 71, 45, '#a89985'),
-    ):
-        d.rectangle((x + 3, y + 3, x + w + 3, y + h + 3), fill='#1c1a20')
-        d.rectangle((x, y, x + w, y + h), fill=cr)
-        for fila in range(13, h - 5, 8):
-            d.line((x + 8, y + fila, x + w - 8 - (fila * 11) % 19, y + fila), '#6d6261', width=2)
-        d.rectangle((x + w // 2 - 2, y - 2, x + w // 2 + 2, y + 3), fill='#c5b9a4')
-    d.rectangle((361, 54, 411, 110), fill='#48484b')
-    d.polygon([(363, 104), (369, 81), (383, 73), (386, 58), (397, 60),
-               (404, 82), (408, 104)], fill='#68676a')
-    for x, y, r in ((387, 92, 20), (469, 59, 20), (312, 140, 13)):
-        d.line((x - r, y - r + 3, x + r, y + r), '#a73140', width=5)
-        d.line((x + r, y - r, x - r + 1, y + r), '#c7454c', width=4)
-    return im
-
-
-def sala():
-    im = Image.new('RGB', (700, 420), '#282831')
-    d = ImageDraw.Draw(im)
-    d.rectangle((13, 14, 687, 135), fill='#38323a')
-    for y in range(18, 129, 13):
-        d.line((15, y, 686, y), '#3c353d')
-    d.rectangle((13, 130, 687, 139), fill='#1c1b22')
-    for y in range(140, 406, 17):
-        for x in range(14 - ((y // 17) % 2) * 26, 688, 52):
-            gr = 41 + (x * 7 + y * 11) % 7
-            d.rectangle((max(14, x), y, min(686, x + 50), min(406, y + 15)),
-                        fill=(gr, gr - 2, gr + 3))
-    d.rectangle((202, 157, 491, 292), fill='#25242b', outline='#3e3941', width=3)
-    d.rectangle((214, 166, 479, 282), outline='#333039', width=2)
-    # Guarda-roupa, portal, cama e mesa. O espaço de circulação fica livre.
-    d.rectangle((62, 36, 151, 134), fill='#262029', outline='#100f16', width=4)
-    d.rectangle((68, 44, 145, 128), fill='#1c1b22')
-    d.rectangle((570, 36, 635, 136), fill='#302b32', outline='#15151e', width=4)
-    d.rectangle((577, 45, 628, 128), fill='#10131b')
-    d.rectangle((465, 313, 575, 369), fill='#382c31', outline='#1b1820', width=3)
-    d.rectangle((471, 316, 571, 363), fill='#4b3737')
-    d.rectangle((499, 322, 546, 350), fill='#2e272d')
-    d.line((478, 333, 508, 330), '#765653', width=2)
-    d.rectangle((38, 291, 171, 378), fill='#24222c', outline='#16151b', width=3)
-    d.rectangle((46, 295, 163, 373), fill='#373441')
-    d.rectangle((48, 296, 72, 371), fill='#554c56')
-    d.rectangle((75, 298, 162, 370), fill='#30303b')
-    d.rectangle((510, 28, 558, 88), fill='#131b2a', outline='#24222b', width=3)
-    for x in range(516, 555, 6):
-        d.line((x, 35 + x % 17, x - 4, 69 + x % 13), '#334254')
-    d.line((534, 30, 534, 86), '#2b2b39', width=2)
-    im.save(IMG / 'sala14.png', optimize=True)
 
 
 def figuras():
@@ -134,12 +76,13 @@ def figuras():
 
 
 if __name__ == '__main__':
-    sala()
-    quadro().save(IMG / 'painel14.png', optimize=True)
+    os.chdir(ROOT / 'atelie')
+    arte14.tudo14()
     figuras()
     dados = [
         'const F14 = ' + json.dumps([[{'p': list(POSES14), 'e': list(SP14)}, 'gente14']]) + ';',
         'const PAREDE14 = ' + json.dumps(PAINEL) + ';',
+        'MP.escrit14 = ' + json.dumps({'w': 560, 'h': 330, 's': [[0, 0, 560, 124]]}) + ';',
         'MP.sala14 = ' + json.dumps({'w': 700, 'h': 420, 's': PAREDES}) + ';',
     ]
     (ROOT / 'js' / 'dados_ep14.js').write_text('// Gerado por atelie/ep14.py.\n' +
