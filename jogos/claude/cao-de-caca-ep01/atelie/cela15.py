@@ -4,6 +4,7 @@ import json
 import random
 
 from PIL import Image, ImageDraw
+from ep15 import ladr
 
 EP = Path(__file__).resolve().parents[1] / 'temporada-2' / 'ep-02-quem-e-daniel'
 W, H = 520, 318
@@ -11,7 +12,8 @@ im = Image.new('RGB', (W, H), '#181822')
 d = ImageDraw.Draw(im)
 
 def caixa(x, y, w, h, cor):
-    d.rectangle((x, y, x + w - 1, y + h - 1), fill=cor)
+    if w > 0 and h > 0:
+        d.rectangle((x, y, x + w - 1, y + h - 1), fill=cor)
 
 def linha(pontos, cor, largura=1):
     d.line(pontos, fill=cor, width=largura)
@@ -23,23 +25,17 @@ def el(box, cor):
     d.ellipse(box, fill=cor)
 
 # Parede ao norte, piso de cimento e azulejo do banheiro.
-caixa(15, 12, 490, 286, '#343039')
-caixa(15, 18, 490, 85, '#424148')
+caixa(15, 12, 490, 286, '#343c3a')
+caixa(15, 18, 490, 85, '#454d4a')
 for y in range(23, 96, 12):
-    linha(((16, y), (502, y)), '#37363d')
+    linha(((16, y), (502, y)), '#39413f')
     for x in range(20 + y % 15, 495, 31):
-        linha(((x, y), (x, y + 11)), '#3a3940')
-caixa(15, 96, 490, 11, '#22212a')
-caixa(15, 102, 490, 3, '#55505a')
-for y in range(108, 309, 23):
-    for x in range(15, 505, 29):
-        b = 49 + (x * 3 + y * 7) % 9
-        caixa(x, y, min(28, 505 - x), 22,
-              (b + 1, b - 2, b + 3) if x < 340 else (b - 4, b + 6, b + 10))
+        linha(((x, y), (x, y + 11)), '#3e4643')
+caixa(15, 96, 490, 11, '#222822')
+caixa(15, 102, 490, 3, '#515954')
 rng = random.Random(153)
-for _ in range(325):
-    x, y = rng.randrange(16, 504), rng.randrange(109, 300)
-    caixa(x, y, rng.randrange(1, 5), 1, rng.choice(('#414047', '#303039', '#4c4850')))
+ladr(caixa, rng, 15, 108, 340, 301, '#515953', '#4b534e', 32)
+ladr(caixa, rng, 340, 108, 505, 301, '#546569', '#4d5d61', 24)
 
 # Cama, guarda-volumes e banco. As sombras deixam livre a leitura do chão.
 pol([(40,111),(118,111),(138,181),(133,204),(41,204)], '#26252d')
@@ -67,6 +63,8 @@ for x in range(93, 165, 10):
     caixa(x, 42, 3, 35, '#202630')
 caixa(15, 219, 8, 65, '#4f515d')
 caixa(18, 221, 2, 61, '#777581')
+with Image.open(EP / 'img' / 'prisao15.png') as prisao:
+    im.paste(prisao.crop((262, 1, 290, 21)), (25, 211))  # Placa da A3 no corredor.
 caixa(20, 294, 99, 4, '#63594c')
 caixa(20, 295, 99, 1, '#8a7e68')
 
