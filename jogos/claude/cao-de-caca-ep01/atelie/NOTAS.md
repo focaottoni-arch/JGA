@@ -153,6 +153,10 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - Epílogo: `TJ.nots`, `TJ.hora` e `TJ.arte` trocam letreiro, relógio e imagens da TV sem mexer na entrevista do EP 3.
 - Limites do autor: mortes só sugeridas; nada de poder; o detetive esconde a CCA, os números, as equipes, o projeto de eliminação e o interrogatório, e **ninguém explica por quê**; não dizer onde o 17 está; não adiantar a segunda temporada; não dizer se Brayan é o nome verdadeiro.
 - A frase do 190 é do autor e não muda: "Caso você veja este rapaz, não tente abordá-lo. Entre imediatamente em contato com a polícia pelo número 190."
+- **Palco (v2.4), `js/palco13.js`**: cutscene em plano lateral, com corpo inteiro, câmera e luz. `const P = palco('arm' | 'sag', { esc })` liga o cenário; `P.a(sprite, x, direção, pose)` põe um ator; `P.corta(x, y, zoom)` corta a câmera e `P.vai(x, y, zoom, velocidade)` desliza. `diz13(ator, 'fala')` legenda, `anda13(P, ator, x, velocidade)` anda, `olhos13(rosto)` faz a faixa dos olhos, `golpe13(cor, vultos)` faz o instante do corte, `marca13(pontos)` desenha o corte no uniforme (em `ator.depois`). Zoom 3 é aberto, 5 médio, 7 perto.
+- O autor não gostou das primeiras cutscenes dos EPs 12 e 13: rosto parado demais, fala demais, câmera sem graça. Regra que ficou: corpo inteiro atuando, fala curta, rosto grande só no pico da cena.
+- Pedidos do autor na v2.4: o corte do Brayan aparece no corpo; o fim do Samurai aparece (o 17 toma a espada dele e dá um corte só, em silhueta); o detetive derruba a porta do arquivo, encontra o 17 no saguão e o vê sair. O rosto com raiva é sóbrio, sem olheira vermelha nem dentes quadriculados.
+- Rever cenas: no máximo 8 fitas por página (`PAGF`, em `js/gravador.js`).
 - Inventado e provisório: as falas, a folha com o nome escrito dez vezes, a casa, a denúncia anônima, o Protocolo Equipe 7 e a frase do Samurai de que ouviu o nome no escuro.
 
 ## Para continuar o jogo

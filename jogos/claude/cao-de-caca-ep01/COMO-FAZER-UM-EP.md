@@ -50,12 +50,15 @@ O primeiro comando cria três capítulos simples: cutscene, luta e encerramento.
 ### Onde a história parou (fim do EP 13, fim da primeira temporada)
 
 - Brayan morreu, e o Samurai (#05-6) foi quem o atacou, por ordem direta da CCA. Antes de morrer, Brayan devolveu ao 17 o nome verdadeiro, escolhido pela mãe. **O autor ainda não disse qual é o nome** (marcador `NOME13`, em `js/ep13.js`).
-- O 17 lembrou da mãe, chorou pela primeira vez e sentiu raiva. Venceu o Samurai na delegacia; o fim dele só foi sugerido.
+- O 17 lembrou da mãe, chorou pela primeira vez e sentiu raiva. Venceu o Samurai na delegacia: tomou a espada dele e o matou com um corte só. A raiva não passou.
 - O 17 ligou para a CCA e disse que vai atrás dela. É a primeira missão que ele escolhe. O paradeiro dele é segredo.
+- O detetive Michael Aurora sobreviveu. Derrubou a porta do arquivo, encontrou o 17 no saguão, ofereceu proteção e perguntou o nome. O 17 respondeu "Deixe em branco." e saiu na chuva.
 - O detetive Michael Aurora foi à TV, chamou o caso de rixa pessoal e escondeu a CCA. O motivo não foi explicado, e só o autor pode dizer.
 - A cidade conhece o rosto do 17, mas não o nome.
 
 O que vem depois disso é decisão do autor. Se ele não disse, pergunte.
+
+Para cutscenes, use o palco de `js/palco13.js` (explicado em `atelie/NOTAS.md`, na parte do EP 13): corpo inteiro, câmera andando e fala curta. Rosto grande só no momento mais forte.
 
 ## 2. Planeje em capítulos
 
