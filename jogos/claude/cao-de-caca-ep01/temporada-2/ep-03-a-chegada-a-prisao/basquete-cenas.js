@@ -192,7 +192,99 @@ function* encontroNaQuadra16(amb, preso, eu) {
   eu.e = 'u16'; eu.an = 'parado:0';
 }
 
-// A cesta decisiva: aproxima, dribla, avança, salta, lembra do instrutor e crava.
+// ---- cenas decisivas ----
+// Rastro do 17 no ar: cópias azuladas que somem aos poucos e deixam a câmera lenta legível.
+function rastro16(p17) {
+  const l = []; let falta = 0;
+  const item = [0, (g, ox) => { for (const r of l) sprite16(g, 'q16', r.d, r.an, r.x - ox, r.y - r.z, { cor: '#8fb8d4', al: .34 * r.v }); }];
+  cena.mais.push(item);
+  return {
+    passo(dt, solta) { falta -= dt; for (const r of l) r.v -= dt * 1.5; while (l[0]?.v <= 0) l.shift(); if (solta && falta <= 0) { falta = .13; l.push({ x: p17.x, y: p17.y, z: p17.z, d: p17.d, an: p17.an, v: 1 }); } item[0] = p17.y - .6; },
+    fim() { cena.mais = cena.mais.filter(i => i !== item); },
+  };
+}
+// Faixa com o placar mudando.
+function faixaPlacar16(Q, antes, tempoDe) {
+  let bateu = 0;
+  return () => {
+    const t = tempoDe(), k = cl((t - .1) * 4, 0, 1), y = VH - 52, virou = t > .6;
+    cx.fillStyle = 'rgba(10,12,20,.84)'; cx.fillRect(0, y - 26, VW, 54); ret16(0, y - 28, VW * k, 3, '#c08a4c');
+    if (virou && !bateu) { bateu = 1; som('placar16'); }
+    txt('17', VW / 2 - 118, y, { t: 34, a: 'center', c: '#d7e6ea' }); txt(virou ? Q.placar.a : antes, VW / 2 - 54, y, { t: 56, a: 'center', c: '#fff4d2' });
+    txt('×', VW / 2, y, { t: 26, a: 'center', c: '#8c98a0' }); txt(Q.placar.b, VW / 2 + 54, y, { t: 56, a: 'center', c: '#fff4d2' }); txt('PRESIDIÁRIO', VW / 2 + 92, y, { t: 26, c: '#e0b48c' });
+  };
+}
+const FOLHAS_DECISIVA = ['treino-quadra16', 'instrutor-treino16', 'aro-treino16'];
+
+// Com cinco pontos, a jogada que decide vira duas cenas. Esta é a primeira: finta, giro, passa por baixo do aro e vira a bola no ar (5 para 6).
+function* bandejaDecisiva16(amb, P, Q) {
+  MODO = 'cut'; cena.frente = null; NOTA.t = 0; ROT.cinema16 = 1;
+  const { p17, preso } = P, X = 804;
+  Object.assign(p17, { x: X - 74, y: 836, z: 0, d: 2 });
+  Object.assign(preso, { x: X - 28, y: 832, z: 0, d: 3, an: 'guarda:0' });
+  corta(p17.x + 16, p17.y - 10, 1.3); brilho = .5; cam(p17.x + 16, p17.y - 12, 2, 1.8);
+  const R = rastro16(p17); let t = 0, alt = 9;
+  const vai = (dur, f, deixa = 0, lento = 1) => { t = 0; return { p(dt) { t += dt; animaInterior16(amb, dt * lento); P.anima(dt); f(cl(t / dur, 0, 1), dt); R.passo(dt, deixa); return t >= dur; }, fim() {} }; };
+  const bola = (acao, q, giro) => { P.com(p17, acao, q, giro); if (alt > 5.6 && P.bola.z <= 5.6) som('quica16'); alt = P.bola.z; };
+  const n = a => SPRITES16.q16[a][1] - .01;
+  // provoca, com a bola baixa
+  yield vai(1, k => { bola('drible', (t * 11) % 8, t * 6); preso.an = quadroAcao16('preso16', 'guarda', t, 6); });
+  som('tenis16');
+  yield vai(.56, k => { bola('pernas', k * n('pernas'), t * 6); p17.x = X - 74 - 5 * suave16(k); preso.an = 'desloca:' + Math.floor(t * 9) % 6; preso.x = X - 28 - 9 * k; });
+  som('tenis16', 1.15);
+  const xa = p17.x;
+  yield vai(.42, k => { bola('crossover', k * n('crossover'), t * 6); p17.x = xa + 7 * k; p17.y = 836 + 5 * k; preso.y = 832 + 8 * k; preso.x = X - 37 - 6 * k; preso.an = 'desloca:' + Math.floor(t * 11) % 6; });
+  // ele dá o bote e o 17 gira por trás
+  const xb = p17.x, yb = p17.y, pb = [preso.x, preso.y];
+  som('tapa16', .7);
+  yield vai(.62, k => {
+    const q = suave16(k); bola('giro', k * n('giro'), t * 8);
+    p17.x = xb + 48 * q; p17.y = yb - 48 * q - 9 * Math.sin(k * Math.PI);
+    preso.an = 'roubo:' + Math.min(6, Math.floor(k * 7)); preso.x = pb[0] - 14 * q; preso.y = pb[1] + 5 * q;
+    cam(p17.x, p17.y - 14, 2, 4);
+  }, 1);
+  poeira(preso.x, preso.y, 6); p17.d = 1;
+  const xc = p17.x, yc = p17.y;
+  yield vai(.5, k => { bola('corrida', (t * 15) % 8, t * 8); p17.x = xc + (X - 34 - xc) * k; p17.y = yc + (752 - yc) * k; preso.an = 'derrota:' + Math.min(6, Math.floor(k * 7)); cam(p17.x + 10, p17.y - 22, 2, 5); });
+  // salta de um lado do aro e sai do outro, em câmera lenta
+  som('salto16'); som('memoria16', .8); poeira(p17.x, p17.y, 7);
+  const voa = k => { p17.x = X - 34 + 74 * k; p17.y = 752 - 20 * Math.sin(k * Math.PI * .5); p17.z = 27 * Math.sin(Math.min(1, k * 1.12) * Math.PI * .62) / Math.sin(Math.PI * .5); };
+  p17.d = 2;
+  cam(X + 2, 706, 2.25, 2.2);
+  yield vai(1.25, k => { voa(k * .56); P.com(p17, 'bandeja', 1 + Math.min(3.4, k * 4.2), k * 4); }, 1, .35);
+  brilho = .22; som('arremesso16', .8);
+  // vira o corpo no ar e troca a bola de lado
+  yield vai(.8, k => { voa(.56 + k * .26); p17.d = k < .4 ? 1 : 3; P.com(p17, 'bandeja', k < .4 ? 3 : 3 + (k - .4) / .6 * 1.8, 4 + k * 5); }, 1, .35);
+  const b0 = { x: P.bola.x, y: P.bola.y, z: P.bola.z }; let bateu = 0, caiu = 0;
+  som('arremesso16');
+  yield vai(1.3, k => {
+    voa(.82 + .18 * Math.min(1, t / .5)); p17.z = Math.max(0, p17.z - 120 * Math.max(0, t - .3) ** 2);
+    p17.an = 'bandeja:' + Math.min(7, 5 + Math.floor(t * 5));
+    if (p17.z <= 0 && !caiu) { caiu = 1; som('passoNoAlto16', 1.2); poeira(p17.x, p17.y, 5); }
+    const v = cl(t / .42, 0, 1), c = cl((t - .42) / .26, 0, 1), q = Math.max(0, t - .68), B = [X + 10, 713, 82];   // mão, tabela, aro
+    if (v < 1) Object.assign(P.bola, { x: b0.x + (B[0] - b0.x) * v, y: b0.y + (B[1] - b0.y) * v, z: b0.z + (B[2] - b0.z) * v + 9 * Math.sin(v * Math.PI), giro: t * 14 });
+    else if (c < 1) Object.assign(P.bola, { x: B[0] + (X - B[0]) * c, y: B[1] + (720 - B[1]) * c, z: B[2] + (63 - B[2]) * c + 3 * Math.sin(c * Math.PI), giro: t * 14 });
+    else {   // cai pela rede, quica e vem para a mão dele
+      const h = 63 - 70 * q - 330 * q * q, qc = cl((q - .33) / .27, 0, 1);
+      Object.assign(P.bola, { x: X + (p17.x - X) * qc, y: 720 + (p17.y + 1 - 720) * qc, z: qc > 0 ? 4.6 + 18 * Math.sin(qc * Math.PI * .56) : Math.max(4.6, h), giro: t * 9 });
+      if (qc > 0 && bateu < 3) { bateu = 3; som('quica16'); }
+    }
+    P.item[0] = c < 1 ? 745 : P.bola.z > 34 ? 712 : 746; P.sombra[0] = 700;
+    if (v >= 1 && !bateu) { bateu = 1; som('tabela16'); }
+    if (c >= 1 && bateu < 2) { bateu = 2; som('rede16'); P.balanca(0); brilho = .16; }
+  }, 0, .6);
+  Q.placar.a = 6; Q.bola.vale = 1;
+  Object.assign(preso, { x: X - 34, y: 786, d: 1 });
+  cam(X + 6, 752, 1.6, 2.6);
+  R.fim();
+  yield { ini() { t = 0; cena.frente = faixaPlacar16(Q, 5, () => t); }, p(dt) {
+    t += dt; animaInterior16(amb, dt); P.anima(dt); p17.d = 0; p17.an = 'segura:' + Math.floor(t * 5) % 6; if (t > .12) P.com(p17, 'segura', (t * 5) % 6, 0);
+    preso.an = 'cabeca:' + Math.min(6, Math.floor(t * 8)); return t > 1.9;
+  }, fim() { cena.frente = null; } };
+  cena.frente = null; brilho = .7;
+}
+
+// A cesta decisiva: aproxima, dribla, avança, salta e crava. No ar, as duas enterradas se alternam em câmera lenta: a do instrutor e a do 17.
 function* enterradaFinal16(amb, P, Q) {
   MODO = 'cut';
   cena.frente = null;
@@ -231,27 +323,43 @@ function* enterradaFinal16(amb, P, Q) {
   const x2 = p17.x, y2 = p17.y;
   som('salto16');
   poeira(p17.x, p17.y, 6);
-  const salto = (a, b, dur) => vai(() => {
+  const R = rastro16(p17);
+  const salto = (a, b, dur, zoom) => vai((q, dt) => {
     const k = a + (b - a) * cl(t / dur, 0, 1);
     p17.x = x2 + (804 - x2) * k; p17.y = y2 + (727 - y2) * k; p17.z = 24 * Math.sin(k * Math.PI / 2);
     P.com(p17, 'enterrada', Math.min(4.9, k * 5), k * 4);
-    preso.an = 'guarda:' + Math.floor(t * 4) % 6;
-    cam(804, 706, 1.95, 4);
+    preso.an = 'guarda:' + Math.floor(t * 2) % 6;
+    R.passo(dt, 1);
+    cam(804, 706, zoom, 2);
     return t >= dur;
   });
-  yield salto(0, .55, .62);
-  // no ar, a mesma enterrada do instrutor
-  brilho = .9;
-  som('memoria16');
-  yield sonha16(1.05, (q, k) => { pintaInstrutor16(.5 + k * .27, q + 1); lembranca16(q, cl(q * 5, 0, 1)); });
-  brilho = .9;
-  cena.tela = null;
-  yield salto(.55, 1, .42);
+  // A mesma jogada na lembrança. Aproxima do aro enquanto o instrutor sobe.
+  const instrutor = (a, b, dur, z0, z1, aoBater) => {
+    let foi = 0;
+    return sonha16(dur, (q, k) => {
+      const m = a + (b - a) * k, z = z0 + (z1 - z0) * suave16(k), px = (VW - 960) / 2 - 80 + 770, py = VH - 200;
+      if (aoBater && m >= .74 && !foi) { foi = 1; aoBater(); }
+      cx.save(); cx.translate(VW / 2 + (px - VW / 2) * (2 - z), VH / 2 + (py - VH / 2) * (2 - z)); cx.scale(z, z); cx.translate(-px, -py);
+      pintaInstrutor16(m, q + 1); cx.restore(); lembranca16(q, cl(q * 6, 0, 1));
+    });
+  };
+  const volta = () => { brilho = .7; cena.tela = null; };
+  yield salto(0, .34, .85, 2);
+  brilho = .8; som('memoria16');
+  yield instrutor(.4, .62, 1.6, 1.12, 1.3);
+  volta(); som('salto16', .6);
+  yield salto(.34, .74, 1.15, 2.15);
+  brilho = .7;
+  yield instrutor(.62, .9, 1.9, 1.3, 1.46, () => { som('enterrada16', .8); });
+  volta();
+  yield salto(.74, 1, .85, 2.3);
+  R.fim();
   // crava
   som('enterrada16');
-  treme(7, .45);
-  brilho = .35;
+  treme(8, .5);
+  brilho = .45;
   P.balanca(1);
+  const antes = Q.placar.a;
   if (!Q.placar.fechou) { Q.placar.fechou = 1; Q.placar.a = Math.max(QUADRA16.alvo, Q.placar.a + (Q.bola.vale || 1)); }
   const ys = 722;
   let quicou = 0;
@@ -262,29 +370,22 @@ function* enterradaFinal16(amb, P, Q) {
     P.item[0] = h > 34 && q < 0 ? 712 : 736;
     P.sombra[0] = 700;
   };
-  yield vai(() => {
-    const k = cl(t / .95, 0, 1);
-    p17.an = 'enterrada:' + (5 + Math.min(2, Math.floor(t * 4)));
-    p17.z = 21;
-    solta(t);
+  yield vai(() => {   // pendurado no aro, devagar
+    p17.an = 'enterrada:' + (5 + Math.min(2, Math.floor(t * 2.4)));
+    p17.z = 21 + Math.sin(t * 5) * .8;
+    solta(t * .62);
     preso.an = 'guarda:0';
-    return k >= 1;
+    cam(804, 712, 2.05, 1.4);
+    return t >= 1.55;
   });
-  yield vai(() => { solta(t + .95); p17.z = Math.max(0, 21 - 420 * t * t); p17.an = p17.z > 0 ? 'enterrada:7' : 'enterrada:8'; if (p17.z <= 0 && !p17.caiu) { p17.caiu = 1; som('passoNoAlto16', 1.3); poeira(p17.x, p17.y, 6); } return t > .62; });
+  yield vai(() => { solta(t + .96); p17.z = Math.max(0, 21 - 420 * t * t); p17.an = p17.z > 0 ? 'enterrada:7' : 'enterrada:8'; if (p17.z <= 0 && !p17.caiu) { p17.caiu = 1; som('passoNoAlto16', 1.3); poeira(p17.x, p17.y, 6); } return t > .62; });
   // o placar confirma
   Object.assign(preso, { x: 842, y: 768 });
   cam(818, 748, 1.5, 2.4);
-  let bateu = 0;
-  yield { p(dt) {
-    t += dt; animaInterior16(amb, dt); P.anima(dt); solta(t + 1.57); p17.d = 0; p17.an = quadroAcao16('q16', 'comemora', t, 7);
-    preso.an = 'cabeca:' + Math.min(6, Math.floor((t - .6) * 9)); preso.d = 1; return t > 2.7; },
-    ini() { t = 0; cena.frente = () => {
-      const k = cl((t - .1) * 4, 0, 1), y = VH - 52;
-      cx.fillStyle = 'rgba(10,12,20,.84)'; cx.fillRect(0, y - 26, VW, 54); ret16(0, y - 28, VW * k, 3, '#c08a4c');
-      const virou = t > .7; if (virou && !bateu) { bateu = 1; som('placar16'); }
-      txt('17', VW / 2 - 118, y, { t: 34, a: 'center', c: '#d7e6ea' }); txt(virou ? Q.placar.a : Q.placar.a - (Q.bola.vale || 1), VW / 2 - 54, y, { t: 56, a: 'center', c: '#fff4d2' });
-      txt('×', VW / 2, y, { t: 26, a: 'center', c: '#8c98a0' }); txt(Q.placar.b, VW / 2 + 54, y, { t: 56, a: 'center', c: '#fff4d2' }); txt('PRESIDIÁRIO', VW / 2 + 92, y, { t: 26, c: '#e0b48c' });
-    }; }, fim() { cena.frente = null; } };
+  yield { ini() { t = 0; cena.frente = faixaPlacar16(Q, antes, () => t); }, p(dt) {
+    t += dt; animaInterior16(amb, dt); P.anima(dt); solta(t + 1.58); p17.d = 0; p17.an = quadroAcao16('q16', 'comemora', t, 7);
+    preso.an = 'cabeca:' + Math.min(6, Math.floor((t - .6) * 9)); preso.d = 1; return t > 2.7;
+  }, fim() { cena.frente = null; } };
   cena.frente = null;
   ROT.cinema16 = 0;
 }
@@ -330,7 +431,11 @@ function* quadraDaPrisao16(amb, busca, preso) {
     MODO = 'cut';
     const { P: palco, Q } = jogo, { p17, preso: pr } = palco;
     pr.e = 'preso16';
-    if (r === 'final') yield* enterradaFinal16(amb, palco, Q);
+    if (r === 'final') {
+      FOLHAS_DECISIVA.forEach(abreImg);
+      if (Q.placar.a < QUADRA16.alvo - 1) yield* bandejaDecisiva16(amb, palco, Q);
+      yield* enterradaFinal16(amb, palco, Q);
+    }
     cena.frente = null;
     ALTURA_MUNDO = 0;
     medir();

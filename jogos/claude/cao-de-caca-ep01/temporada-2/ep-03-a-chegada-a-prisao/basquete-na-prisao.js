@@ -203,6 +203,7 @@ function partida16(amb, quadra) {
     // A câmera fica parada na quadra e só acompanha de leve, para nada importante sair da tela.
     cam(QUADRA16.cx + (P.bola.x - QUADRA16.cx) * .22, 767, 1, 3);
     amb.foco = { x: QUADRA16.cx, y: 800 };
+    if (Q.placar.a >= QUADRA16.alvo - 2 && !tarefa.pediu) { tarefa.pediu = 1; FOLHAS_DECISIVA.forEach(abreImg); }   // as cenas decisivas já ficam prontas
     if (Q.fase === 'final') { tarefa.r = 'final'; guarda(); return 1; }
     if (Q.fase === 'fim') { tarefa.r = Q.placar.a > Q.placar.b ? 'a' : 'b'; return 1; }
   });

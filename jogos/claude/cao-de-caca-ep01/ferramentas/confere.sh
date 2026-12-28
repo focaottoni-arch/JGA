@@ -3,3 +3,4 @@
 set -euo pipefail; cd "$(dirname "$0")/.."; t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 grep -o 'src="[^"]*\.js"' index.html | cut -d'"' -f2 | while read -r f; do cat "$f"; echo; done > "$t/tudo.js"
 node --check "$t/tudo.js" && echo OK
+python3 ferramentas/recorta.py confere

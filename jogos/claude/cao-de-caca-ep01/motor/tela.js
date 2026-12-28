@@ -117,7 +117,7 @@ function painel(dt) {
 const CAPS = () => EP().caps; let ABA = 0;
 function pintaMenu(dt) {
   if (!cena.menu) { limpa(); cena.menu = 1; cena.bg = 'cidade'; cena.w = 1e6; cena.cam.x = cena.cam.ax = 4000; Som.musica('tensao'); } cena.cam.ax += dt * 14; cena.cam.x = cena.cam.ax; pintaMundo(dt); copia(); const e = 1.9; if (EP().temporada) fundoT2(dt); else { chove(cx, VW, VH, dt * .7, 1.5, 70); mostraGrande(VW - 150, VH + 26, e); } const g = cx.createLinearGradient(0, 0, VW * .7, 0); g.addColorStop(0, 'rgba(8,6,12,.82)'); g.addColorStop(1, 'rgba(8,6,12,0)'); cx.fillStyle = g; cx.fillRect(0, 0, VW, VH); const x = Math.max(24, VW * .06); cx.fillStyle = '#c02c44'; cx.fillRect(x, 34, 6, 70); txt('CÃO DE CAÇA', x + 18, 60, { t: 60 }); txt((EP().temporada ? 'TEMPORADA ' + EP().temporada + '  ·  EP ' + doisN(EP().episodio) : 'EP ' + doisN(EP().n)) + '  ·  ' + EP().titulo + (epFeito(EP().n) ? '  ·  CONCLUÍDO' : EP().dev && S.pos >= CAPS().length ? '  ·  EM DESENVOLVIMENTO' : ''), x + 20, 96, { t: 22, c: '#f05068' });
-  if (PAUSA) return; const novo = () => { if ((S.max > 0 || S.ep) && !cena.certeza) { cena.certeza = 1; return; } if (S.ep) trocaEp(0); S.pos = 0; for (const k in S.eps) S.eps[k].pos = 0; S.est = { quedas: 0, golpes: 0, perf: 0, t: 0 }; salva(); comeca(0); }; txt('v3.5.1' + (MEM.refeitas ? ' · imagens refeitas: ' + MEM.refeitas : ''), VW - 12, VH - 12, { t: 15, a: 'right', c: '#8c8498' }); let y = 124;
+  if (PAUSA) return; const novo = () => { if ((S.max > 0 || S.ep) && !cena.certeza) { cena.certeza = 1; return; } if (S.ep) trocaEp(0); S.pos = 0; for (const k in S.eps) S.eps[k].pos = 0; S.est = { quedas: 0, golpes: 0, perf: 0, t: 0 }; salva(); comeca(0); }; txt('v3.5.2' + (MEM.refeitas ? ' · imagens refeitas: ' + MEM.refeitas : '') + (DIARIO.antes ? ' · fechou em: ' + DIARIO.antes : ''), VW - 12, VH - 12, { t: 15, w: VW - 24, a: 'right', c: '#8c8498' }); let y = 124;
   const t2 = EPISODIOS.findIndex(ep => ep.temporada === 2);
   const novoEp = epNovo();
   const chamada = novoEp && novoEp !== t2 && !(S.pos >= CAPS().length && novoEp === S.ep + 1);
@@ -166,7 +166,7 @@ const copia = () => { cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingEnable
 let antes = 0, pronto = 0, ESPIMG = 0, resto = 0;
 const ERRO = { n: 0, vez: 0 };
 function quadro(t) {  // se uma cena der erro, o jogo não trava: insiste um pouco, recomeça a cena e, se não resolver, volta para o menu
-  requestAnimationFrame(quadro); MEM.agora = t / 1000; try { quadro0(t); confereImg(); ERRO.n = 0; } catch (e) { if (!ERRO.n) setTimeout(() => { throw e; }); if (++ERRO.n > 45) { ERRO.n = 0; medir(); if (REVER) fimFita(); else if (++ERRO.vez > 2 || MODO === 'menu') { ERRO.vez = 0; paraMenu(); } else comeca(S.pos); } }
+  requestAnimationFrame(quadro); MEM.agora = t / 1000; try { quadro0(t); confereImg(); anotaDiario(MODO === 'menu' || document.hidden ? '' : (ROT?.k || '') + ' ' + MODO); ERRO.n = 0; } catch (e) { if (!ERRO.n) setTimeout(() => { throw e; }); if (++ERRO.n > 45) { ERRO.n = 0; medir(); if (REVER) fimFita(); else if (++ERRO.vez > 2 || MODO === 'menu') { ERRO.vez = 0; paraMenu(); } else comeca(S.pos); } }
 }
 function quadro0(t) {
 
@@ -192,6 +192,6 @@ function quadro0(t) {
   } if (brilho > 0) { cx.globalAlpha = Math.min(1, brilho); cx.fillStyle = '#fff'; cx.fillRect(0, 0, VW, VH); cx.globalAlpha = 1; brilho -= dt * 2.6; }
   Entrada.pinta(dt0);
 }
-function pausaAuto() { salva(); soltaImg(1); PUB6 = null; if (REVER) REVER.para = 1; if ((missao16EmCurso() || ['luta', 'anda', 'caca', 'ilha', 'direcao14', 'escalada16', 'basquete16', 'pista16'].includes(MODO)) && !PAUSA) PAUSA = 'pausa'; DEDOS.clear(); STK = null; C.dx = C.dy = 0; Voz.cala(); Som.volumes(); return true; }
+function pausaAuto() { salva(); DIARIO.t = 0; anotaDiario(''); soltaImg(1); PUB6 = null; if (REVER) REVER.para = 1; if ((missao16EmCurso() || ['luta', 'anda', 'caca', 'ilha', 'direcao14', 'escalada16', 'basquete16', 'pista16'].includes(MODO)) && !PAUSA) PAUSA = 'pausa'; DEDOS.clear(); STK = null; C.dx = C.dy = 0; Voz.cala(); Som.volumes(); return true; }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausaAuto(); });
 function voltarAndroid() { if (REVER) { fimFita(); return true; } if (PAUSA) { PAUSA = PAUSA === 'pausa' || MODO === 'menu' ? null : 'pausa'; return true; } if (MODO === 'menu') return false; PAUSA = 'pausa'; if (missao16EmCurso()) salva(); return true; }

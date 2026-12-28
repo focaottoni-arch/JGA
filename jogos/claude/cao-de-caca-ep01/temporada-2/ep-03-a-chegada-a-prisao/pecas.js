@@ -3,24 +3,30 @@ NOMES.l16 = '17';
 NOMES.n16 = 'GUARDA';
 TIPO.n16 = { hp: 102, v: 59, d: 10, pre: .58, al: 44, soco: 1, naoLetal: 1 };
 
+// As folhas guardam só a parte cheia de cada célula de 84 x 80 (recortes.js). Desenha um pedaço da célula, em medidas da célula.
+function celula16(g, arquivo, coluna, linha, sx, sy, sw, sh, dx, dy, dw, dh) {
+  const [rx, ry, rw, rh] = RECORTE16[arquivo] || [0, 0, 84, 80];
+  const x0 = Math.max(sx, rx), y0 = Math.max(sy, ry), x1 = Math.min(sx + sw, rx + rw), y1 = Math.min(sy + sh, ry + rh);
+  if (x1 <= x0 || y1 <= y0) return;
+  const kx = dw / sw, ky = dh / sh;
+  g.drawImage(IMG[arquivo], coluna * rw + x0 - rx, linha * rh + y0 - ry, x1 - x0, y1 - y0, dx + (x0 - sx) * kx, dy + (y0 - sy) * ky, (x1 - x0) * kx, (y1 - y0) * ky);
+}
+
 function sprite16(g, nome, direcao, pose, x, y,
     { zoom = 1, espelho = false, cor: corSprite, k = 1, al = 1 } = {}) {
   const acoes = SPRITES16[nome];
   const [acao, coluna = 0] = pose.split(':');
   const [arquivo, total, linha = 0] = acoes[acao] || acoes.parado;
-  let sx = 84 * cl(+coluna || 0, 0, total - 1), sy = 80 * (linha + direcao);
-  let im = IMG[arquivo];
+  const c = cl(+coluna || 0, 0, total - 1);
   if (corSprite) {
     tq.globalCompositeOperation = 'source-over';
     tq.globalAlpha = 1;
     tq.clearRect(0, 0, 84, 80);
-    tq.drawImage(im, sx, sy, 84, 80, 0, 0, 84, 80);
+    celula16(tq, arquivo, c, linha + direcao, 0, 0, 84, 80, 0, 0, 84, 80);
     tq.globalCompositeOperation = 'source-atop';
     tq.globalAlpha = k;
     tq.fillStyle = corSprite;
     tq.fillRect(0, 0, 84, 80);
-    im = tb;
-    sx = sy = 0;
   }
   g.save();
   if (espelho) {
@@ -30,8 +36,9 @@ function sprite16(g, nome, direcao, pose, x, y,
   }
   g.imageSmoothingEnabled = false;
   g.globalAlpha *= al;
-  g.drawImage(im, sx, sy, 84, 80,
-    Math.round(x - 42 * zoom), Math.round(y - 70 * zoom), 84 * zoom, 80 * zoom);
+  const px = Math.round(x - 42 * zoom), py = Math.round(y - 70 * zoom);
+  if (corSprite) g.drawImage(tb, 0, 0, 84, 80, px, py, 84 * zoom, 80 * zoom);
+  else celula16(g, arquivo, c, linha + direcao, 0, 0, 84, 80, px, py, 84 * zoom, 80 * zoom);
   g.restore();
 }
 
@@ -39,7 +46,7 @@ function retrato16(e, pose, x, y, t) {
   caixa(x, y, t, t, '#3d4857');
   const acoes = SPRITES16[e];
   const [arquivo, , linha = 0] = (pose === 'hu' && acoes.reacao) || acoes.parado;
-  cx.drawImage(IMG[arquivo], 27, 24 + linha * 80, 30, 28, x + 4, y + 4, t - 8, t - 8);
+  celula16(cx, arquivo, 0, linha, 27, 24, 30, 28, x + 4, y + 4, t - 8, t - 8);
 }
 
 const quadroAcao16 = (nome, acao, t, fps = 8) => acao + ':' +

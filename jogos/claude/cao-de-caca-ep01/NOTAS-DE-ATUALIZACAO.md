@@ -4,6 +4,14 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.5.2 · Fim do basquete em duas cenas e menos memória
+
+- **Com 5 pontos**, a cesta de 2 que decide vira duas cenas: a bandeja, em que o 17 passa pelo presidiário, troca a bola de lado no ar e usa a tabela (5 para 6), e depois a enterrada (6 para 7).
+- **Com 6 pontos**, vai direto para a enterrada.
+- **Enterrada em câmera lenta e mais longa:** a do instrutor e a do 17 se alternam no ar, quadro a quadro na mesma jogada.
+- **Menos memória:** as folhas de bonecos do EP 03 tinham muito espaço vazio e foram cortadas, de 117 MB para menos da metade. Na quadra, o total aberto caiu de 85 para 62 MB. As imagens também abrem uma de cada vez.
+- **Registro de queda:** se o jogo fechar sozinho, o menu mostra ao lado da versão em que cena foi.
+
 ## v3.5.1 · Boneco invisível e escalada mais rápida
 
 - **Boneco que sumia em alguns movimentos**, na escalada e no basquete. No celular, uma folha de desenho podia abrir em branco e ficar assim até o fim. Agora toda folha é conferida ao abrir e durante o jogo, e a que falhar é refeita na hora. Vale para todos os episódios. Se alguma foi refeita, o número aparece ao lado da versão, no menu.

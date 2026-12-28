@@ -6,6 +6,7 @@
 |---|---|
 | `cap-01-chegada-noturna.js` | O 17 avista a prisão em alto-mar, para o barco, mergulha e atravessa o oceano em cutscene. |
 | `cap-02-a-escalada.js` | O jogador alterna A e B no pulso para subir a muralha. Os mesmos botões funcionam no teclado. |
+| `recortes.js` | Gerado por `ferramentas/recorta.py`: a parte de cada célula que as folhas guardam. |
 | `ritmo-da-escalada.js` | Calcula janelas de acerto, pausas, penalidades e retomada por trecho. |
 | `cap-03-o-guarda.js` | Confronto individual, corpo a corpo, no terraço. Uma derrota permite recomeçar neste ponto. |
 | `acerto-do-relogio.js` | O guarda permanece vivo. O relógio parte de 01:30:00 quando o 17 o ativa. |

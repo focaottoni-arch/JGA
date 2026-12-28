@@ -189,6 +189,12 @@ As escolhas da conversa com o Ivo, os textos das pistas, as fichas do arquivo, a
 
 O autor mandou vídeos em que o 17 ficava invisível em movimentos inteiros (`17-bracos16`, `17-pernas16`, `17-escalando16` e `17-basquete-ataque16`). Os arquivos estão certos e o defeito não apareceu no computador. A causa provável é a abertura da imagem falhar no aparelho, já que o jogo guardava a folha vazia sem conferir. `motor/base.js` agora abre pela memória comum, confere (`visivel`), repete a conferência durante o jogo (`confereImg`) e refaz a folha que falhar. Teste: `ferramentas/teste-imagens.js`. **Falta o autor confirmar no celular dele.** O número de folhas refeitas aparece ao lado da versão, no menu.
 
+### v3.5.2: jogo fechando no celular e fim do basquete
+
+- O autor contou que o jogo fechou. O caso não se repetiu no computador, com 5 nem com 6 pontos, então a causa mais provável é falta de memória no aparelho. **Não está confirmada.** `localStorage['cao-diario']` guarda a cena, a memória e o último erro, e aparece no menu na abertura seguinte.
+- `ferramentas/recorta.py` corta as folhas de 84 x 80 e gera `recortes.js`. Rode depois do ateliê. Para um arquivo do ateliê que leia folhas prontas (`basquete16.py`), rode antes `recorta.py volta`. Todo desenho passa por `celula16()`; não use `IMG` dessas folhas direto.
+- Pedido do autor: com 5 pontos, `bandejaDecisiva16` e depois `enterradaFinal16`; com 6, só a enterrada, com o instrutor e o 17 em câmera lenta.
+
 ### O que falta
 
 1. **Decisões do autor, pergunte antes de escrever:** o que acontece depois do encontro com o Edgar, como os dois saem da prisão e o que ocorre quando o relógio chega a 00:00:00. Hoje o jogo só continua.
