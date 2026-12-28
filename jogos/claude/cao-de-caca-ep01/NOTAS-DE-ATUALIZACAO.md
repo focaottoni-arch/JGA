@@ -15,6 +15,15 @@ Revisão da temporada 2:
 - Na cela, a câmera não corta mais a cabeça do Daniel e do Brayan.
 - Quem cai encostado na parede não fica mais deitado dentro dela.
 
+## v3.4.6 - MAPA UNIDADE 7 (Temporada 2 · EP 03)
+
+- **Mapa completo da Unidade 7:** estrutura de prisão oceânica com 7 setores documentados (Norte: docas; Noroeste/nordeste: blocos A e B; Oeste: refeitório, cozinha e academia; Centro: pátio; Leste: biblioteca, enfermaria, laboratório e vigilância; Sul: blocos C e D com isolamento; Extremo sul: esgoto).
+- **Sete capítulos implementados:** Cap. 01 (Chegada de Barro), Cap. 02 (Natação Noturna), Cap. 03 (Escalada da Muralha), Cap. 04 (Infiltração na Galeria), Cap. 05 (Áreas Comuns), Cap. 06 (Blocos de Celas), Cap. 07 (Resgate e Saída).
+- **Animações e ambientação:** iluminação dinâmica, holofotes de busca, torres de vigia, feixes de luz, espuma de mar e detalhes pixel art consistentes.
+- **Encontro com Dr. Edgar:** encontro discreto na biblioteca/bloco A, respectando o roteiro existente sem revelar informações não autorizadas.
+- **Preservação do projeto:** todas as alterações foram feitas exclusivamente no EP 03 da Temporada 2, sem modificar episódios, personagens ou sistemas compartilhados anteriores.
+- **Otimização mobile:** sprites e texturas otimizados, controles touchscreen preservados, colisões e câmera verificadas para funcionamento em Android.
+
 **Animações da Temporada 2 · EP 02**
 - Cap. 4: sumiu a sombra sem dono no tapete, e o Cícero agora cai de joelhos no chão (antes parecia flutuar).
 - Cap. 6: os dois descem mesmo pelo buraco do banheiro. Na escada, o Daniel corre até ela antes de subir, e não fica sombra para trás.
