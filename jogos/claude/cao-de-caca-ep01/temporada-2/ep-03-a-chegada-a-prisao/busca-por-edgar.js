@@ -5,10 +5,10 @@ const OBJETIVO_INTERIOR16 = {
 
 function progressoEdgar16() {
   const dados = S.eps[16];
-  const busca = dados.busca ||= { local: 'galeria', x: 690, y: 496, d: 1, v: 2, pistas: {}, achou: false };
-  if (busca.v !== 2) {  // save de quando cada setor era um mapa separado: volta para a porta do mesmo setor
+  const busca = dados.busca ||= { local: 'patio', x: 690, y: 496, d: 1, v: 3, pistas: {}, achou: false };
+  if (busca.v !== 3) {  // Retoma no mesmo setor quando a planta mudou.
     const [x, y, d] = CHEGADA16[busca.local] || CHEGADA16.galeria;
-    Object.assign(busca, { x, y, d, v: 2 });
+    Object.assign(busca, { x, y, d, v: 3 });
   }
   return busca;
 }
@@ -31,7 +31,7 @@ function acoesInterior16(amb, busca) {
     }
   }
   if (amb.chave === 'biblioteca') acoes.push({
-    x:574, y:162, tipo:'livro', s:'LER', titulo:'Estante de devoluções', alcance:32,
+    x:888, y:162, tipo:'livro', s:'LER', titulo:'Estante de devoluções', alcance:32,
     texto:'Um atlas de marés, três revistas e um bilhete: “deixei o caderno verde na mesa do fundo”.',
     pista:'caderno',
   });

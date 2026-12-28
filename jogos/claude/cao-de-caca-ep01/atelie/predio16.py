@@ -17,14 +17,15 @@ from objetos16 import O, vapor
 EP = Path(__file__).resolve().parents[1] / 'temporada-2/ep-03-a-chegada-a-prisao'
 W, H, T, FH, VAO = 1236, 860, 14, 64, 40
 SALAS = {
-    'celas': ('Bloco de celas', (14, 92, 434, 262)), 'biblioteca': ('Biblioteca', (448, 92, 768, 262)), 'administracao': ('Administração', (782, 92, 1082, 262)),
-    'refeitorio': ('Refeitório', (14, 340, 354, 530)), 'galeria': ('Galeria central', (368, 340, 848, 530)), 'patio': ('Pátio', (862, 340, 1222, 640)),
+    'celas': ('Bloco de celas', (14, 92, 434, 262)), 'administracao': ('Administração', (448, 92, 748, 262)), 'biblioteca': ('Biblioteca', (762, 92, 1082, 262)),
+    'refeitorio': ('Refeitório', (14, 340, 354, 530)), 'galeria': ('Galeria central', (368, 340, 848, 530)), 'terraco': ('Terraço leste', (862, 340, 1222, 640)),
+    'patio': ('Pátio central', (472, 361, 740, 522)),
     'academia': ('Academia', (110, 608, 470, 758)), 'entrada': ('Passarela do mar', (484, 608, 848, 738)),
 }
 # portas: sala de cima ou da esquerda, a outra, centro x ou começo do y, estilo da folha
-PORTAS = [('celas', 'galeria', 402, 'grade'), ('biblioteca', 'galeria', 608, 'madeira'), ('administracao', 'galeria', 815, 'aco'), ('galeria', 'academia', 430, 'verde'), ('galeria', 'entrada', 690, 'estanque'),
-          ('refeitorio', 'galeria', 432, 'vaivem'), ('galeria', 'patio', 432, 'vaivem2')]
-PLACAS = {'celas': 'CELAS', 'biblioteca': 'BIBLIOTECA', 'administracao': 'ADMINISTRAÇÃO', 'refeitorio': 'REFEITÓRIO', 'patio': 'PÁTIO', 'academia': 'ACADEMIA', 'entrada': 'PASSARELA', 'galeria': 'GALERIA'}
+PORTAS = [('celas', 'galeria', 402, 'grade'), ('administracao', 'galeria', 608, 'aco'), ('biblioteca', 'galeria', 816, 'madeira'), ('galeria', 'academia', 430, 'verde'), ('galeria', 'entrada', 690, 'estanque'),
+          ('refeitorio', 'galeria', 432, 'vaivem'), ('galeria', 'terraco', 432, 'vaivem2')]
+PLACAS = {'celas': 'CELAS', 'biblioteca': 'BIBLIOTECA', 'administracao': 'ADMINISTRAÇÃO', 'refeitorio': 'REFEITÓRIO', 'terraco': 'TERRAÇO', 'patio': 'PÁTIO', 'academia': 'ACADEMIA', 'entrada': 'PASSARELA', 'galeria': 'GALERIA'}
 rng = Random(1604)
 t = Tela(W, H, '#1a2238')
 luz = np.zeros((H, W, 3), np.float32) + np.array([.62, .7, .95], np.float32)
@@ -151,7 +152,7 @@ def monta():
         if k < 5: t.r(0, y, W, 1, '#1d2944')
     for _ in range(W * H // 420): x, y = rng.randrange(W), rng.randrange(H); t.r(x, y, rng.randint(4, 18), 1, rng.choice(['#27395c', '#22324f', '#31496e']))
     # corpo do prédio (topo das paredes)
-    env = {n: (x0 - T, y0 - FH - T, x1 + T, y1 + T) for n, (_, (x0, y0, x1, y1)) in SALAS.items()}
+    env = {n: (x0 - T, y0 - FH - T, x1 + T, y1 + T) for n, (_, (x0, y0, x1, y1)) in SALAS.items() if n != 'patio'}
     for n, (a, b, c, d) in env.items():
         if n in ('entrada',): b2 = d - T
         else: b2 = d
@@ -166,7 +167,7 @@ def monta():
             for x in range(a - (j % 2) * 12, c, 24): x0, x1 = max(a, x), min(c, x + 23); (x1 > x0) and (t.r(x0, y + j * 7, x1 - x0, 6, PED[2 if (x + j) % 3 else 1]), t.r(x0, y + j * 7, x1 - x0, 1, PED[3]))
         t.r(a, y + 35, c - a, 3, PED[0]); [t.r(rng.randrange(a, c - 10), y + 36 + rng.randrange(5), rng.randint(5, 16), 1, '#8fb4c9') for _ in range((c - a) // 9)]
     # ambientes: cor geral de cada sala
-    for n, c in dict(celas=(.46, .54, .7), biblioteca=(.5, .48, .5), administracao=(.56, .62, .7), refeitorio=(.58, .62, .64), galeria=(.52, .58, .64), patio=(.4, .5, .72), academia=(.46, .56, .6), entrada=(.38, .47, .72)).items():
+    for n, c in dict(celas=(.46, .54, .7), biblioteca=(.5, .48, .5), administracao=(.56, .62, .7), refeitorio=(.58, .62, .64), galeria=(.52, .58, .64), terraco=(.4, .5, .72), academia=(.46, .56, .6), entrada=(.38, .47, .72)).items():
         x0, y0, x1, y1 = sala(n); ambiente(x0 - T, y0 - FH - T, x1 + T, y1 + (T if n != 'entrada' else 0), c)
 
     # ===== PISOS =====
@@ -178,17 +179,38 @@ def monta():
     b = sala('refeitorio'); piso_ladrilho(b, 20, 14, ['#96604f', '#c2ab8c'], '#6d4642', ['#a97260', '#d8c4a4'], True)
     b = sala('galeria'); piso_ladrilho(b, 30, 20, ['#8b9288', '#949b8f', '#828a82', '#9ea595'], '#6a726f', ['#aab09e']); x0, y0, x1, y1 = b
     t.r(x0, y0 + 84, x1 - x0, 36, '#a9a88f'); [t.r(x0, y, x1 - x0, 2, TEA[2]) for y in (y0 + 82, y0 + 120)]; [t.r(x, y0 + 84, 1, 36, '#8f8f7c') for x in range(x0, x1, 30)]
-    linha_chao(608 - 86, 420, 172, 3, AMA); linha_chao(608 - 86, 494, 172, 3, AMA); linha_chao(608 - 86, 420, 3, 77, AMA); linha_chao(608 + 83, 420, 3, 77, AMA)
     # faixas coloridas pintadas no chão, uma cor por setor, como em prédio público
-    for (cx, R, dy) in ((402, LAR, 82), (608, VER, 60), (815, AZU, 82)): linha_chao(cx - 2, y0, 4, dy, R)
+    for (cx, R, dy) in ((402, LAR, 82), (608, AZU, 20), (816, VER, 82)): linha_chao(cx - 2, y0, 4, dy, R)
     for (cx, R) in ((430, TEA), (690, ROX)): linha_chao(cx - 2, y0 + 122, 4, y1 - y0 - 122, R)
-    b = sala('patio'); piso_grama(b); x0, y0, x1, y1 = b
+    # Pátio aberto no miolo da galeria, com passagem pelos quatro lados.
+    b = sala('patio'); x0, y0, x1, y1 = b
+    ambiente(x0, y0, x1, y1, (.48, .56, .71))
+    piso_ladrilho(b, 22, 15, ['#657476', '#778786', '#627172'], '#505d64', ['#86948f'])
+    t.d.rectangle((x0, y0, x1 - 1, y1 - 1), outline='#a4a588', width=2)
+    qx, qy, qw, qh = x0 + 48, y0 + 27, 147, 86
+    t.r(qx, qy, qw, qh, '#465f60')
+    t.grao(qx, qy, qw, qh, '#546f6a', 140, rng, (1, 3))
+    linhas = '#9caa8f'
+    t.d.rectangle((qx + 5, qy + 5, qx + qw - 6, qy + qh - 6), outline=linhas)
+    t.d.line((qx + qw // 2, qy + 5, qx + qw // 2, qy + qh - 6), fill=linhas)
+    t.d.ellipse((qx + 58, qy + 32, qx + 88, qy + 54), outline=linhas)
+    for x in (qx + 5, qx + qw - 21):
+        t.d.rectangle((x, qy + 24, x + 15, qy + 61), outline=linhas)
+    for x in (x0 + 8, x1 - 35):
+        t.r(x, y0 + 8, 27, 26, '#3d4647')
+        t.r(x, y0 + 8, 27, 3, '#879087')
+        t.r(x + 3, y0 + 12, 21, 18, '#434e36')
+        t.grao(x + 3, y0 + 12, 21, 18, '#647456', 38, rng)
+    b = sala('terraco'); piso_grama(b); x0, y0, x1, y1 = b
     for x, y, w, h in ((x0, y0 + 80, 300, 44), (x0 + 130, y0, 48, 214), (x0 + 60, y0 + 176, 240, 40)):
         for j in range(y, y + h, 12):
             for i in range(x - (j // 12 % 2) * 9, x + w, 19):
                 a, z = max(x, i + rng.randint(0, 1)), min(x + w, i + 18)
                 if z - a > 3 and not (min(abs(a - x), abs(z - x - w), abs(j - y), abs(j + 12 - y - h)) < 3 and rng.random() < .22): c = rng.choice(['#77788a', '#83858f', '#6b6d82', '#8f9095']); t.r(a, j, z - a, 11, c); t.r(a, j, z - a, 1, '#a3a49f'); t.r(a, j + 10, z - a, 1, '#4c4d63'); t.p(a, j, '#584a44'); t.p(z - 1, j + 10, '#584a44')
-    t.r(x0 + 208, y0 + 222, 146, 74, '#7a5a52'); t.r(x0 + 210, y0 + 224, 142, 70, '#94685a'); t.grao(x0 + 212, y0 + 226, 136, 66, '#a87866', 50, rng); t.d.rectangle((x0 + 216, y0 + 230, x0 + 345, y0 + 288), None, PAP[3]); t.d.arc((x0 + 250, y0 + 200, x0 + 311, y0 + 262), 0, 180, PAP[3])
+    # Mirante do terraço leste: lajes com faixa de segurança junto à muralha.
+    piso_ladrilho((x0 + 204, y0 + 222, x1, y1), 19, 13,
+                   ['#596776', '#677787', '#5e6b7b'], '#4c5868', ['#758391'])
+    linha_chao(x0 + 206, y1 - 14, 148, 3, AMA)
     b = sala('academia'); piso_ladrilho(b, 28, 19, ['#35596a', '#3b6272', '#305262'], '#274455', ['#477386']); x0, y0, x1, y1 = b
     t.r(x0 + 118, y0 + 56, 130, 72, '#1f1626'); t.r(x0 + 117, y0 + 54, 130, 72, AZU[1]); [(t.r(x0 + 119 + i * 32, y0 + 56 + j * 34, 31, 33, [AZU, VRM][(i + j) % 2][2]), t.r(x0 + 119 + i * 32, y0 + 56 + j * 34, 31, 1, [AZU, VRM][(i + j) % 2][3]), t.grao(x0 + 121 + i * 32, y0 + 60 + j * 34, 26, 26, [AZU, VRM][(i + j) % 2][1], 6, rng, (2, 4))) for i in range(4) for j in range(2)]
     b = sala('entrada'); piso_ladrilho(b, 34, 16, ['#6a6f86', '#737890', '#60657d'], '#474a62', ['#8a8fa2']); x0, y0, x1, y1 = b; linha_chao(x0, y1 - 14, x1 - x0, 4, AMA); [t.pol([(x, y1 - 14), (x + 6, y1 - 14), (x + 2, y1 - 10), (x - 4, y1 - 10)], FES[1]) for x in range(x0 + 4, x1 - 6, 14)]
@@ -196,13 +218,15 @@ def monta():
     for j in range(5): [(t.r(max(x0 - T, x), y1 + 5 + j * 7, min(23, x1 - x), 6, PED[1 + (x + j) % 2]), t.r(max(x0 - T, x), y1 + 5 + j * 7, min(23, x1 - x), 1, PED[2])) for x in range(x0 - T - (j % 2) * 12, x1, 24)]
     t.r(x0 - T, y1 + 40, x1 - x0 + T, 2, PED[0])
 
-    for n in SALAS: suja_chao(sala(n), 1.5 if n in ('celas', 'galeria', 'academia', 'refeitorio') else 1)
+    for n in SALAS:
+        if n == 'patio': continue
+        suja_chao(sala(n), 1.5 if n in ('celas', 'galeria', 'academia', 'refeitorio') else 1)
     ralo(300, 222); ralo(196, 502); ralo(470, 506); ralo(330, 742); ralo(1060, 600)
     concertina(862, 1222, 340 - FH - 5); concertina(484, 660, 608 - FH - 5); concertina(730, 848, 608 - FH - 5)
 
     # ===== PAREDES =====
     parede('celas', 'tijolo', rampa('2b2c44 454a66 5d6681 7b87a0 a8b4bf'), FER); parede('biblioteca', 'reboco', PED, VER); parede('administracao', 'reboco', PED, AZU); parede('refeitorio', 'azulejo', CRE, TEA)
-    parede('galeria', 'reboco', PED, VER); parede('patio', 'tijolo', PED, FES); parede('academia', 'tijolo', rampa('223244 38546a 4f7487 6d97a3 a2c3bf'), LAR); parede('entrada', 'tijolo', rampa('25263c 3e435e 565d78 727b93 9ba5b0'), PED)
+    parede('galeria', 'reboco', PED, VER); parede('terraco', 'tijolo', PED, FES); parede('academia', 'tijolo', rampa('223244 38546a 4f7487 6d97a3 a2c3bf'), LAR); parede('entrada', 'tijolo', rampa('25263c 3e435e 565d78 727b93 9ba5b0'), PED)
     x0, y0, x1, y1 = sala('celas')
     for k in range(3): x = x0 + 2 + k * 124; janela(x + 84, y0 - 54, 26, 20, y0 + 6, True, .34); cartaz(x + 34, y0 - 52, 16, 21, [ROX, TEA, LAR][k], PAP, 1 + k % 2); cartaz(x + 54, y0 - 48, 12, 14, [AMA, VRM, AZU][k], PAP, k); t.r(x + 8, y0 - 36, 18, 3, MAD[3]); livros_(x + 9, y0 - 46, 15, 10); lampada(x + 60, y0 + 14, 74, '#ffd08a', .42, .7, (x, y0 - FH, x + 118, y0 + 62)); (k < 2) and pilar(x + 118, y0, FER)
     pilar(x0 + 372 - 7, y0, FER); quadro_avisos(x0 + 382, y0 - 54, 34, 26)
@@ -212,7 +236,7 @@ def monta():
     x0, y0, x1, y1 = sala('refeitorio'); t.r(x0 + 26, y0 - 57, 104, 40, FES[1]); t.r(x0 + 28, y0 - 55, 100, 36, '#8a4a3a'); t.r(x0 + 28, y0 - 55, 100, 5, FES[2]); [t.r(x0 + 34 + i * 18, y0 - 50, 2, 9, FER[3]) for i in range(5)]; [(t.el(x0 + 30 + i * 18, y0 - 42, 10, 8, [FER, TRR, FER, AMA, FER][i][3]), t.r(x0 + 30 + i * 18, y0 - 41, 10, 2, [FER, TRR, FER, AMA, FER][i][4])) for i in range(5)]; t.r(x0 + 24, y0 - 18, 108, 4, FER[3]); t.r(x0 + 24, y0 - 18, 108, 1, FER[4]); lampada(x0 + 78, y0 - 30, 74, '#ffab58', .9)
     t.r(x0 + 150, y0 - 58, 60, 34, MAD[2]); t.r(x0 + 152, y0 - 56, 56, 30, '#28403c'); t.texto(x0 + 158, y0 - 51, 'CALDO', PAP[3]); t.texto(x0 + 158, y0 - 43, 'ARROZ', AMA[4]); t.texto(x0 + 158, y0 - 35, 'MAÇA' if 0 else 'FRUTA', TEA[4]); janela(x0 + 236, y0 - 57, 44, 32, y0, False, .3)
     x0, y0, x1, y1 = sala('galeria'); [pilar(x, y0, PED) for x in (x0 + 68, x0 + 188, x0 + 278, x0 + 396)]; janela(x0 + 98, y0 - 58, 70, 34, y0, False, .3); janela(x0 + 308, y0 - 58, 70, 34, y0, False, .3); [arandela(x0 + a, y0 - 48, '#ffcf86', 74, .62) for a in (195, 285, 75, 403)]
-    x0, y0, x1, y1 = sala('patio'); [pilar(x, y0, PED) for x in (x0 + 60, x0 + 180, x0 + 300)]
+    x0, y0, x1, y1 = sala('terraco'); [pilar(x, y0, PED) for x in (x0 + 60, x0 + 180, x0 + 300)]
     [arandela(x0 + a, y0 - 50, '#fff', 90, 1.) for a in (120, 240)]; t.texto(x0 + 196, y0 - 30, 'ALA B', PED[4]) if 0 else None
     x0, y0, x1, y1 = sala('academia'); t.r(x0 + 20, y0 - 56, 96, 42, FER[2]); t.r(x0 + 22, y0 - 54, 92, 38, '#5f7f88'); [t.pol([(x0 + a, y0 - 16), (x0 + a + 10, y0 - 16), (x0 + a + 36, y0 - 54), (x0 + a + 26, y0 - 54)], '#7a9aa0') for a in (28, 44, 70)]; t.r(x0 + 67, y0 - 54, 2, 38, FER[2]); cartaz(x0 + 130, y0 - 54, 22, 30, VRM, PAP, 2); t.r(x0 + 190, y0 - 34, 130, 4, LAR[3]); janela(x0 + 200, y0 - 60, 40, 22, y0, True, .3)
     x0, y0, x1, y1 = sala('entrada'); [pilar(x, y0, PED) for x in (x0 + 40, x0 + 150, x0 + 250, x0 + 330)]; [arandela(x0 + a, y0 - 50, '#ffcf86', 84, .95) for a in (172, 238)]; t.r(x0 + 62, y0 - 50, 76, 8, FER[2]); t.r(x0 + 62, y0 - 50, 76, 1, FER[4]); t.r(x0 + 276, y0 - 60, 6, 55, FER[2]); t.r(x0 + 276, y0 - 60, 1, 55, FER[4]); t.r(x0 + 292, y0 - 60, 6, 55, FER[2]); t.r(x0 + 292, y0 - 60, 1, 55, FER[4])
@@ -232,17 +256,18 @@ def monta():
             X = A[2]; y0, y1 = c, c + 46; t.r(X, y0, T, y1 - y0, '#8d8a78'); [t.r(X + i, y0, 1, y1 - y0, '#6a6860') for i in (0, 6, 13)]
             R = LAR if est == 'vaivem' else VER; t.r(X, y0 - 50, T, 50, R[2]); t.r(X, y0 - 50, 2, 50, R[3]); t.r(X, y0 - 50, T, 2, R[4]); t.r(X + T - 2, y0 - 50, 2, 50, R[1]); t.r(X, y0 - 3, T, 3, R[0]); t.r(X, y1, T, 3, R[3])
             saida.append(dict(a=a, b=b, e=est, x=X + T // 2, y=y0, lado=1, s=[X + 3, y0, X + 11, y1], z=[X - 4, y0, X + T + 4, y1]))
-    # placas nas paredes
-    for n, (px, py) in {'celas': (402, 340 - 64), 'biblioteca': (608, 340 - 64), 'administracao': (806, 340 - 64), 'academia': (430, 608 - 64), 'entrada': (690, 608 - 64)}.items(): pass
     # quina iluminada do topo das paredes
     for n, (_, (x0, y0, x1, y1)) in SALAS.items():
+        if n == 'patio': continue
         if n == 'entrada': t.r(x0, y0 - FH - 2, x1 - x0, 2, '#8b8aa0'); t.r(x0 - 2, y0 - FH - 2, 2, y1 - y0 + FH + 2, '#8b8aa0'); t.r(x1, y0 - FH - 2, 2, y1 - y0 + FH + 2, '#5c5b75'); continue
         t.r(x0 - 2, y0 - FH - 2, x1 - x0 + 4, 2, '#8b8aa0'); t.r(x0 - 2, y0 - FH, 2, y1 - y0 + FH, '#6f6e88'); t.r(x1, y0 - FH, 2, y1 - y0 + FH, '#8b8aa0'); t.r(x0 - 2, y1, x1 - x0 + 4, 3, '#8b8aa0'); t.r(x0 - 2, y1 + 3, x1 - x0 + 4, 1, '#1b1a2c')
     for p in saida:   # reabre o vão na quina
         if not p['lado']: x = p['x'] - VAO // 2; ya = sala(p['a'])[3]; t.r(x, ya, VAO, 4, '#7a7e8c' )
         else: X = p['x'] - T // 2; t.r(X - 1, p['y'], 3, 46, '#8d8a78'); t.r(X + T - 1, p['y'], 3, 46, '#8d8a78')
     # sombra das paredes no chão
-    for n, (_, (x0, y0, x1, y1)) in SALAS.items(): [escurece(x0, y0 + i, x1, y0 + i + 1, .66 + i * .055) for i in range(6)]; [escurece(x0 + i, y0, x0 + i + 1, y1, .74 + i * .06) for i in range(4)]
+    for n, (_, (x0, y0, x1, y1)) in SALAS.items():
+        if n == 'patio': continue
+        [escurece(x0, y0 + i, x1, y0 + i + 1, .66 + i * .055) for i in range(6)]; [escurece(x0 + i, y0, x0 + i + 1, y1, .74 + i * .06) for i in range(4)]
     return saida
 
 
@@ -269,9 +294,18 @@ def mobilia():
     s = 'refeitorio'; mv(s, 'balcao', 78, 36); mv(s, 'bandejas', 154, 34); mv(s, 'geladeira', 224, 12); mv(s, 'bebedouro', 300, 12); mv(s, 'lixeira2', 328, 16); mv(s, 'lixeira', 318, 184); [mv(s, 'vapor', x, 12, False, 30, i * 3) for i, x in enumerate((44, 96))]
     for x, y, m in ((86, 104, 'mesa-ref'), (238, 82, 'mesa-ref2'), (238, 162, 'mesa-ref')): mv(s, 'banco-ref', x, y - 26); mv(s, m, x, y); mv(s, 'banco-ref', x, y + 18)
     mv(s, 'balde', 22, 180); mv(s, 'goteira', 146, 170, False); mv(s, 'relogio', 312, -38, False); mv(s, 'camera', 226 - 4, -46, False) if 0 else None; mv(s, 'ventilador', 20, 70)
-    s = 'galeria'; mv(s, 'posto', 240, 142); mv(s, 'telefones', 134, 12); mv(s, 'banco', 118, 62); mv(s, 'banco-verde', 140, 182); mv(s, 'banco', 396, 178); mv(s, 'lixeira', 184, 13); mv(s, 'camera', 284, -44, False); mv(s, 'camera', 20 + 60, -44, False, fase=3); mv(s, 'arquivo2', 296, 13); mv(s, 'goteira', 372, 74, False, fase=2); mv(s, 'balde', 344, 20); mv(s, 'mato', 6, 186, False); mv(s, 'mato', 470, 188, False)
+    s = 'galeria'; mv(s, 'posto', 407, 148); mv(s, 'telefones', 134, 12); mv(s, 'banco', 118, 62); mv(s, 'banco-verde', 140, 182); mv(s, 'banco', 396, 178); mv(s, 'lixeira', 184, 13); mv(s, 'camera', 284, -44, False); mv(s, 'camera', 20 + 60, -44, False, fase=3); mv(s, 'arquivo2', 296, 13); mv(s, 'goteira', 372, 74, False, fase=2); mv(s, 'balde', 344, 20); mv(s, 'mato', 6, 186, False); mv(s, 'mato', 470, 188, False)
     mv(s, 'detector', 322, 184, False); solidos.extend([[690 - 27, 519, 690 - 20, 525], [690 + 20, 519, 690 + 27, 525]])
-    s = 'patio'; mv(s, 'arvore', 68, 62); mv(s, 'horta', 96, 164); mv(s, 'horta', 250, 66, fase=1); mv(s, 'banco-verde', 230, 136); mv(s, 'banco-verde', 34, 164); mv(s, 'poste', 122, 76); mv(s, 'poste', 190, 172); mv(s, 'poste', 344, 222); mv(s, 'varal', 92, 278); mv(s, 'cesta', 281, 232); mv(s, 'bola', 316, 268, False); mv(s, 'mesa-xadrez', 98, 206); mv(s, 'banqueta', 70, 204); mv(s, 'banqueta', 126, 204); [mv(s, 'mato', x, y, False) for x, y in ((24, 24), (338, 146), (22, 226), (190, 262), (10, 290), (330, 40), (204, 214), (300, 160), (150, 292))]; mv(s, 'arbusto', 334, 128); mv(s, 'camera', 240, -40, False); mv(s, 'refletor', 336, 22); mv(s, 'refletor', 20 + 4, 26, fase=2)
+    s = 'terraco'; mv(s, 'arvore', 68, 62); mv(s, 'horta', 96, 164); mv(s, 'horta', 250, 66, fase=1); mv(s, 'banco-verde', 230, 136); mv(s, 'banco-verde', 34, 164); mv(s, 'poste', 122, 76); mv(s, 'poste', 190, 172); mv(s, 'poste', 344, 222); mv(s, 'varal', 92, 278); mv(s, 'banco-verde', 281, 264); mv(s, 'mesa-xadrez', 98, 206); mv(s, 'banqueta', 70, 204); mv(s, 'banqueta', 126, 204); [mv(s, 'mato', x, y, False) for x, y in ((24, 24), (338, 146), (22, 226), (190, 262), (10, 290), (330, 40), (204, 214), (300, 160), (150, 292))]; mv(s, 'arbusto', 334, 128); mv(s, 'camera', 240, -40, False); mv(s, 'refletor', 336, 22); mv(s, 'refletor', 20 + 4, 26, fase=2)
+    s = 'patio'
+    mv(s, 'arbusto', 17, 24, False)
+    mv(s, 'arbusto', 246, 24, False)
+    mv(s, 'poste', 32, 111)
+    mv(s, 'poste', 250, 82)
+    mv(s, 'mesa-xadrez', 92, 132)
+    mv(s, 'banqueta', 64, 130)
+    mv(s, 'banqueta', 120, 130)
+    mv(s, 'bola', 174, 79, False)
     s = 'academia'; mv(s, 'bicicleta', 32, 40); mv(s, 'bicicleta', 84, 40, fase=3); mv(s, 'halteres', 230, 18); mv(s, 'saco', 286, 74); mv(s, 'supino', 48, 112); mv(s, 'armarios', 160, 14); mv(s, 'ventilador', 342, 74); mv(s, 'bola', 100, 138, False); mv(s, 'banco-verde', 312, 140); mv(s, 'lixeira2', 18, 72); mv(s, 'goteira', 260, 142, False, fase=4)
     s = 'entrada'; [mv(s, 'mureta', 52 + i * 104, 129, False, 6) for i in range(3)]; mv(s, 'mureta', 312, 129, False, 6); mv(s, 'caixote', 24, 30); mv(s, 'caixote2', 62, 28); mv(s, 'tambor', 98, 26); mv(s, 'corda', 126, 32); mv(s, 'refletor', 28, 106); mv(s, 'refletor', 338, 106, fase=2); mv(s, 'boia', 312, -14, False); mv(s, 'banco', 318, 34); mv(s, 'tambor', 276, 24); mv(s, 'camera', 160, -44, False)
 
@@ -284,9 +318,12 @@ def luzes():
     b = sala('administracao'); [lampada(b[0] + x, b[1] + 60, 100, F, .7, .6, cx('administracao')) for x in (82, 214)]
     b = sala('refeitorio'); [lampada(b[0] + x, b[1] + y, 104, F, .72, .55, cx('refeitorio')) for x, y in ((86, 100), (238, 116))]; lampada(b[0] + 78, b[1] + 24, 70, '#ffc890', .5, .6, cx('refeitorio'))
     b = sala('galeria'); lampada(608, 462, 130, F, .75, .55, cx('galeria')); [lampada(x, 440, 96, F, .55, .55, cx('galeria')) for x in (430, 790)]; lampada(690, 520, 50, '#a8ffd0', .3, .6, cx('galeria'))
-    b = sala('patio'); [lampada(b[0] + x, b[1] + y, 112, F, 1.25, .6, cx('patio')) for x, y in ((122, 74), (190, 170), (344, 220))]
+    b = sala('terraco'); [lampada(b[0] + x, b[1] + y, 112, F, 1.25, .6, cx('terraco')) for x, y in ((122, 74), (190, 170), (344, 220))]
     b = sala('academia'); [lampada(b[0] + x, b[1] + 84, 100, F, .8, .55, cx('academia')) for x in (84, 270)]
     b = sala('entrada'); lampada(b[0] + 28, b[1] + 92, 104, '#fff1d0', 1.1, .6, cx('entrada')); lampada(b[0] + 338, b[1] + 92, 104, '#fff1d0', 1.1, .6, cx('entrada'))
+    b = sala('patio')
+    for x, y in ((32, 108), (250, 82)):
+        lampada(b[0] + x, b[1] + y, 72, '#f5e4ad', .94, .6, (b[0], b[1], b[2], b[3]))
     for p in PORTAS:
         if not p[3].startswith('vaivem'): lampada(p[2], SALAS[p[1]][1][1] + 6, 46, '#ffe0a0', .3, .5)
 

@@ -4,7 +4,7 @@ function* procuraEdgar16() {
   if (REVER) {
     const t = S.eps[16]?.relogio;
     if (Number.isFinite(t)) REVER.relogio = t;
-    const amb = montaInterior16(669, 235, 2, true);
+    const amb = montaInterior16(983, 235, 2, true);
     yield abre(.38);
     yield* encontraEdgar16(amb, amb.gente.find(p => p.e === 'edgar16'));
     return;

@@ -140,3 +140,13 @@ Para mexer: edite `mobilia()` (posição dos móveis), `luzes()` ou `objetos16.p
 3. **Branch `claude/ep03-revisao` (commit `ab0f0a0`): não junte como está.** Os 7 capítulos de `ep-03-fuga/` não são carregados pelo `index.html` e chamam funções que não existem no motor (`avancarCapitulo`, `esperarToque`, `fala15`, `mar15`, entre outras). Servem só como ideias, por exemplo a natação com holofotes e a fuga final, se o autor quiser.
 4. **Testar num celular de verdade:** instalação, toque, som e desempenho.
 5. **APK oficial:** só com a chave do autor, por `android/montar.sh`. Com outra chave ele não instala por cima do jogo atual.
+
+## Unidade 7 · revisão da planta sobre a v3.4.9
+
+- Base jogável: `ef740ed`. Referência da revisão do Termux: `e118e29`, registrada em [MAPA-UNIDADE-7.md](MAPA-UNIDADE-7.md). A planta de referência cobre a prisão toda; esta adaptação cobre o trecho jogável da Parte 02.
+- Pátio central aberto, com quadra, canteiros, luminárias e a mesa de Omar e Vicente. A circulação da galeria contorna a quadra. A administração fica ao norte, a biblioteca passa para leste e o antigo pátio lateral vira terraço. Refeitório e academia permanecem no lado oeste.
+- As cabines de vigia, muralhas, chegada, escalada e nocaute seguem a v3.4.9. A passarela jogável permanece na posição original em relação ao interior, ao sul. Isolamento e esgoto seguem como referências para a próxima parte.
+- [atelie/predio16.py](../../atelie/predio16.py) é a fonte da planta e gera [mapas-interior.js](mapas-interior.js), [img/predio16.png](img/predio16.png) e [img/moveis16.png](img/moveis16.png). Rode `python3 atelie/predio16.py` dentro da pasta do jogo.
+- [interior-da-prisao.js](interior-da-prisao.js) distingue o pátio dentro da galeria, com luz compartilhada. [pessoas-na-prisao.js](pessoas-na-prisao.js) reposiciona moradores. [busca-por-edgar.js](busca-por-edgar.js) migra a posição de saves antigos para a entrada do setor e mantém as pistas e o relógio. [cap-05-a-procura-de-edgar.js](cap-05-a-procura-de-edgar.js) ajusta a posição de repetição da cena na biblioteca.
+- A história termina na mesa de Edgar, antes da conversa. O episódio segue parcial e o relógio conserva o saldo da missão.
+- Conferência no Chromium a 769 × 360, da chegada até Edgar, coletando as duas pistas. Conferidos também o carregamento de saves da v3.4.9, o contador e o ritmo da escalada.

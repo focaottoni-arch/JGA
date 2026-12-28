@@ -6,18 +6,20 @@ const ACOES_AMBIENTE16 = {
   refeitorio: { som: 'bandejaInterna16', passo: 4.6 },
   biblioteca: { som: 'paginaInterna16', passo: 5.8 },
   academia: { som: 'academiaInterna16', passo: 4.3 },
+  terraco: { som: 'marNoAlto16', passo: 5.7, oceano: 1 },
   patio: { som: 'marNoAlto16', passo: 5.7, oceano: 1 },
   administracao: { som: 'arquivoInterno16', passo: 6.4 },
 };
 // x, y e direção de quem retoma um save antigo em cada setor.
 const CHEGADA16 = {
-  galeria: [690, 496, 1], celas: [402, 238, 1], biblioteca: [608, 238, 1], administracao: [815, 238, 1],
-  refeitorio: [328, 458, 3], patio: [890, 458, 2], academia: [430, 636, 0], entrada: [690, 636, 0],
+  galeria: [450, 478, 1], celas: [402, 238, 1], biblioteca: [816, 238, 1], administracao: [608, 238, 1],
+  refeitorio: [328, 458, 3], patio: [632, 465, 2], terraco: [890, 458, 2], academia: [430, 636, 0], entrada: [690, 636, 0],
 };
 const MAR_EM_VOLTA16 = [[0, 592, 96, 268], [96, 816, 388, 44], [484, 784, 364, 76], [848, 698, 388, 162], [1097, 0, 139, 260]];
-const TRANSPARENTES16 = new Set(['arvore', 'posto', 'varal', 'cesta']);
+const TRANSPARENTES16 = new Set(['arvore', 'posto', 'varal']);
 
-const salaEm16 = (x, y) => Object.keys(PREDIO16.salas).find(k => {
+const ORDEM_SETORES16 = ['patio', ...Object.keys(PREDIO16.salas).filter(k => k !== 'patio')];
+const salaEm16 = (x, y) => ORDEM_SETORES16.find(k => {
   const [a, b, c, d] = PREDIO16.salas[k].r;
   return x >= a && x < c && y >= b && y < d;
 });
@@ -55,7 +57,7 @@ function pintaMar16(g, ox, t) {
 function montaInterior16(x, y, d = 1, jogador = false) {
   cenario('predio16', x, y - 8, 1);
   const amb = { chave: salaEm16(x, y) || 'galeria', t: 0, proximo: 1.1, gente: [], foco: { x, y }, escuro: {}, imgs: '', espera: 0 };
-  for (const k in PREDIO16.salas) amb.escuro[k] = k === amb.chave ? 0 : 1;
+  for (const k in PREDIO16.salas) amb.escuro[k] = k === amb.chave || (k === 'galeria' && amb.chave === 'patio') ? 0 : 1;
   amb.portas = PREDIO16.portas.map(p => ({ ...p, k: 0, aberta: false, chapa: [...p.s] }));
   const quadro = m => Math.floor(amb.t * m[4] + m[5]);
   const some = new Map();
@@ -81,6 +83,8 @@ function montaInterior16(x, y, d = 1, jogador = false) {
   cena.extra = (g, ox) => {
     // As outras salas ficam na penumbra e acendem quando a porta é atravessada.
     for (const k in PREDIO16.salas) {
+      // O pátio e o corredor em volta compartilham luz e circulação.
+      if (k === 'patio') continue;
       const v = amb.escuro[k];
       if (v < .02) continue;
       const [a, b, c, e] = PREDIO16.salas[k].r;
@@ -145,7 +149,7 @@ function arrumaInterior16(amb, dt) {
     Som.brisa(ACOES_AMBIENTE16[sala].oceano ? .37 : .05);
   }
   for (const k in amb.escuro) {
-    const alvo = k === amb.chave ? 0 : 1, v = amb.escuro[k];
+    const alvo = k === amb.chave || (k === 'galeria' && amb.chave === 'patio') ? 0 : 1, v = amb.escuro[k];
     amb.escuro[k] = v + cl(alvo - v, -dt * 3.2, dt * 3.2);
   }
   const quem = L?.j || amb.anda;

@@ -12,7 +12,7 @@ const PESSOAS_INTERIOR16 = {
       fala:'O vento vai virar. Já dá pra ouvir no vidro da passagem.' },
   ],
   galeria: [
-    { id:'lidia16', x:786, y:440, d:0, a:'anotando', caminho:[[720,484],[786,440]],
+    { id:'lidia16', x:786, y:440, d:0, a:'anotando', caminho:[[755,485],[786,440]],
       fala:'As placas levam a todos os setores. No pátio agora tem gente do bloco de cima.' },
   ],
   celas: [
@@ -25,21 +25,21 @@ const PESSOAS_INTERIOR16 = {
       fala:'Hoje o caldo veio quente. Ontem a gente teve que fingir que era salada.' },
   ],
   biblioteca: [
-    { id:'rui16', x:506, y:221, d:2, a:'lendo', fala:'O pessoal devolve os livros no balcão. O de capa verde fica lá na mesa, com quem escreveu.' },
-    { id:'edgar16', x:712, y:213, d:3, a:'lendo', volta:'pensativo' },
+    { id:'rui16', x:820, y:221, d:2, a:'lendo', fala:'O pessoal devolve os livros no balcão. O de capa verde fica lá na mesa, com quem escreveu.' },
+    { id:'edgar16', x:1026, y:213, d:3, a:'lendo', volta:'pensativo' },
   ],
   academia: [
     { id:'dario16', x:290, y:704, d:0, a:'treino',
       fala:'O segredo é não contar em voz alta. O Nilo sempre inventa duas repetições a mais.' },
   ],
   patio: [
-    { id:'omar16', x:942, y:546, d:2, a:'sentado', volta:'conversa-sentado', fase:2,
+    { id:'omar16', x:546, y:493, d:2, a:'sentado', volta:'conversa-sentado', fase:2,
       pista:'mesa', fala:'No pátio ele fica só um pouco. Quando o vento aperta, vai escrever embaixo daquela luz no fundo da biblioteca.' },
-    { id:'vicente16', x:978, y:546, d:3, a:'conversa-sentado', volta:'sentado', fase:5,
+    { id:'vicente16', x:582, y:493, d:3, a:'conversa-sentado', volta:'sentado', fase:5,
       fala:'O Omar diz que sabe o barulho de cada onda. Eu digo que sabe o de cada banco rangendo.' },
   ],
   administracao: [
-    { id:'ines16', x:930, y:204, d:3, a:'anotando',
+    { id:'ines16', x:596, y:204, d:3, a:'anotando',
       pista:'caderno', fala:'O Edgar pegou o caderno de capa verde e foi pra leitura. O livro dele ficou no balcão.' },
   ],
 };
