@@ -31,7 +31,9 @@ GU = dict(c='#46566a', manga='#46566a', pn='#23272f', sap='#15161b', bota=1, cin
 SPG = {'pg1': dict(pele='#dcae8c', bone='#242e3c', h='#3c2c24', vol=.4, **GU), 'pg2': dict(pele='#86563a', h='#1a1412', tipo='crespo', vol=.8, barba='#1a1412', z=1.05, **GU), 'pg3': dict(pele='#eac4a6', bone='#242e3c', h='#8c5c34', tipo='preso', rabo=8, z=.96, **GU),
   'pg4': dict(pele='#b88058', c='#1d2026', manga='#1d2026', pn='#1a1c22', sap='#101115', bota=1, bone='#15171c', mask='#23262e', cinto='#4c525e', ecinto=2, z=1.18, alt=.5, h='#1a1412', vol=.3), 'pg5': dict(pele='#e0b494', c='#1d2026', manga='#1d2026', pn='#1a1c22', sap='#101115', bota=1, bone='#15171c', mask='#23262e', cinto='#4c525e', ecinto=2, h='#1a1412', vol=.3),
   'sil': dict(pele='#c89470', c='#5c2230', manga='#5c2230', camisa='#d8d0c0', lap='#7c3444', grav='#c89c4c', terno=1, pn='#cfc8b8', sap='#2c1c18', h='#8c8a90', tipo='curto', vol=.9, barba='#7c7a80', z=1.12, alt=.35)}
-def cel15(a): t, e, L, k = a; return figura(SP15[e] if t else SPG[e], L, PO15[k] if t else L9.PI9[k])
+PI15 = {**L9.PI9, 'jo': G(ln=20, hd=16, pd=(12, 12, 104), pe=(12, 12, 104), bd=(34, 2, 84, 30), be=(24, 16, 10), exp='d'), 'jo2': G(ln=27, hd=22, pd=(12, 12, 104), pe=(12, 12, 104), bd=(37, 2, 84, 30), be=(28, 16, 6), exp='d')}  # de joelhos, com os dois no chão
+PO15.update(apoia=G(ln=12, hd=-6, bd=(16, 34, 4), be=(16, 34, 4)), joelho=G(ln=24, hd=2, pd=(76, 14, 84), pe=(0, 12, 94), bd=(26, 20, 16), be=(50, 10, 40)))  # sair de um buraco: braços firmes na borda, depois um joelho no chão
+def cel15(a): t, e, L, k = a; return figura(SP15[e] if t else SPG[e], L, PO15[k] if t else PI15[k])
 # ---- rostos ----
 def cab_c(sp, v):
     if not sp.get('cachos'): return cab_d(sp, v)
@@ -199,7 +201,7 @@ def objetos15():
 if __name__ == '__main__':
     from multiprocessing import Pool; so = sys.argv[1:]; q = lambda im, n, c=200: im.convert('RGB').quantize(c, dither=0).save(D + n + '.png', optimize=True)
     F = []; T = {}
-    for t, S_, K, n in ((1, {k: SP15[k] for k in ('dab', 'bcx')}, PO15, 'gente15'), (1, {k: SP15[k] for k in ('dac', 'l15')}, PO15, 'gente15b'), (0, SPG, L9.PI9, 'prisao15g')): F.append([dict(p=list(K), e=list(S_)), n]); T[n] = [(t, e, l, k) for e in S_ for l in 'bcl' for k in K]
+    for t, S_, K, n in ((1, {k: SP15[k] for k in ('dab', 'bcx')}, PO15, 'gente15'), (1, {k: SP15[k] for k in ('dac', 'l15')}, PO15, 'gente15b'), (0, SPG, PI15, 'prisao15g')): F.append([dict(p=list(K), e=list(S_)), n]); T[n] = [(t, e, l, k) for e in S_ for l in 'bcl' for k in K]
     if not so or 'gente' in so:
         with Pool() as po: [folha(po.map(cel15, T[n], 12), len(f['p']), D + n + '.png', SW, SH) for f, n in F]
     if not so or 'rostos' in so:

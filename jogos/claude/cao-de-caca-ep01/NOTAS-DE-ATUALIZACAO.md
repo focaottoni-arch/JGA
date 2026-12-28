@@ -4,6 +4,24 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.4.5
+
+Revisão da temporada 2:
+
+- **Conversa do Brayan com o Daniel:** as falas agora combinam com o encontro na cela A3. Antes, o Brayan perguntava se o Daniel era guarda depois de achar ele preso, e agradecia por uma tampa que ele mesmo abriu.
+- No flashback, o Daniel aparece como "O preso da A3", e não como agente.
+- Na praça, o 17 não diz mais que o sorvete foi cobrado "por meses", porque não passou tanto tempo.
+- O corpo do Cícero não some mais entre um capítulo e outro.
+- Na cela, a câmera não corta mais a cabeça do Daniel e do Brayan.
+- Quem cai encostado na parede não fica mais deitado dentro dela.
+
+**Animações da Temporada 2 · EP 02**
+- Cap. 4: sumiu a sombra sem dono no tapete, e o Cícero agora cai de joelhos no chão (antes parecia flutuar).
+- Cap. 6: os dois descem mesmo pelo buraco do banheiro. Na escada, o Daniel corre até ela antes de subir, e não fica sombra para trás.
+- Cap. 7: Brayan e Daniel saem do bueiro apoiando os braços e o joelho, e ninguém mais anda por cima do buraco. O Daniel entra no carro primeiro, o Brayan dá a volta pela calçada, e os dois aparecem no vidro.
+- Cap. 8: o Daniel sai andando para o lado, em vez de afundar na borda da tela.
+- No jogo todo: quem fica invisível não deixa mais sombra.
+
 ## v3.4.4
 
 - **Menu:** em um celular, os botões COMEÇAR, PERSONAGENS e AJUSTES não apareciam ao lado do cartão da temporada 2. Agora são desenhados primeiro, e o cartão trancado ficou mais simples.

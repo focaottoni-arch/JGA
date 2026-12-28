@@ -14,6 +14,7 @@ O jogo está separado por temporada, episódio e capítulo. Cada pasta de episó
 | `cao-de-caca.apk` | O jogo pronto para instalar |
 | `index.html` | Abre o jogo no navegador e carrega os arquivos na ordem certa |
 | [NOTAS-DE-ATUALIZACAO.md](NOTAS-DE-ATUALIZACAO.md) | O que mudou em cada versão |
+| [NOTA-PARA-O-CODEX.md](NOTA-PARA-O-CODEX.md) | Erros de animação já cometidos e como evitar |
 | [COMO-FAZER-UM-EP.md](COMO-FAZER-UM-EP.md) | Passo a passo para criar um episódio |
 
 ## Dentro da pasta de um episódio

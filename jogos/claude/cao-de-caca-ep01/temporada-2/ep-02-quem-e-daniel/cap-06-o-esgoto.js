@@ -18,7 +18,7 @@ function* oEsgoto15() {
   yield ate9(226, 194, 30, 'Aproxime-se do Daniel', { s: 'FALAR' });
   const brayan = sai9();
   brayan.d = 1;
-  corta(224, 187, 1.3);
+  corta(224, 168, 1.3);
   yield .25;
   yield fala('bcc', 'Você é o da A3?');
   d.an = 'fala';
@@ -33,7 +33,7 @@ function* oEsgoto15() {
   const seguido = sai9();
   yield passos(d, 393, 222, 104);
   d.d = 3;
-  corta(374, 232, 1.20);
+  corta(366, 206, 1.2);
   yield fala('dab', 'A passagem é no chão do banheiro.');
   J9(seguido.x, seguido.y, 2);
   cena.at = cena.at.filter(a => a !== seguido);
@@ -50,16 +50,15 @@ function* oEsgoto15() {
   yield passos(d, 445, 227, 64);
   d.sem = 1;
   d.an = 'sob0';
-  yield move(.46, k => { d.z = -27 * k; d.al = 1 - k; });
+  yield desce15(d);
   yield passos(eu, 440, 228, 62);
   eu.sem = 1;
-  eu.an = 'jo';
-  yield move(.46, k => { eu.z = -27 * k; eu.al = 1 - k; });
+  yield desce15(eu);
   som('nado9', .72);
   yield some2(.6);
   // o primeiro aperto de mão que quase acontece
-  let X = esgoto15(110, 170, 1.8); Som.musica('misterio'); const b = ator('bcc', 90, 170, 2, { an: 'jo' }), a = ator('dab', 146, 166, 3, { an: 'id' }); preto = 1; som('nado9'); yield abre(.7); yield .5; b.an = 'id'; yield fala('bcc', 'Obrigado. Quem é você?'); const F2 = 'fundoesg15'; yield nome6('dan', 'Estava no lugar errado. Ou no certo.', 1); cena.tela = duo15(F2, A, B, 10); yield naTV(A, 'Você é guarda?', { sobr: 'franze' }); yield naTV(B, 'Com esta roupa?', { sobr: 'ergue' }); yield naTV(A, 'É. Justo.'); cena.tela = ros15(F2, B, 2.3, 2.5, 7); yield naTV(B, 'Daniel. E você deve ser o motivo de a rua inteira estar cheia de viatura.', { olho: 'lado', sobr: 'ergue' }); cena.tela = ros15(F2, A, 2.4, 2.6, 6, { esp: 1 }); yield naTV(A, 'Doze. Quer dizer... pode me chamar de Brayan.', { olho: 'lado', sobr: 'calma' });
-  cena.tela = duo15(F2, A, B, 10); yield naTV(A, 'Um preso fugindo que para no meio do caminho pra me ajudar? O que você está fazendo aqui?'); yield naTV(B, 'Assunto meu. Juro que é menos interessante do que parece.', { olho: 'meio' }); cena.tela = ros15(F2, A, 2.6, 2.8, 5, { esp: 1 }); yield naTV(A, 'Isso é exatamente o que alguém interessante diria.', { olho: 'lado', sobr: 'ergue' }); cena.tela = null; som('pancada', .6); treme(3, .3); a.d = 1; b.d = 1; yield fala('pg4', 'Abram essa tampa! Desçam!', 'fr'); a.an = 'apt2'; a.d = 2; yield fala('dab', 'Conversa depois. Por aqui. Pisa onde eu pisar e reza onde eu rezar.'); TJ = null; cena.at = cena.at.filter(q => q !== a && q !== b);
+  let X = esgoto15(110, 170, 1.8); Som.musica('misterio'); const b = ator('bcc', 90, 170, 2, { an: 'jo' }), a = ator('dab', 146, 166, 3, { an: 'id' }); preto = 1; som('nado9'); yield abre(.7); yield .5; b.an = 'id'; yield fala('bcc', 'Obrigado. Quem é você?'); const F2 = 'fundoesg15'; yield nome6('dab', 'Estava no lugar errado. Ou no certo.', 1); cena.tela = duo15(F2, A, B, 10); yield naTV(A, 'Você não é um guarda disfarçado, é?', { sobr: 'franze' }); yield naTV(B, 'Com esta roupa?', { sobr: 'ergue' }); yield naTV(A, 'É. Justo.'); cena.tela = ros15(F2, B, 2.3, 2.5, 7); yield naTV(B, 'Daniel. E você deve ser o motivo de toda essa sirene.', { olho: 'lado', sobr: 'ergue' }); cena.tela = ros15(F2, A, 2.4, 2.6, 6, { esp: 1 }); yield naTV(A, 'Doze. Quer dizer... pode me chamar de Brayan.', { olho: 'lado', sobr: 'calma' });
+  cena.tela = duo15(F2, A, B, 10); yield naTV(A, 'Uma saída no chão do banheiro... e você continuava lá dentro? O que você está fazendo aqui?'); yield naTV(B, 'Assunto meu. Juro que é menos interessante do que parece.', { olho: 'meio' }); cena.tela = ros15(F2, A, 2.6, 2.8, 5, { esp: 1 }); yield naTV(A, 'Isso é exatamente o que alguém interessante diria.', { olho: 'lado', sobr: 'ergue' }); cena.tela = null; som('pancada', .6); treme(3, .3); a.d = 1; b.d = 1; yield fala('pg4', 'Abram essa tampa! Desçam!', 'fr'); a.an = 'apt2'; a.d = 2; yield fala('dab', 'Conversa depois. Por aqui. Pisa onde eu pisar e reza onde eu rezar.'); TJ = null; cena.at = cena.at.filter(q => q !== a && q !== b);
   // 1) o vapor
   const E = conv15(); J9(96, 170, 2); I9.mus = 'bunker'; Som.musica('bunker'); ally15(150, 160); A15.alvo = [610, 170]; A15.pose = 'apt2'; A15.olha = 3; dica('O vapor sai em turnos. Espere parar, ou passe ABAIXADO por baixo.', 5); E.fila.push(['dab', 'Os canos cospem vapor em turnos. Um por vez, sem pressa!'], ['bcc', 'Sem pressa? Tem seis homens abrindo a tampa!'], ['dab', 'Então com um pouco de pressa!']); yield ate9(590, 170, 44, 'Atravesse o corredor de vapor');
   // 2) as duas válvulas
@@ -72,5 +71,5 @@ function* oEsgoto15() {
   // 4) a enchente
   E2.fila.length = 0; E2.fila.push(['dab', 'Está ouvindo esse barulho?'], ['bcc', 'Que barulho?']); A15.alvo = null; I9.obj = 'Siga em frente'; I9.alvo = { x: 1670, y: 224 }; { let w = 0; yield explora9(dt => { w += dt; return perto2(1670, 224, 34) && (!E2.fila.length || w > 9); }, () => { L.j.x = 1670; L.j.y = 224; }); } I9.ponto = { x: 1680, y: 224 }; E2.fila.length = 0; E2.fila.push(['dab', 'Eles abriram as comportas. CORRE!']); som('bum'); treme(7, .7); Som.musica('caca'); const VO = () => { X.onda = 1500; A15.i = 0; Object.assign(A15.a, { x: 1730, y: 240 }); A15.alvo = ROTA15[0]; }; I9.voltou = VO; VO(); A15.pose = 'apt2'; dica('CORRA! Desvie do entulho antes que a água chegue!', 4);
   { let i = 0, so = 0; yield explora9(dt => { if (!i) { i = 1; I9.obj = 'Fuja da água até a escada!'; I9.alvo = { x: 2488, y: 140 }; } const a = A15.a, al = A15.alvo; if (al && hyp(a.x - al[0], a.y - al[1]) < 12 && A15.i < ROTA15.length - 1 && L.j.x > al[0] - 190) A15.alvo = ROTA15[++A15.i]; I9.baixo = 0; X.onda += dt * [62, 71, 79][S.op.dif]; if ((so -= dt) < 0) { so = .5; som('onda', .7); treme(1.6, .3); } if (X.onda > L.j.x - 4) { X.onda = L.j.x - 4; pego9('A ÁGUA ALCANÇOU VOCÊ'); return 0; } return perto2(2488, 140, 34); }, () => { L.j.x = 2488; L.j.y = 140; }); } I9.voltou = null;
-  guardaEst(); const jj = sai9(), dd = A15.a; A15 = null; Object.assign(jj, { x: 2488, y: 124, d: 1 }); jj.e = 'bcx'; dd.d = 2; corta(2440, 120, 1.6); cena.tela = null; som('metal'); X.onda = Math.max(X.onda, 2180); yield junto(fala('dab', 'Sobe, sobe, SOBE!'), { p(dt) { jj.z += 46 * dt; jj.an = Math.floor(tempo * 7) % 2 ? 'sob0' : 'sob1'; jj.al = cl(2 - jj.z / 40, 0, 1); X.onda = Math.min(2400, X.onda + 90 * dt); return jj.z > 80; }, fim() { jj.al = 0; } }); Object.assign(dd, { x: 2488, y: 124, d: 1 }); yield { p(dt) { dd.z = (dd.z || 0) + 60 * dt; dd.an = Math.floor(tempo * 8) % 2 ? 'sob0' : 'sob1'; dd.al = cl(2 - dd.z / 40, 0, 1); X.onda += 120 * dt; return dd.z > 80; }, fim() { dd.al = 0; } }; som('splash'); treme(5, .4); Som.musica(null); yield some2(.6);
+  guardaEst(); const jj = sai9(), dd = A15.a; A15 = null; Object.assign(jj, { x: 2488, y: 124, d: 1 }); jj.e = 'bcx'; dd.d = 2; corta(2440, 120, 1.6); cena.tela = null; som('metal'); X.onda = Math.max(X.onda, 2180); yield junto(fala('dab', 'Sobe, sobe, SOBE!'), { p(dt) { jj.z += 46 * dt; jj.sem = jj.z > 12; jj.an = Math.floor(tempo * 7) % 2 ? 'sob0' : 'sob1'; jj.al = cl(2 - jj.z / 40, 0, 1); X.onda = Math.min(2400, X.onda + 90 * dt); return jj.z > 80; }, fim() { jj.al = 0; } }); yield passos(dd, 2488, 126, 120); dd.d = 1; dd.z = 0; yield { p(dt) { dd.z += 60 * dt; dd.sem = dd.z > 12; dd.an = Math.floor(tempo * 8) % 2 ? 'sob0' : 'sob1'; dd.al = cl(2 - dd.z / 40, 0, 1); X.onda += 120 * dt; return dd.z > 80; }, fim() { dd.al = 0; } }; som('splash'); treme(5, .4); Som.musica(null); yield some2(.6);
 }
