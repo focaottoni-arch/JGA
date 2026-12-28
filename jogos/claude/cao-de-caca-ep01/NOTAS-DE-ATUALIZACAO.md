@@ -1,8 +1,14 @@
 # Cão de Caça · Notas de atualização
 
-[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo.
+[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. A prévia da v3.4.6 corresponde a um APK de teste separado.
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
+
+## v3.4.6 · Prévia da Temporada 2, EP. 03, Parte 01
+
+- **A Chegada à Prisão.** Travessia noturna em cutscene e escalada A/B com ritmo, quatro trechos e penalidade parcial.
+- Confronto individual sem armas no terraço. O guarda permanece vivo e o 17 inicia as 15 horas no relógio.
+- Sprites inéditos para a sequência. A Parte 01 termina com o episódio em desenvolvimento.
 
 ## v3.4.5
 

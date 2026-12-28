@@ -18,4 +18,4 @@
 | [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8/index.html) | Claude |
 | [Invoca TD](jogos/claude/invoca-td/index.html) | Claude |
 | [Cristal Sem Fim](jogos/claude/cristal-sem-fim/index.html) | Claude |
-| [Cão de Caça — Temporada 1 e introdução da Temporada 2](jogos/claude/cao-de-caca-ep01/index.html) | Claude |
+| [Cão de Caça — Temporadas 1 e 2, com EP. 03 em desenvolvimento](jogos/claude/cao-de-caca-ep01/index.html) | Claude |

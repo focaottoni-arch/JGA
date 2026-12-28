@@ -197,3 +197,9 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - **Inventado (o autor pode trocar):** Cícero Vance (3 estrelas) e a cela E5, a van da lavanderia, o Daniel ser "o da A3", o carro azul, o café, o sorvete, as falas, e o 17 pedir um barco.
 - **Não revelar:** o conteúdo da carta, o que o Daniel fazia na prisão, o passado dele, o destino do barco. A cena do alvo termina fora do quadro.
 - Aliado: `ally15`/`passoAlly15` (segue, vai a um ponto combinado em `A15.alvo` ou briga ao lado). O robô (`ferramentas/robo.js`) agora sabe explorar.
+
+## Temporada 2 · EP 03 — A Chegada à Prisão, Parte 01 (índice interno 16)
+
+- `atelie/ep16.py` cria as poses e o cenário. As tiras de `atelie/ep16-sprites/` ficam divididas por personagem, ação e direção. As quatro direções entram nas folhas de `temporada-2/ep-03-a-chegada-a-prisao/img/` usadas pelo jogo.
+- A natação é cinematográfica. A escalada tem 72 movimentos e usa `ritmo-da-escalada.js`. O guarda mantém a pose de nocaute no lugar onde caiu. O relógio é narrativo, começa em 15:00:00 e fica gravado em `S.eps[16].relogio`.
+- Leia a [nota para o Claude](../temporada-2/ep-03-a-chegada-a-prisao/NOTA-PARA-O-CLAUDE.md) para os caminhos de integração e os pontos de continuidade. O EP permanece em desenvolvimento ao fim desta parte.
