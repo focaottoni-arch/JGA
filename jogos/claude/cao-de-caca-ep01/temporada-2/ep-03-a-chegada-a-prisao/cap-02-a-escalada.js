@@ -28,7 +28,7 @@ function pintaEscalada16(r, quadro, dt) {
       if (k < .24) pose = 'bracos:' + Math.min(4, Math.floor(k / .24 * 5));
       else if (k < .47) pose = 'pernas:' + Math.min(4, Math.floor((k - .24) / .23 * 5));
       else pose = 'escalando:' + Math.min(6, 2 + Math.floor((k - .47) / .53 * 5));
-      y += (r.ponto * 19.5 - quadro.h) * -.72;
+      y += Math.min(22, (r.ponto * 19.5 - quadro.h) * .72) * -1;
     }
   } else if (!r.max && r.t < .65) {
     pose = 'parado:4';

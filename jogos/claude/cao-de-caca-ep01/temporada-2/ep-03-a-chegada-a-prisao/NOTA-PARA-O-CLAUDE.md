@@ -30,7 +30,7 @@ Os caminhos abaixo partem da pasta `jogos/claude/cao-de-caca-ep01/`.
 
 ## Continuidade
 
-- `RITMO16` usa quatro trechos de 18 movimentos. O primeiro toque resolve a batida inteira. A mão alterna após acertos e os erros tiram 0,75 de progresso até o início do trecho já alcançado. O percurso no ritmo leva cerca de 80 segundos.
+- `RITMO16` usa quatro trechos de 18 pontos. Desde a v3.5.1, a pedido do autor, um "Perfeito" vale 3 e um "No ritmo" vale 2,25. O primeiro toque resolve a batida inteira. A mão alterna após acertos e os erros tiram 0,75 de progresso até o início do trecho já alcançado. O percurso no ritmo leva cerca de 28 segundos.
 - A queda do guarda usa a sequência `nocaute` e fica no estado `caido`. O plano seguinte mantém as coordenadas do fim da luta e usa `inconsciente` para a respiração.
 - A Parte 01 grava `S.eps[16].parte01` depois do terraço. O relógio é único e, desde a v3.5.0, começa em 01:30:00 na ativação. Conserve a marca `parcial` enquanto o episódio estiver aberto.
 - Escolhas visuais desta entrega incluem o terraço com luz quente, o uniforme azul-acinzentado do guarda e as quatro janelas de ritmo. Nenhum diálogo novo, criança em cena, motivo para o prazo ou destino do 17 foi acrescentado.
@@ -184,6 +184,10 @@ As escolhas da conversa com o Ivo, os textos das pistas, as fichas do arquivo, a
 - `confere.sh`, ritmo, relógio e pistas. Episódio inteiro pelo robô, com pistas em ordens diferentes. Basquete até o fim com toque, controle e teclado com mouse; derrota e revanche.
 - Controles simulados em luta, perseguição, barco, direção, escalada, basquete, menus e quebra-cabeças: conexão, desconexão com o analógico empurrado, reconexão com botão preso, troca de botões e troca de aparelho.
 - **Não conferido:** celular físico, controle físico, som e desempenho no aparelho.
+
+### v3.5.1: folhas em branco no celular
+
+O autor mandou vídeos em que o 17 ficava invisível em movimentos inteiros (`17-bracos16`, `17-pernas16`, `17-escalando16` e `17-basquete-ataque16`). Os arquivos estão certos e o defeito não apareceu no computador. A causa provável é a abertura da imagem falhar no aparelho, já que o jogo guardava a folha vazia sem conferir. `motor/base.js` agora abre pela memória comum, confere (`visivel`), repete a conferência durante o jogo (`confereImg`) e refaz a folha que falhar. Teste: `ferramentas/teste-imagens.js`. **Falta o autor confirmar no celular dele.** O número de folhas refeitas aparece ao lado da versão, no menu.
 
 ### O que falta
 

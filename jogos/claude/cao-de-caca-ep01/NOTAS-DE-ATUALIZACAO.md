@@ -4,6 +4,11 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.5.1 · Boneco invisível e escalada mais rápida
+
+- **Boneco que sumia em alguns movimentos**, na escalada e no basquete. No celular, uma folha de desenho podia abrir em branco e ficar assim até o fim. Agora toda folha é conferida ao abrir e durante o jogo, e a que falhar é refeita na hora. Vale para todos os episódios. Se alguma foi refeita, o número aparece ao lado da versão, no menu.
+- **Escalada da muralha:** cada acerto enche o triplo da barra. São 24 acertos perfeitos para chegar ao topo; antes eram 72. Um acerto "No ritmo" vale um pouco menos que um "Perfeito".
+
 ## v3.5.0 · EP. 03, Unidade 7, investigação e controles
 
 ### Controles, em todos os episódios

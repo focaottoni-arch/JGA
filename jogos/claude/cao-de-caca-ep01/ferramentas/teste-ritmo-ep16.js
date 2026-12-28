@@ -23,7 +23,7 @@ function jogaBatidas(jitter = 0) {
   }
   assert(r.fim);
   assert.equal(r.ponto, RITMO16.alvo);
-  assert(r.t >= 60 && r.t <= 90, r.t);
+  assert(r.t >= 24 && r.t <= 42, r.t);
   assert.equal(janelas.size, 4);
   return r.t;
 }
@@ -40,7 +40,7 @@ assert(!seguido.fim);
 assert.equal(seguido.ponto, 0);
 
 const r = novaEscalada16();
-for (let i = 0; i < 19; i++) {
+for (let i = 0; i < 7; i++) {
   while (r.t < r.alvo) passoEscalada16(r, 1 / 60);
   const outra = r.espera === 'A' ? 'B' : 'A';
   assert.equal(tocaEscalada16(r, r.espera), 'Perfeito');
@@ -49,10 +49,10 @@ for (let i = 0; i < 19; i++) {
   while (r.resolvido) passoEscalada16(r, 1 / 60);
 }
 assert.equal(r.base, 18);
-assert.equal(r.ponto, 19);
+assert.equal(r.ponto, 21);
 while (r.t < r.alvo) passoEscalada16(r, 1 / 60);
 assert.equal(tocaEscalada16(r, r.espera === 'A' ? 'B' : 'A'), 'Mão trocada');
-assert.equal(r.ponto, 18.25);
+assert.equal(r.ponto, 20.25);
 const batida = r.batidas;
 while (r.batidas < batida + 5) passoEscalada16(r, 1 / 60);
 assert.equal(r.ponto, 18);

@@ -1,6 +1,7 @@
 // Janelas medidas em segundos de jogo. Só a primeira tentativa vale em cada batida.
 const RITMO16 = {
   alvo: 72,
+  sobe: { 'Perfeito': 3, 'No ritmo': 2.25 },   // quanto cada acerto enche a barra
   setores: [
     { intervalo: 1.08, janela: .235 },
     { intervalo: .995, janela: .195 },
@@ -16,12 +17,12 @@ function novaEscalada16() {
 }
 
 function resolveBatida16(r, resultado) {
-  const certo = resultado === 'Perfeito' || resultado === 'No ritmo';
+  const certo = RITMO16.sobe[resultado];
   r.resolvido = true;
   r.resultado = resultado;
   r.ate = r.t + .48;
   if (certo) {
-    r.ponto = Math.min(RITMO16.alvo, r.ponto + 1);
+    r.ponto = Math.min(RITMO16.alvo, r.ponto + certo);
     r.max = Math.max(r.max, r.ponto);
     r.ult = { mao: r.espera, t: r.t, caiu: false };
     r.espera = r.espera === 'A' ? 'B' : 'A';

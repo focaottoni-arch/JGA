@@ -10,10 +10,33 @@ addEventListener('resize', medir); medir();
 // Aberta, uma folha ocupa largura x altura x 4 bytes. Todas juntas passariam de 400 MB, e celular com pouca memória fecha o jogo. FOTOS guarda o arquivo fechado (leve);
 // IMG.nome devolve a versão aberta e pede a abertura se faltar; soltaImg() fecha as que ninguém usa há um tempo. motor/usos.js diz o que cada capítulo usa.
 const FOTOS = {}, IMG = {}, LEVE = location.hash === '#leve', MEM = { mb: 0, lim: LEVE ? 48 : (navigator.deviceMemory || 4) < 4 ? 80 : 120, agora: 0, usa: new Set() };
-const abreImg = n => { const f = FOTOS[n]; if (!f || f.b || f.ped || !window.createImageBitmap) return; f.ped = 1; createImageBitmap(f.i).then(b => { f.b = b; f.ped = 0; f.u = Math.max(f.u, MEM.agora); MEM.mb += f.mb; if (MEM.mb > MEM.lim) soltaImg(); }, () => { f.ped = 0; f.u = MEM.agora; f.ruim = (f.ruim || 0) + 1; if (f.ruim > 2) f.ped = 1; }); };
+// Cada folha é aberta na memória comum, conferida e só então usada. Em alguns celulares a abertura falha calada e devolve a folha em branco: o boneco some naquele movimento.
+// Por isso ref guarda quanto da folha é visível, confereImg() repete a conta na placa de vídeo durante o jogo, e a folha que sumiu é aberta de novo, quantas vezes precisar.
+const FILA = { l: [], n: 0 }, PROVA = [];
+function visivel(im, placa) {  // soma do que não é transparente, numa cópia pequena; -1 = a própria cópia falhou
+  let g = PROVA[placa]; if (!g) { const c = document.createElement('canvas'); c.width = c.height = 160; g = PROVA[placa] = c.getContext('2d', { willReadFrequently: !placa }); }
+  g.clearRect(0, 0, 160, 160); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0, 156, 160); g.fillStyle = '#fff'; g.fillRect(156, 0, 4, 160);
+  const d = g.getImageData(0, 0, 160, 160).data; let v = 0; if (d[158 * 4 + 3] < 200) { PROVA[placa] = null; return -1; }
+  for (let y = 0; y < 160; y++) for (let x = 0; x < 156; x++) v += d[(y * 160 + x) * 4 + 3]; return v;
+}
+async function abreFolha(f) {
+  if (f.ruim > 1) { const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = PASTA[f.n] + f.n + '.png'; }); f.i = i; }
+  if (f.i.decode) await f.i.decode();
+  const c = document.createElement('canvas'); c.width = f.i.width; c.height = f.i.height; c.getContext('2d', { willReadFrequently: true }).drawImage(f.i, 0, 0);
+  const v = visivel(c, 0); if (v <= 0) { c.width = 0; throw new Error('em branco'); } f.ref = v;
+  if (f.sumiu > 2 || !window.createImageBitmap) { c.close = () => { c.width = 0; }; return c; }
+  const b = await createImageBitmap(c); c.width = 0; return b;
+}
+function andaFila() { while (FILA.n < 2 && FILA.l.length) { const f = FILA.l.shift(); FILA.n++; abreFolha(f).then(b => { f.b = b; f.ped = 0; f.ruim = 0; f.conf = 0; f.u = Math.max(f.u, MEM.agora); MEM.mb += f.mb; if (MEM.mb > MEM.lim) soltaImg(); }, () => { f.ped = 0; f.ruim = (f.ruim || 0) + 1; f.volta = MEM.agora + Math.min(4, .15 * 2 ** f.ruim); }).then(() => { FILA.n--; andaFila(); }); } }
+const abreImg = n => { const f = FOTOS[n]; if (!f || f.b || f.ped || (f.volta || 0) > MEM.agora) return; f.ped = 1; FILA.l.push(f); andaFila(); };
+function confereImg() {  // uma folha em uso por vez: primeiro as recém-abertas, depois a que está há mais tempo sem conferir
+  if (MEM.agora < (MEM.prox || 0)) return; let q = null; for (const f of Object.values(FOTOS)) if (f.b && MEM.agora - f.u < .3 && (!q || (f.conf || 0) < (q.conf || 0))) q = f;
+  if (!q) return; MEM.prox = MEM.agora + (q.conf ? 2 : .25); const v = visivel(q.b, 1); if (v < 0) return; q.conf = MEM.agora; if (v > q.ref * .6) return;
+  q.b.close(); q.b = null; MEM.mb -= q.mb; q.sumiu = (q.sumiu || 0) + 1; MEM.refeitas = (MEM.refeitas || 0) + 1; MEM.prox = 0; abreImg(q.n);
+}
 function soltaImg(tudo) { const l = Object.values(FOTOS).filter(f => f.b).sort((a, b) => a.u - b.u); for (const f of l) { if (!tudo && MEM.mb <= MEM.lim) return; const velha = MEM.agora - f.u; if (tudo ? velha < .5 : velha < (MEM.usa.has(f.n) ? 12 : 3)) continue; f.b.close(); f.b = null; MEM.mb -= f.mb; } }
 const pedeImg = l => { MEM.usa = new Set(l || []); for (const n of MEM.usa) abreImg(n); if (MEM.mb > MEM.lim) soltaImg(); }, faltaImg = () => { for (const n of MEM.usa) if (FOTOS[n] && FOTOS[n].ped === 1 && !FOTOS[n].ruim) return 1; return 0; };
-const carrega = Promise.all(Object.values(PASTAS).flatMap(l => l.split(' ')).map(n => new Promise((ok, no) => { const i = new Image(), f = FOTOS[n] = { n, i, b: null, ped: 0, u: 0, mb: 0 }; Object.defineProperty(IMG, n, { enumerable: true, get() { f.u = MEM.agora; if (f.b) return f.b; if (!f.ped) abreImg(n); return i; } }); i.onload = () => { f.mb = i.width * i.height * 4 / 1048576; ok(); }; i.onerror = () => no(new Error('faltou ' + n)); i.src = PASTA[n] + n + '.png'; })));
+const carrega = Promise.all(Object.values(PASTAS).flatMap(l => l.split(' ')).map(n => new Promise((ok, no) => { const i = new Image(), f = FOTOS[n] = { n, i, b: null, ped: 0, u: 0, mb: 0 }; Object.defineProperty(IMG, n, { enumerable: true, get() { f.u = MEM.agora; if (f.b) return f.b; if (!f.ped) abreImg(n); return f.i; } }); i.onload = () => { f.mb = i.width * i.height * 4 / 1048576; ok(); }; i.onerror = () => no(new Error('faltou ' + n)); i.src = PASTA[n] + n + '.png'; })));
 const F1 = '"Jersey 10", "Arial Narrow", sans-serif';
 function txt0(s, x, y, { t = 16, c = '#fff', a = 'left', o = '#0c0a12', w = 0 } = {}) { cx.font = t + 'px ' + F1; cx.textAlign = a; cx.textBaseline = 'middle'; if (w && cx.measureText(s).width > w) cx.font = Math.max(8, t * w / cx.measureText(s).width) + 'px ' + F1; if (o) { cx.lineJoin = 'round'; cx.lineWidth = Math.max(2, t / 6); cx.strokeStyle = o; cx.strokeText(s, x, y); } cx.fillStyle = c; cx.fillText(s, x, y); }
 // texto pronto em imagem: contorno grosso custa caro para refazer a cada quadro
