@@ -4,6 +4,10 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.4.4
+
+- **Menu:** em um celular, os botões COMEÇAR, PERSONAGENS e AJUSTES não apareciam ao lado do cartão da temporada 2. Agora são desenhados primeiro, e o cartão trancado ficou mais simples.
+
 ## v3.4.3
 
 - **Episódios em ordem:** a temporada 2 fica trancada no menu até a temporada 1 terminar. Só o cheat "Liberar capítulos", nos ajustes, abre antes da hora.
