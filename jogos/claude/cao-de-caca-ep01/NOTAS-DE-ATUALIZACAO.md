@@ -1,8 +1,13 @@
 # Cão de Caça · Notas de atualização
 
-[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. A prévia da v3.4.6 corresponde a um APK de teste separado.
+[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. As prévias v3.4.6 e v3.4.7 usam um APK de teste separado.
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
+
+## v3.4.7 · Torres de vigia da prisão
+
+- A prisão ganhou planta quadrada, um pátio, quatro torres de vigia nos cantos e muralhas mais baixas entre elas.
+- Cada torre tem uma cabine compacta de um piso. O plano do barco mostra os quatro topos, e os holofotes partem das cabines.
 
 ## v3.4.6 · Prévia da Temporada 2, EP. 03, Parte 01
 

@@ -153,13 +153,18 @@ function holofote16(x, y, h, t, forca = 1) {
 }
 
 function fortaleza16(x, h, largura, t) {
-  const escala = largura / 480;
-  const y = h - 104 * escala;
-  cx.drawImage(IMG['prisao-distante16'], Math.round(x), Math.round(y), largura, 105 * escala);
-  cx.drawImage(IMG.torres16, Math.round(x), Math.round(y), largura, 105 * escala);
-  const brilho = Math.max(.3, Math.min(1, escala * 1.7));
-  holofote16(x + 145 * escala, y + 25 * escala, 132 * escala, t, brilho);
-  holofote16(x + 413 * escala, y + 38 * escala, 102 * escala, t + 4, brilho);
+  const im = IMG['prisao-distante16'];
+  // A tomada mantém os telhados dentro das tarjas em telas ultralargas.
+  const escala = Math.min(largura / im.width, (h - 32) / im.height);
+  const altura = im.height * escala;
+  const y = h - altura;
+  const larguraVisivel = im.width * escala;
+  cx.drawImage(im, Math.round(x), Math.round(y), larguraVisivel, altura);
+  cx.drawImage(IMG.torres16, Math.round(x), Math.round(y), larguraVisivel, altura);
+  const brilho = cl(escala * 1.25, .26, .85);
+  for (const [i, [lx, ly]] of VIGIAS16.entries()) {
+    holofote16(x + lx * escala, y + ly * escala, (156 + 16 * i) * escala, t + i * 4, brilho);
+  }
 }
 
 function barco16(x, y, escala, t, pose, rastro = 1) {

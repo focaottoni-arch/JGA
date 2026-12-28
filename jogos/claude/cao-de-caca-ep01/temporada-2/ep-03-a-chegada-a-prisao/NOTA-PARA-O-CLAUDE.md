@@ -41,3 +41,10 @@ Dentro da pasta do jogo, rode `python3 atelie/ep16.py` para gerar as tiras e as 
 - A sequência inteira passou no navegador simulando 640 × 360, 769 × 360 e 915 × 412, tanto no código-fonte quanto nos arquivos extraídos do APK assinado. A rodada com um erro intencional terminou a escalada em 84,8 s.
 - Foram conferidos toque, teclado, tempo da pausa, derrota e retomada no terraço, nocaute, relógio, desbloqueio pelo menu em save vazio e retomada com save anterior. O robô também terminou o cap. 2 do EP. 03 da Temporada 1 e o cap. 6 do EP. 02 da Temporada 2.
 - A escalada fez 50 quadros/s em uma amostra de 3,5 s a 640 × 360, com a CPU do navegador simulada 6× mais lenta. O APK teve assinatura e integridade verificadas. A instalação em aparelho Android físico segue sem conferência.
+
+## Revisão das torres de vigia · v3.4.7
+
+- O autor pediu uma prisão com planta quadrada, uma torre em cada canto, muralhas mais baixas e uma cabine simples de vigia no topo de cada torre. O plano do barco passou a mostrar o pátio e os quatro cantos.
+- `atelie/ep16.py` gera a nova perspectiva e os pontos de luz de `VIGIAS16` em `dados.js`. Refeitos `img/prisao-distante16.png` e `img/torres16.png` na pasta do EP. 03. `pecas.js` ancora os holofotes nas cabines e limita a altura do quadro. `cap-01-chegada-noturna.js` reposiciona a prisão nos planos de chegada.
+- `NOTAS-DE-ATUALIZACAO.md`, `android/AndroidManifest.xml` e `motor/tela.js` identificam o novo APK de teste. O roteiro, a travessia, a escalada e o ponto em que a Parte 01 termina seguem conforme a entrega anterior.
+- A abertura e a transição para a escalada passaram com os arquivos do APK em 640 × 360, 769 × 360, 915 × 412 e 1040 × 360. A assinatura coincide com a da prévia anterior. A instalação em aparelho físico permanece sem conferência.

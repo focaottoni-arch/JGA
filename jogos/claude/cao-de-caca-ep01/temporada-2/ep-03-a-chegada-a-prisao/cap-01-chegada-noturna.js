@@ -9,14 +9,14 @@ function* chegada16() {
   cena.tela = () => {
     ceu16(164, 0);
     mar16(164, 0);
-    fortaleza16(VW * .53, 165, VW * .36, 0);
+    fortaleza16(VW * .52, 198, VW * .39, 0);
     barco16(VW * .12, 222, 1.2, 0, 'no_barco:0');
   };
   yield abre(1.05);
   yield trecho16(5.2, (k, t) => {
     ceu16(164, t);
     mar16(164, t, VH, 58 * k);
-    fortaleza16(VW * (.56 - k * .06), 165, VW * (.31 + k * .084), t);
+    fortaleza16(VW * (.52 - k * .055), 198 + 10 * k, VW * (.39 + k * .086), t);
     barco16(VW * (.10 + suave16(k) * .09), 221 - k * 7, 1.22, t, 'no_barco:' + (k > .76 ? 2 : 0), v);
   }, (t, dt) => {
     v = Math.max(.02, 1 - Math.max(0, (t - 2) / 3.15));
@@ -30,7 +30,7 @@ function* chegada16() {
     const y = 176;
     ceu16(151, t + 5);
     mar16(151, t + 5);
-    fortaleza16(VW * .46, 153, VW * .48, t + 5);
+    fortaleza16(VW * .43, 237, VW * .53, t + 5);
     const x = VW * .27 - 156;
     barco16(x, y, 2.45, t + 1, null, 0);
     const passo = suave16(cl((k - .38) / .62, 0, 1));
@@ -45,7 +45,7 @@ function* chegada16() {
     const x = VW * .27 - 156;
     ceu16(151, t + 9.4);
     mar16(151, t + 9.4);
-    fortaleza16(VW * .46, 153, VW * .48, t + 9.4);
+    fortaleza16(VW * .43, 237, VW * .53, t + 9.4);
     barco16(x, 176, 2.45, t + 5.4, null, 0);
     const salto = cl(k / .78, 0, 1);
     const px = x + 312 + 112 * salto;
@@ -75,8 +75,7 @@ function* chegada16() {
     const px = VW * (.34 + perto * .19);
     ceu16(139, t + 11);
     mar16(139, t + 11, VH, t * 58);
-    fortaleza16(VW * (.40 - perto * .29), 153 + perto * 44, VW * (.46 + perto * .65), t + 11);
-    holofote16(VW * .73, 112, 270, t + 5, .35);
+    fortaleza16(VW * (.43 - perto * .32), 237 + perto * 41, VW * (.53 + perto * .32), t + 11);
     espuma16(px - 116, nivel + 5, t, 100, .62);
     cx.save();
     cx.beginPath();
