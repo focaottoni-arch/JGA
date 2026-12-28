@@ -1,12 +1,17 @@
 function* procuraEdgar16() {
   if (!REVER && !Number.isFinite(valorRelogio16())) { comeca(2); return; }
   ROT.semPular = 1;
-  if (REVER) {
+  if (REVER) {   // rever: as cenas do capítulo, sem as partes jogáveis
     const t = S.eps[16]?.relogio;
     if (Number.isFinite(t)) REVER.relogio = t;
-    const amb = montaInterior16(983, 235, 2, true);
+    const amb = montaInterior16(838, 850, 1, true);
     yield abre(.38);
-    yield* encontraEdgar16(amb, amb.gente.find(p => p.e === 'edgar16'));
+    const preso = amb.gente.find(p => p.e === 'preso16'), eu = yield* aproxima16(amb, preso);
+    yield* encontroNaQuadra16(amb, preso, eu);
+    yield some2(.3);
+    const final = montaInterior16(1359, 711, 2, true);
+    yield* deduz16(final, progressoEdgar16());
+    yield* encontraEdgar16(final, final.gente.find(p => p.e === 'edgar16'));
     return;
   }
 
@@ -15,6 +20,7 @@ function* procuraEdgar16() {
   atalhoRelogio16 = false;
   yield abre(.35);
   while (true) {
+    if (investigacaoCompleta16(busca) && !busca.deduziu) yield* deduz16(amb, busca);
     MODO = 'anda';
     let pedido = null;
     const quadro = buscaFrame16(amb, busca, a => { pedido = a; });
@@ -28,21 +34,9 @@ function* procuraEdgar16() {
     MODO = 'cut';
     L.j.mov = 0;
 
-    if (pedido.tipo === 'pulso') {
-      yield* mostraPulsoDeNovo16(amb);
-    } else if (pedido.tipo === 'edgar') {
-      if (qtdPistas16(busca) < 2) {
-        yield falaInterior16(amb, null, 'Falta confirmar que é o Edgar. Quem frequenta a galeria pode saber onde ele costuma ficar.');
-        continue;
-      }
-      const deducao = yield falaInterior16(amb, null, 'Qual detalhe confirma que este é o Edgar?', [
-        '1  ·  O caderno verde na mesa do fundo', '2  ·  A ficha junto ao balcão',
-      ]);
-      if (deducao !== 0) {
-        yield falaInterior16(amb, null, 'A ficha é de devolução. As duas pistas apontam para a mesa do fundo.');
-        continue;
-      }
-      cena.acao = null;
+    if (pedido.tipo === 'pulso') yield* mostraPulsoDeNovo16(amb);
+    else if (pedido.tipo === 'painel') yield* painelInvestigacao16(amb, busca);
+    else if (pedido.tipo === 'edgar') {
       yield* encontraEdgar16(amb, pedido.ator);
       busca.achou = true;
       S.fita[ROT.k] = 1;
@@ -57,19 +51,11 @@ function* procuraEdgar16() {
         olha(L.j, a.x-L.j.x, a.y-L.j.y);
         cam((L.j.x+a.x)/2, (L.j.y+a.y)/2 - 4, 1, 4);
       }
-      yield falaInterior16(amb, a, pedido.texto);
-      if (pedido.pista && !busca.pistas[pedido.pista]) {
-        busca.pistas[pedido.pista] = true;
-        som('notaInterna16');
-        salva();
-        cena.frente = () => {
-          caixa(VW/2-154, 53, 308, 39, '#263834');
-          txt('PISTA ANOTADA', VW/2, 64, { t:15, a:'center', c:'#b7c9a7' });
-          txt(OBJETIVO_INTERIOR16[pedido.pista], VW/2, 80, { t:20, a:'center', w:278, c:'#eee8cc' });
-        };
-        yield esperaInterior16(amb, .82);
-        cena.frente = null;
-      }
+      if (ATIVIDADES16[pedido.tipo]) {
+        const [pista, faz] = ATIVIDADES16[pedido.tipo];
+        const certo = yield* faz(amb, busca, a);
+        if (certo) yield* confirmaPista16(amb, busca, pista);
+      } else yield falaInterior16(amb, a, pedido.texto);
     }
   }
 }

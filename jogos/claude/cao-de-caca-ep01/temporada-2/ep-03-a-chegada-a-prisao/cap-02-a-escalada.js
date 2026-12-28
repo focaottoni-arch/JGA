@@ -36,6 +36,11 @@ function pintaEscalada16(r, quadro, dt) {
   sprite16(cx, 'l16', 1, pose, x, y, { zoom: 2.68, espelho });
 }
 
+function comandoEscalada16() {
+  if (Entrada.toque()) return 'Alterne A e B quando o marcador passar no centro';
+  return 'Alterne as duas mãos quando o marcador passar no centro';
+}
+
 function painelEscalada16(r, pulsa) {
   const w = Math.min(350, VW - 138);
   const x = (VW - w) / 2;
@@ -55,8 +60,8 @@ function painelEscalada16(r, pulsa) {
   const bw = Math.min(182, VW - 270);
   const bx = (VW - bw) / 2;
   const corJanela = janela ? '#c4e2cb' : '#78929c';
-  const instrucao = !r.batidas && r.t < .64 ? 'Alterne A e B quando o marcador passar no centro' :
-    pausa ? 'RESPIRA' : 'PRÓXIMA MÃO  ' + r.espera;
+  const instrucao = !r.batidas && r.t < .64 ? comandoEscalada16() :
+    pausa ? 'RESPIRA' : Entrada.toque() ? 'PRÓXIMA MÃO  ' + r.espera : 'PRÓXIMA MÃO';
   caixa(bx - 28, VH - 80, bw + 56, 57, '#1a2633', { a: .93 });
   txt(instrucao, VW / 2, VH - 68, { t: !r.batidas && r.t < .64 ? 13 : 16, a: 'center',
     w: bw + 40, c: '#e4e7dd' });
@@ -72,8 +77,15 @@ function painelEscalada16(r, pulsa) {
     t: 17, a: 'center', c: /Perfeito|No ritmo/.test(r.resultado) ? '#bce2c9' : '#f6b198',
   });
 
+  Entrada.usaDirecao();
   for (const [letra, cx0] of [['A', 76], ['B', VW - 76]]) {
     const ativo = letra === r.espera;
+    if (!Entrada.toque()) {   // sem botões na tela: só o aviso da próxima mão, com o botão certo
+      cx.globalAlpha = ativo ? 1 : .35;
+      Entrada.glifo(Entrada.codigo('mao' + letra), cx0, VH - 52, ativo && janela ? 44 : 38, 1);
+      cx.globalAlpha = 1;
+      continue;
+    }
     const pressionado = area(cx0 - 54, VH - 99, 108, 91, () => pulsa(letra), 'escalada-' + letra, { ja: 1 });
     const c = ativo ? (janela ? '#a4c6bb' : '#537575') : '#384755';
     caixa(cx0 - 47, VH - 85, 94, 66, c, { press: pressionado ? 3 : 0 });

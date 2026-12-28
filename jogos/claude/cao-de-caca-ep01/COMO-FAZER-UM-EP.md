@@ -82,6 +82,7 @@ Cada parte de gameplay deve ter algo que a anterior não tinha: um objeto que ca
 | `temporada-*/ep-*/img/`, `motor/img/` e `dados*.js` | Saída do ateliê. Não edite à mão |
 | `motor/luta.js`, `temporada-1/ep-06-o-preco-da-informacao/lutadores-da-arena.js` | Regras da luta. Não desenham nada |
 | `motor/tela.js` | Desenho do mundo, câmera, efeitos |
+| `motor/controles.js` | Toque, controle, teclado e mouse. Botão novo: `botaoG(..., 'acao')` e uma linha em `PERFIS`. Nunca leia tecla direto no episódio; instrução de tela passa por `comoFaz()` |
 | `motor/roteiro.js` | Motor das cenas |
 | `temporada-*/ep-*/` | As cenas de cada episódio, um arquivo por capítulo. Veja [GUIA.md](GUIA.md) |
 | `motor/som.js`, `motor/voz.js` | Sons, músicas e fala em barulhinhos, tudo gerado por código |

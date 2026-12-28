@@ -1,4 +1,4 @@
-function* asQuatroHoras16(j, e) {
+function* acertaRelogio16(j, e) {
   const eu = ator('l16', j.x, j.y, j.dir);
   const guarda = ator('n16', e.x, e.y, e.dir);
   guarda.sobre = -6;

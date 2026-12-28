@@ -4,6 +4,47 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.5.0 · EP. 03, Unidade 7, investigação e controles
+
+### Controles, em todos os episódios
+
+- Funciona com controle PlayStation, Xbox ou genérico, com teclado e mouse e com o toque. O jogo percebe a troca no meio da partida, sem reiniciar.
+- Com controle ou teclado, os botões virtuais somem e a tela mostra só as dicas com o símbolo certo do aparelho. Tocou na tela, eles voltam.
+- Todos os menus, conversas e quebra-cabeças andam pelo direcional, com a opção escolhida em destaque. X/A confirma, círculo/B volta.
+- **Ajustes > Controles:** troca de cada botão, aviso quando o botão já era de outra ação, sensibilidade, zona morta, câmera invertida, vibração, restaurar padrão e modo fixo (só toque, só controle ou só teclado). Cada aparelho guarda a própria configuração.
+- Perfis separados para movimento, luta, perseguição, infiltração, escalada, direção e basquete. O perfil troca sozinho.
+- Se o controle desconecta no meio do jogo, os comandos param, a partida pausa e o progresso fica salvo.
+- **Conferido só com aparelhos simulados** (PlayStation, Xbox, teclado, mouse e toque). Falta testar com controle de verdade, por Bluetooth e por cabo.
+
+### Prisão
+
+- A prisão virou a **Unidade 7** inteira: docas, controle e revista, blocos A, B, C e D, refeitório, cozinha, academia, pátio com quadra, biblioteca, enfermaria, laboratório, vigilância, isolamento e acesso ao esgoto (os dois últimos trancados).
+- Na chegada pelo mar, a prisão, o barco e o 17 ficaram na mesma escala.
+- Encostar no batente de uma porta não trava mais: o 17 desliza para o vão.
+
+### Investigação do Dr. Edgar
+
+As cinco pistas são obrigatórias e valem em qualquer ordem. O Edgar só aparece depois das cinco e da cena de dedução. O painel mostra o que já foi encontrado.
+
+| Pista | Situação |
+|---|---|
+| O caderno verde (Ivo, refeitório) | Preservada e reformulada: agora é uma conversa com escolhas |
+| A mesa do fundo (biblioteca) | Preservada e reformulada: agora se examina a mesa de perto |
+| O bilhete rasgado (biblioteca) | Criada: juntar os pedaços |
+| A ficha 0417 (controle e revista) | Criada: achar a ficha certa no arquivo |
+| A dica do presidiário (quadra) | Criada: vencer o basquete |
+
+### Basquete
+
+- X1 até 7 pontos contra um presidiário no pátio, com posse alternada, cestas de 1 e 2 pontos, drible, enterrada, roubo, bloqueio e marcação. A dificuldade acompanha a do jogo.
+- Lembrança do 17 no treinamento da CCA e enterrada decisiva animada. Perdeu, pode pedir revanche quantas vezes quiser.
+
+### Relógio
+
+- O prazo passou a ser de **01:30:00**, em tempo real, e só aparece depois que o guarda cai.
+- Cutscene, conversa e pausa não gastam tempo. O basquete e as pistas gastam. Avisos aos 30, 15 e 5 minutos e ao último minuto.
+- Saves antigos mantêm a mesma parte do prazo que ainda tinham. Vencer o guarda de novo começa a missão do zero, com relógio cheio e sem pistas.
+
 ## v3.4.9 · EP. 03, reformulação da arte
 
 - A prisão virou um prédio só. O 17 passa de um ambiente para o outro por portas de verdade, que abrem e fecham. Saíram o botão IR, os símbolos no chão e as etiquetas de porta.

@@ -1,5 +1,5 @@
-"""Monta o APK de teste sem o Android SDK: reaproveita classes.dex/recursos do APK oficial (Principal.java e res/ não mudaram),
-troca os assets, ajusta o manifesto binário e assina no esquema v2."""
+"""Monta o APK de teste: compila Principal.java (javac + dalvik-exchange, sem o SDK completo), reaproveita os recursos do APK oficial
+(res/ não mudou), troca os assets, ajusta o manifesto binário e assina no esquema v2."""
 import struct,zipfile,hashlib,os,sys
 from cryptography.hazmat.primitives import serialization as S,hashes
 from cryptography.hazmat.primitives.asymmetric import rsa,padding
@@ -60,10 +60,24 @@ def manifesto(d,troca,code):
         p+=l
     assert feito==1
     return struct.pack('<HHI',3,8,8+len(pool)+len(resto))+pool+bytes(resto)
+def compila():
+    # Mesmos passos do montar.sh. No Ubuntu: apt install default-jdk-headless dalvik-exchange libandroid-23-java
+    import subprocess,tempfile
+    jar=os.environ.get('ANDROID_JAR','/usr/lib/android-sdk/platforms/android-23/android.jar')
+    with tempfile.TemporaryDirectory() as t:
+        os.makedirs(t+'/molde/android/webkit'); os.makedirs(t+'/moldec'); os.makedirs(t+'/cls')
+        m=t+'/molde/android/webkit/RenderProcessGoneDetail.java'; open(m,'w').write('package android.webkit; public abstract class RenderProcessGoneDetail { }')
+        j=['javac','-nowarn','-source','8','-target','8','-encoding','UTF-8','-bootclasspath']
+        subprocess.run(j+[jar,'-d',t+'/moldec',m],check=True,stderr=subprocess.PIPE)
+        r=subprocess.run(j+[jar+':'+t+'/moldec','-d',t+'/cls',R+'android/src/jogo/surpresa/Principal.java'],stderr=subprocess.PIPE,text=True)
+        if r.returncode: sys.exit(r.stderr)
+        subprocess.run(['dalvik-exchange','--dex','--min-sdk-version=24','--output='+t+'/classes.dex',t+'/cls'],check=True)
+        return open(t+'/classes.dex','rb').read()
 def monta(sai,pacote,nome,versao,code,chave):
     z=zipfile.ZipFile(R+'cao-de-caca.apk'); itens=[('AndroidManifest.xml',manifesto(z.read('AndroidManifest.xml'),{'jogo.caodecaca':pacote,'3.4.5':versao,'Cão de Caça':nome},code))]
     for n in z.namelist():
-        if n.startswith('res/') or n in('resources.arsc','classes.dex'): itens.append((n,z.read(n)))
+        if n.startswith('res/') or n=='resources.arsc': itens.append((n,z.read(n)))
+    itens.append(('classes.dex',compila()))
     for raiz in['index.html','motor','fonte']+sorted(x for x in os.listdir(R) if x.startswith('temporada-')):
         for dp,dn,fs in ([('',[],[raiz])] if raiz=='index.html' else os.walk(R+raiz)):
             for f in sorted(fs):

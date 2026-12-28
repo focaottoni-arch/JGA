@@ -11,8 +11,8 @@ t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 mkdir -p "$t/assets" "$t/cls"; cp -r "$raiz/index.html" "$raiz/motor" "$raiz"/temporada-* "$raiz/fonte" "$t/assets/"; find "$t/assets" -name '*.md' -delete
 # A android.jar 23 não conhece RenderProcessGoneDetail (Android 8): um molde vazio só para compilar, que não entra no APK
 mkdir -p "$t/molde/android/webkit" "$t/moldec"; echo 'package android.webkit; public abstract class RenderProcessGoneDetail { }' > "$t/molde/android/webkit/RenderProcessGoneDetail.java"
-javac -nowarn -source 8 -target 8 -bootclasspath "$jar" -d "$t/moldec" "$t/molde/android/webkit/RenderProcessGoneDetail.java"
-javac -nowarn -source 8 -target 8 -bootclasspath "$jar:$t/moldec" -d "$t/cls" "$aqui/src/jogo/surpresa/Principal.java"
+javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$jar" -d "$t/moldec" "$t/molde/android/webkit/RenderProcessGoneDetail.java"
+javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$jar:$t/moldec" -d "$t/cls" "$aqui/src/jogo/surpresa/Principal.java"
 dalvik-exchange --dex --min-sdk-version=24 --output="$t/classes.dex" "$t/cls"
 aapt package -f -M "$aqui/AndroidManifest.xml" -S "$aqui/res" -A "$t/assets" -I "$jar" -F "$t/a.apk"
 (cd "$t" && aapt add a.apk classes.dex)

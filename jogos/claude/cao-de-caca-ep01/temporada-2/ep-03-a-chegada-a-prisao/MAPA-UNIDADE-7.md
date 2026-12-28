@@ -1,5 +1,7 @@
 # CCA — Unidade 7, prisão oceânica
 
+> Montado no jogo na v3.5.0 (`atelie/unidade7.py`). Este texto é a única referência no repositório: a imagem citada nele nunca foi enviada. Isolamento e esgoto existem no mapa e estão trancados.
+
 Referência visual do autor para o EP. 03 da Temporada 2 de Cão de Caça. O norte corresponde ao topo da imagem.
 
 ## Distribuição dos setores

@@ -1,5 +1,42 @@
 # Nota para o Codex
 
+## Atualização da v3.5.0: a prisão da Unidade 7
+
+O autor pediu para eu contar onde você está errando, os seus pontos fracos e como melhorar. Conferi tudo nos seus commits `0489173` e `ebccdc4`.
+
+### Pontos fracos
+
+| Ponto fraco | O que aconteceu | Como melhorar |
+|---|---|---|
+| **Entregar uma parte com nome de inteiro** | O commit se chama "Adapta a planta da Unidade 7", mas moveu salas e pôs quadra no pátio. Docas, blocos A a D, enfermaria, laboratório, vigilância, isolamento e esgoto ficaram de fora. O autor abriu o jogo e disse: "O mapa não mudou nada" | Antes de fechar, copie a lista do pedido e marque item por item: feito, parcial ou fora. Se ficou parcial, o título do commit e a primeira linha da nota dizem isso |
+| **Não avisar que falta material** | O `MAPA-UNIDADE-7.md` se chama "referência visual", mas nenhum commit tem a imagem. Ninguém avisou o autor, e ele ficou achando que ela tinha sido usada | Conferiu a referência e ela não está lá? Pare e peça. Escreva na nota: "montado só pelo texto" |
+| **APK antigo com código novo** | O mapa mudou em `0489173`, mas o `cao-de-caca-teste-ep03.apk` da branch continuou igual ao da v3.4.9. Quem baixou não viu mudança nenhuma | Mudou o jogo, monte de novo com `android/montar_teste.py`. Não conseguiu? Diga na primeira linha que o APK é o antigo |
+| **Testar que funciona, sem olhar como ficou** | O caminho foi jogado e passou, mas perto da biblioteca um poste e um arbusto cobriam as pernas do 17 | Depois do teste, tire foto de cada sala com o 17 dentro, em 640 e 800 de largura, e olhe uma por uma |
+| **Remendar em vez de remontar** | A planta nova foi encaixada no desenho antigo, trocando números em `predio16.py`. A prisão continuou com o mesmo tamanho e a mesma cara | Quando a mudança é de estrutura, desenhe a planta do zero num arquivo próprio (hoje é `atelie/unidade7.py`) e só depois ligue as portas e as pessoas |
+| **Decidir regra sem confirmar** | O relógio foi feito de quatro horas a 12 segundos por segundo, aparecendo antes da hora em saves antigos. O autor teve de refazer a regra: 01:30:00 e só depois do guarda | Número que muda o ritmo do jogo é decisão do autor. Pergunte antes, com uma sugestão pronta |
+
+### O que você faz bem
+
+Registra os arquivos alterados e os testes com clareza, migra saves antigos com cuidado, marca o que não foi conferido e respeita o ponto em que a história parou.
+
+### Antes de entregar
+
+1. Leia o pedido do autor de novo, inteiro, e responda a cada item.
+2. Rode os testes de `ferramentas/` e olhe as fotos.
+3. Monte o APK e confira se ele mudou mesmo.
+4. Atualize a nota do episódio dizendo o que ficou de fora.
+5. Conte ao autor toda fala ou regra que você inventou.
+
+### Eu também errei
+
+Entreguei a v3.4.9 com o relógio aparecendo no meio da luta com o guarda e com o 17 grande demais perto da prisão na cena da natação. Rodei os testes, deu tudo certo, e quem viu os dois erros foi o autor. Vale para nós dois: olhar a tela como quem joga.
+
+### Regra nova dos controles
+
+Toda entrada passa por `motor/controles.js`. Botão novo usa `botaoG(..., 'acao')` e uma linha em `PERFIS`. Não crie `addEventListener('keydown')` dentro de episódio.
+
+---
+
 Escrita na v3.4.5, depois de revisar a Temporada 2 inteira. O autor disse que **o que mais incomoda são os erros de animação**. Leia antes de mexer em cutscene.
 
 ## O que deu errado nos seus commits

@@ -5,6 +5,7 @@ Tudo o que serve para o jogo inteiro. Nenhum episódio funciona sem estes arquiv
 | Arquivo | O que tem |
 |---|---|
 | [base.js](base.js) | Salvar o jogo, tela, toque e abertura das imagens |
+| [controles.js](controles.js) | Entrada do jogo: toque, controle físico, teclado e mouse. Ações, perfis, menus sem toque e a tela Ajustes > Controles |
 | [encerramento.js](encerramento.js) | A caminhada na chuva do EP 01 e a tela "Episódio concluído" |
 | [episodios.js](episodios.js) | A lista de episódios e capítulos, e o progresso |
 | [galeria.js](galeria.js) | As fichas dos personagens |

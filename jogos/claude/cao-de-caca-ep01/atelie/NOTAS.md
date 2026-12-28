@@ -201,11 +201,12 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 ## Temporada 2 · EP 03 — A Chegada à Prisão, Parte 01 (índice interno 16)
 
 - `atelie/ep16.py` cria as poses e o cenário. As tiras de `atelie/ep16-sprites/` ficam divididas por personagem, ação e direção. As quatro direções entram nas folhas de `temporada-2/ep-03-a-chegada-a-prisao/img/` usadas pelo jogo.
-- A natação é cinematográfica. A escalada tem 72 movimentos e usa `ritmo-da-escalada.js`. O guarda mantém a pose de nocaute no lugar onde caiu. O relógio começa em 04:00:00 durante a ativação, e o tempo restante fica em `S.eps[16].relogio`.
+- A natação é cinematográfica. A escalada tem 72 movimentos e usa `ritmo-da-escalada.js`. O guarda mantém a pose de nocaute no lugar onde caiu. O relógio começa em 01:30:00 durante a ativação, e o tempo restante fica em `S.eps[16].relogio`.
 - Leia a [nota para o Claude](../temporada-2/ep-03-a-chegada-a-prisao/NOTA-PARA-O-CLAUDE.md) para os caminhos de integração e os pontos de continuidade. O EP permanece em desenvolvimento ao fim desta parte.
 
 ## Temporada 2 · EP 03 — Dentro da prisão, Parte 02
 
+- `atelie/unidade7.py` guarda a planta da Unidade 7 (salas, portas, móveis e luzes). `atelie/basquete16.py` gera os sprites do basquete, com poses próprias. `atelie/cenas16.py` gera a lembrança da CCA, a mesa de perto e a prisão vista do mar.
 - `atelie/predio16.py` gera o prédio inteiro da prisão (pisos, paredes, portas, luz, móveis e colisão). `atelie/objetos16.py` desenha cada objeto e seus quadros. `atelie/pincel16.py` guarda paletas, pincéis e letras. `atelie/terraco16.py` gera o terraço, a muralha, o cais e a janela. `atelie/pessoas_interno16.py` gera folhas por personagem e tiras de origem separadas por ação e direção. O material de origem fica em `atelie/ep16-interior/`.
 - O Dr. Edgar tem 50 anos, cabelo branco rente, óculos retangulares e uniforme de detento. O passado dele é mantido em continuidade na nota para o Claude. A cena da biblioteca termina antes do diálogo com 17.
-- O tempo do episódio usa `relogio-da-missao.js` depois do acionamento, com valor inicial de 04:00:00 e ritmo de 12 segundos de missão por segundo real. O relógio trava em 00:00:00, e o jogo segue à espera da decisão do autor sobre essa consequência.
+- O tempo do episódio usa `relogio-da-missao.js` depois do acionamento, com valor inicial de 01:30:00, em tempo real, parado em cutscenes, conversas e pausas. O relógio trava em 00:00:00, e o jogo segue à espera da decisão do autor sobre essa consequência.

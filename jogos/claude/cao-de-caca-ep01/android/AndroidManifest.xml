@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="jogo.caodecaca" android:versionCode="35" android:versionName="3.4.9">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="jogo.caodecaca" android:versionCode="36" android:versionName="3.5.0">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+  <uses-feature android:name="android.hardware.gamepad" android:required="false"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
   <application android:label="Cão de Caça" android:icon="@drawable/icone" android:allowBackup="true" android:largeHeap="true" android:hardwareAccelerated="true" android:theme="@style/Tema">
     <activity android:name="jogo.surpresa.Principal" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>

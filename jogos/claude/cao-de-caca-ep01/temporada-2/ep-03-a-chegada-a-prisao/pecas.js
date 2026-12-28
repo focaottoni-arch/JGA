@@ -153,19 +153,16 @@ function holofote16(x, y, h, t, forca = 1) {
   ret16(x - 1, y - 1, 3, 2, '#d8d0a7');
 }
 
+// A Unidade 7 vista do mar. h é a linha da água. Em planos próximos ela é maior que a tela e o alto fica fora do quadro.
+const VIGIAS_MAR16 = [[207, 60], [463, 60], [79, 38], [603, 38]];
 function fortaleza16(x, h, largura, t) {
-  const im = IMG['prisao-distante16'];
-  // A tomada mantém os telhados dentro das tarjas em telas ultralargas.
-  const escala = Math.min(largura / im.width, (h - 32) / im.height);
-  const altura = im.height * escala;
-  const y = h - altura;
-  const larguraVisivel = im.width * escala;
-  cx.drawImage(im, Math.round(x), Math.round(y), larguraVisivel, altura);
-  cx.drawImage(IMG.torres16, Math.round(x), Math.round(y), larguraVisivel, altura);
-  const brilho = cl(escala * 1.25, .26, .85);
-  for (const [i, [lx, ly]] of VIGIAS16.entries()) {
-    holofote16(x + lx * escala, y + ly * escala, (156 + 16 * i) * escala, t + i * 4, brilho);
-  }
+  const im = IMG['prisao-do-mar16'];
+  if (!im) return;
+  const e = largura / im.width, y = h - 226 * e;
+  cx.imageSmoothingEnabled = false;
+  cx.drawImage(im, Math.round(x), Math.round(y), Math.round(im.width * e), Math.round(im.height * e));
+  const brilho = cl(e * .8, .26, .7);
+  VIGIAS_MAR16.forEach(([lx, ly], i) => { if (y + ly * e > -20) holofote16(x + lx * e, y + ly * e, (150 + 14 * i) * e, t + i * 4, brilho); });
 }
 
 function barco16(x, y, escala, t, pose, rastro = 1) {

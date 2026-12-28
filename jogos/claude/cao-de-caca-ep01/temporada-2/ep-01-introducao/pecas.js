@@ -117,6 +117,7 @@ function cabine14(p) {
   };
 }
 function seta14(x, lado, p) {
+  Entrada.usaDirecao(); if (!Entrada.toque()) { Entrada.botao(lado < 0 ? 'faixaE' : 'faixaD', lado < 0 ? 'ESQUERDA' : 'DIREITA'); return; }
   const y = VH - 92, w = 98, h = 76, k = area(x, y, w, h, () => { faixa14(p, lado); som('menu', .72); }, lado < 0 ? 'esq14' : 'dir14'); caixa(x, y, w, h, '#2c2834', { press: k ? 2 : 0, a: .82 }); const m = x + w / 2, v = y + h / 2; forma14(cx, '#0c0a12', [[m + lado * 19, v], [m - lado * 12, v - 21], [m - lado * 12, v + 21]]); forma14(cx, k ? '#ffe08c' : '#f4e8d8', [[m + lado * 15, v], [m - lado * 9, v - 16], [m - lado * 9, v + 16]]);
 }
 function hud14(p, sai) {

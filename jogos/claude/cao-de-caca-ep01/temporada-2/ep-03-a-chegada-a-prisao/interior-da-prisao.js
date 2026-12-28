@@ -1,22 +1,34 @@
 // O interior é um prédio só (mapas-interior.js): anda-se de uma sala para a outra passando pelas portas.
 const ACOES_AMBIENTE16 = {
-  entrada: { som: 'marNoAlto16', passo: 6, oceano: 1 },
-  galeria: { som: 'corredorInterno16', passo: 7 },
+  docas: { som: 'marNoAlto16', passo: 5.2, oceano: 1 },
+  passarela: { som: 'marNoAlto16', passo: 5.2, oceano: 1 },
+  controle: { som: 'arquivoInterno16', passo: 6.4 },
   celas: { som: 'corredorInterno16', passo: 9 },
+  celasb: { som: 'corredorInterno16', passo: 8 },
+  celasc: { som: 'corredorInterno16', passo: 10 },
+  celasd: { som: 'corredorInterno16', passo: 9 },
   refeitorio: { som: 'bandejaInterna16', passo: 4.6 },
-  biblioteca: { som: 'paginaInterna16', passo: 5.8 },
+  cozinha: { som: 'bandejaInterna16', passo: 3.8 },
   academia: { som: 'academiaInterna16', passo: 4.3 },
-  terraco: { som: 'marNoAlto16', passo: 5.7, oceano: 1 },
+  galeria: { som: 'corredorInterno16', passo: 7 },
   patio: { som: 'marNoAlto16', passo: 5.7, oceano: 1 },
-  administracao: { som: 'arquivoInterno16', passo: 6.4 },
+  biblioteca: { som: 'paginaInterna16', passo: 5.8 },
+  enfermaria: { som: 'corredorInterno16', passo: 8 },
+  laboratorio: { som: 'arquivoInterno16', passo: 7 },
+  vigilancia: { som: 'arquivoInterno16', passo: 5 },
+  isolamento: { som: 'corredorInterno16', passo: 11 },
+  esgoto: { som: 'marNoAlto16', passo: 5, oceano: 1 },
 };
-// x, y e direção de quem retoma um save antigo em cada setor.
+// x, y e direção de quem retoma um save antigo em cada setor. Os nomes no fim são das plantas anteriores.
 const CHEGADA16 = {
-  galeria: [450, 478, 1], celas: [402, 238, 1], biblioteca: [816, 238, 1], administracao: [608, 238, 1],
-  refeitorio: [328, 458, 3], patio: [632, 465, 2], terraco: [890, 458, 2], academia: [430, 636, 0], entrada: [690, 636, 0],
+  docas: [804, 150, 0], controle: [804, 440, 0], celas: [527, 470, 0], celasb: [1081, 470, 0], galeria: [804, 620, 0], patio: [804, 930, 1],
+  refeitorio: [440, 676, 3], cozinha: [440, 934, 3], academia: [440, 1174, 3],
+  biblioteca: [1166, 666, 2], enfermaria: [1166, 876, 2], laboratorio: [1166, 1060, 2], vigilancia: [1166, 1248, 2], celasc: [527, 1450, 0], celasd: [1081, 1450, 0],
 };
-const MAR_EM_VOLTA16 = [[0, 592, 96, 268], [96, 816, 388, 44], [484, 784, 364, 76], [848, 698, 388, 162], [1097, 0, 139, 260]];
-const TRANSPARENTES16 = new Set(['arvore', 'posto', 'varal']);
+Object.assign(CHEGADA16, { administracao: CHEGADA16.controle, terraco: CHEGADA16.patio, entrada: CHEGADA16.docas });
+// O mar se mexe fora do quebra-mar. Perto da muralha a espuma já está pintada no fundo.
+const MAR_EM_VOLTA16 = [[0, 0, 1608, 86], [0, 86, 612, 118], [996, 86, 612, 118], [0, 204, 66, 1536], [1540, 204, 68, 1536], [66, 1668, 1474, 72]];
+const TRANSPARENTES16 = new Set(['arvore', 'posto', 'varal', 'tabela', 'poste-quadra', 'poste', 'torre']);
 
 const ORDEM_SETORES16 = ['patio', ...Object.keys(PREDIO16.salas).filter(k => k !== 'patio')];
 const salaEm16 = (x, y) => ORDEM_SETORES16.find(k => {
@@ -27,7 +39,8 @@ const salaEm16 = (x, y) => ORDEM_SETORES16.find(k => {
 function peca16(g, i, quadro, x, y, al = 1) {
   const p = PREDIO16.pecas[i], im = IMG.moveis16;
   if (!im) return;
-  const [sx, sy, w, h, dx, dy] = p[quadro % p.length];
+  const [sx, sy, w, h, dx, dy] = p[quadro % p.length], oy = cena.cam.oy || 0;
+  if (y + dy > oy + MH / cena.cam.z + 4 || y + dy + h < oy - 4) return;
   if (x + dx > MW / cena.cam.z + 4 || x + dx + w < -4) return;
   const X = Math.round(x + dx), Y = Math.round(y + dy), copa = al < 1 ? Math.round(h * .56) : 0;
   if (copa) {   // só a parte de cima fica transparente
@@ -54,10 +67,13 @@ function pintaMar16(g, ox, t) {
   }
 }
 
+// O pátio e o corredor em volta dividem a mesma luz; as docas e a passarela também.
+const claro16 = (k, atual) => k === atual || (k === 'galeria' && atual === 'patio') || !!PREDIO16.salas[k].ceu;
+
 function montaInterior16(x, y, d = 1, jogador = false) {
   cenario('predio16', x, y - 8, 1);
   const amb = { chave: salaEm16(x, y) || 'galeria', t: 0, proximo: 1.1, gente: [], foco: { x, y }, escuro: {}, imgs: '', espera: 0 };
-  for (const k in PREDIO16.salas) amb.escuro[k] = k === amb.chave || (k === 'galeria' && amb.chave === 'patio') ? 0 : 1;
+  for (const k in PREDIO16.salas) amb.escuro[k] = claro16(k, amb.chave) ? 0 : 1;
   amb.portas = PREDIO16.portas.map(p => ({ ...p, k: 0, aberta: false, chapa: [...p.s] }));
   const quadro = m => Math.floor(amb.t * m[4] + m[5]);
   const some = new Map();
@@ -83,8 +99,7 @@ function montaInterior16(x, y, d = 1, jogador = false) {
   cena.extra = (g, ox) => {
     // As outras salas ficam na penumbra e acendem quando a porta é atravessada.
     for (const k in PREDIO16.salas) {
-      // O pátio e o corredor em volta compartilham luz e circulação.
-      if (k === 'patio') continue;
+      if (k === 'patio') continue;   // já está dentro do corredor
       const v = amb.escuro[k];
       if (v < .02) continue;
       const [a, b, c, e] = PREDIO16.salas[k].r;
@@ -93,44 +108,84 @@ function montaInterior16(x, y, d = 1, jogador = false) {
     }
     pintaAr16(g, ox, amb);
   };
-  for (const [sala, itens] of Object.entries(PESSOAS_INTERIOR16)) for (const item of itens) amb.gente.push(pessoaInterior16(item, sala));
-
-  if (jogador) {
-    HEROI = 'u16';
-    J(x, y, d);
-    for (const p of amb.portas) L.sol.push(p.chapa);
-    if (bate(L, x, y)) {
-      busca: for (let r = 8; r < 120; r += 8) for (let i = 0; i < 16; i++) {
-        const X = x + Math.cos(i * Math.PI / 8) * r, Y = y + Math.sin(i * Math.PI / 8) * r;
-        if (!salaEm16(X, Y) || bate(L, X, Y)) continue;
-        L.j.x = X; L.j.y = Y;
-        break busca;
-      }
-    }
-    cena.calma = .8;
-    L.cam12 = c => {
-      c.ax = L.j.x + (L.j.mov ? L.j.ux * 14 : 0);
-      c.ay = L.j.y + 3 + (L.j.mov ? L.j.uy * 10 : 0);
-      c.az = 1;
-    };
+  for (const [sala, itens] of Object.entries(PESSOAS_INTERIOR16)) for (const item of itens) {
+    if (item.se && !item.se()) continue;   // o Edgar só está na biblioteca depois das cinco pistas
+    amb.gente.push(pessoaInterior16(item, sala));
   }
+
+  if (jogador) devolveJogador16(amb, x, y, d);
   arrumaInterior16(amb, 0);
   Som.mar(ACOES_AMBIENTE16[amb.chave].oceano ? .28 : .022);
   Som.brisa(ACOES_AMBIENTE16[amb.chave].oceano ? .37 : .05);
   return amb;
 }
 
+// Coloca o jogador andando no prédio. Se o ponto estiver ocupado, usa o lugar livre mais perto.
+function devolveJogador16(amb, x, y, d) {
+  HEROI = 'u16';
+  const mais = cena.mais;
+  J(x, y, d);
+  cena.mais = mais;
+  for (const p of amb.portas) L.sol.push(p.chapa);
+  if (bate(L, x, y)) {
+    busca: for (let r = 8; r < 120; r += 8) for (let i = 0; i < 16; i++) {
+      const X = x + Math.cos(i * Math.PI / 8) * r, Y = y + Math.sin(i * Math.PI / 8) * r;
+      if (!salaEm16(X, Y) || bate(L, X, Y)) continue;
+      L.j.x = X; L.j.y = Y;
+      break busca;
+    }
+  }
+  cena.calma = .8;
+  L.cam12 = c => {
+    c.ax = L.j.x + (L.j.mov ? L.j.ux * 14 : 0);
+    c.ay = L.j.y + 3 + (L.j.mov ? L.j.uy * 10 : 0);
+    c.az = 1;
+  };
+}
+
+// Encostou na quina de uma porta: o 17 desliza para o vão em vez de parar no batente.
+function contornaQuina16(dt) {
+  const j = L.j, reto = Math.abs(C.dy) > Math.abs(C.dx), s = Math.sign(reto ? C.dy : C.dx);
+  if (Math.hypot(C.dx, C.dy) < .4 || Math.min(Math.abs(C.dx), Math.abs(C.dy)) > .4) return;
+  const livre = q => !(reto ? bate(L, j.x + q, j.y + s * 4) : bate(L, j.x + s * 4, j.y + q));
+  if (livre(0)) return;
+  for (const q of [3, -3, 6, -6, 9, -9, 12, -12]) if (livre(q)) {
+    const passo = Math.sign(q) * Math.min(Math.abs(q), 70 * dt);
+    if (reto && !bate(L, j.x + passo, j.y)) j.x += passo;
+    if (!reto && !bate(L, j.x, j.y + passo)) j.y += passo;
+    return;
+  }
+}
+
+function facho16(g, ox, x, y, [a, b, c, d]) {
+  x = Math.round(x); y = Math.round(y);
+  g.save();
+  g.beginPath();
+  g.rect(a - ox, b, c - a, d - b);
+  g.clip();
+  g.globalCompositeOperation = 'lighter';
+  for (const [r, al] of [[74, .045], [58, .045], [40, .05]]) {
+    g.fillStyle = `rgba(214,226,235,${al})`;
+    for (let i = -Math.round(r * .42); i < r * .42; i += 2) {
+      const w = Math.round(r * Math.sqrt(Math.max(0, 1 - (i / (r * .42)) ** 2)) / 2) * 2;
+      g.fillRect(x - w - ox, y + i, w * 2, 2);
+    }
+  }
+  g.restore();
+}
+
 function pintaAr16(g, ox, amb) {
   const [a, b, c, e] = PREDIO16.salas[amb.chave].r, t = amb.t;
-  if (amb.chave === 'patio') {   // vaga-lumes
-    for (let i = 0; i < 9; i++) {
-      const v = Math.sin(t * 1.7 + i * 2.1);
-      if (v < 0) continue;
-      const x = a + (i * 83 + 40 + Math.sin(t * .4 + i) * 22) % (c - a), y = b + (i * 61 + 30 + Math.cos(t * .5 + i * 2) * 14) % (e - b);
-      g.fillStyle = v > .6 ? '#f4eea0' : '#93a35a';
-      g.fillRect(Math.round(x - ox), Math.round(y - 14), v > .6 ? 2 : 1, 1);
+  if (PREDIO16.salas[amb.chave].ceu || amb.chave === 'patio' || amb.chave === 'galeria') {
+    // Os fachos das torres varrem o pátio e as docas.
+    facho16(g, ox, 804 + Math.sin(t * .31) * 190, 940 + Math.cos(t * .23) * 210, PREDIO16.salas.patio.r);
+    facho16(g, ox, 804 + Math.sin(t * .27 + 2) * 420, 60 + Math.cos(t * .4) * 70, [0, 0, 1608, 214]);
+    for (let i = 0; i < 10; i++) {   // sal e garoa fina no vento
+      const v = (t * .35 + i / 10) % 1;
+      g.fillStyle = `rgba(170,190,210,${(.28 * Math.sin(v * Math.PI)).toFixed(3)})`;
+      g.fillRect(Math.round(a + ((i * 71 + v * 60) % (c - a)) - ox), Math.round(b + (i * 67) % (e - b) + v * 26), 2, 1);
     }
-  } else if (amb.chave !== 'entrada') {   // poeira na luz
+  } else {   // poeira na luz
     for (let i = 0; i < 12; i++) {
       const v = (t * .06 + i / 12) % 1;
       g.fillStyle = `rgba(255,240,205,${(.34 * Math.sin(v * Math.PI)).toFixed(3)})`;
@@ -149,7 +204,7 @@ function arrumaInterior16(amb, dt) {
     Som.brisa(ACOES_AMBIENTE16[sala].oceano ? .37 : .05);
   }
   for (const k in amb.escuro) {
-    const alvo = k === amb.chave || (k === 'galeria' && amb.chave === 'patio') ? 0 : 1, v = amb.escuro[k];
+    const alvo = claro16(k, amb.chave) ? 0 : 1, v = amb.escuro[k];
     amb.escuro[k] = v + cl(alvo - v, -dt * 3.2, dt * 3.2);
   }
   const quem = L?.j || amb.anda;
@@ -157,6 +212,7 @@ function arrumaInterior16(amb, dt) {
     const [a, b, c, d] = p.z;
     const perto = quem && (p.lado ? quem.x > a - 34 && quem.x < c + 34 && quem.y > b - 12 && quem.y < d + 12
       : quem.x > a - 10 && quem.x < c + 10 && quem.y > b - 30 && quem.y < d + 34);
+    if (p.trava) continue;   // isolamento e esgoto continuam trancados
     if (!!perto !== p.aberta) { p.aberta = !!perto; som('portaInterna16', perto ? 1 : .6); }
     p.k = cl(p.k + (p.aberta ? 1 : -1) * dt * 20, 0, 6);
     const livre = p.k > 3;
@@ -165,11 +221,11 @@ function arrumaInterior16(amb, dt) {
   }
   const c = cena.cam, vw = MW / c.z / 2 + 70, vh = MH / c.z / 2 + 90;
   const visto = a => Math.abs(a.x - c.x) < vw && Math.abs(a.y - c.y) < vh;
-  cena.at = cena.at.filter(a => !a.ambiente).concat(amb.gente.filter(visto));
+  cena.at = cena.at.filter(a => !a.ambiente).concat(amb.gente.filter(a => !a.oculto && visto(a)));
   if ((amb.espera -= dt) > 0) return;
   amb.espera = .4;
   const nomes = ['u16', ...amb.gente.filter(a => Math.abs(a.x - c.x) < vw + 150 && Math.abs(a.y - c.y) < vh + 110).map(a => a.e)];
-  const lista = [...new Set(['predio16', 'moveis16', 'relogio16', ...nomes.map(id => ELENCO_INTERNO16[id].parado[0])])], junta = lista.join();
+  const lista = [...new Set(['predio16', 'moveis16', 'relogio16', ...nomes.map(id => SPRITES16[id].parado[0]), ...(amb.extras || [])])], junta = lista.join();
   if (junta !== amb.imgs) { amb.imgs = junta; pedeImg(lista); }
 }
 

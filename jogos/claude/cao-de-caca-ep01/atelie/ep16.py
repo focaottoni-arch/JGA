@@ -163,109 +163,6 @@ def caixa(d, xy, cor, borda=None):
     d.rectangle(xy, fill=cor, outline=borda)
 
 
-def projeta_prisao(u, v, altura=0):
-    """Planta quadrada em três quartos. u e v percorrem os lados de 0 a 1."""
-    return round(47 + 276*u + 108*v), round(161 - 49*u + 62*v - altura)
-
-
-def face_prisao(d, a, b, base, topo, cor, borda=None):
-    d.polygon([projeta_prisao(*a, base), projeta_prisao(*b, base),
-               projeta_prisao(*b, topo), projeta_prisao(*a, topo)], fill=cor, outline=borda)
-
-
-def plano_prisao(d, pontos, altura, cor, borda=None):
-    d.polygon([projeta_prisao(*p, altura) for p in pontos], fill=cor, outline=borda)
-
-
-def parede_prisao(d, a, b, encosta, cores, frente):
-    piso, face, juntas, beiral = cores
-    contorno = '#212c39'
-    du, dv = encosta
-
-    def ponto(t, por_dentro=0):
-        return (a[0] + (b[0]-a[0])*t + du*por_dentro,
-                a[1] + (b[1]-a[1])*t + dv*por_dentro)
-
-    face_prisao(d, a, b, 0, 45, face, contorno)
-    plano_prisao(d, [a, b, ponto(1, 1), ponto(0, 1)], 45, piso, contorno)
-    for altura in (7, 15, 24, 33, 40):
-        d.line((projeta_prisao(*a, altura), projeta_prisao(*b, altura)), juntas)
-    n = 14 if frente else 9
-    for fi in range(4):
-        h = 7 + fi*9
-        for i in range(1, n):
-            pos = ponto((i - .43*(fi % 2))/n)
-            d.line((projeta_prisao(*pos, h), projeta_prisao(*pos, h+7)), juntas)
-    face_prisao(d, a, b, 43, 49, beiral, contorno)
-    for i in range(1, n):
-        face_prisao(d, ponto(i/n - .020), ponto(i/n + .020), 49, 54, beiral, contorno)
-    for i in (.21, .51, .81):
-        face_prisao(d, ponto(i), ponto(i+.012), 25, 36, '#202c36')
-    if frente:
-        for i in (.26, .66):
-            face_prisao(d, ponto(i), ponto(i+.024), 12, 15, '#8c806b')
-
-
-def torre_prisao(d, u, v, sombra=False):
-    """Fuste estreito de pedra, com uma cabine quadrada de um piso no topo."""
-    def bloco(ru, rv, base, topo, cores):
-        p = [(u-ru, v-rv), (u+ru, v-rv), (u+ru, v+rv), (u-ru, v+rv)]
-        face_prisao(d, p[0], p[3], base, topo, cores[0], '#1d2936')
-        face_prisao(d, p[3], p[2], base, topo, cores[1], '#1d2936')
-        plano_prisao(d, p, topo, cores[2], '#26313d')
-
-    pedra = ('#364251', '#465461', '#5a6870') if sombra else ('#3c4957', '#51606c', '#67757c')
-    bloco(.071, .127, 0, 9, ('#2b3948', '#384655', '#475462'))
-    bloco(.053, .092, 8, 82, pedra)
-    for z in (19, 31, 43, 55, 67, 77):
-        d.line((projeta_prisao(u-.053, v+.092, z), projeta_prisao(u+.053, v+.092, z)), '#394754')
-        d.line((projeta_prisao(u-.053, v-.092, z), projeta_prisao(u-.053, v+.092, z)), '#2e3b49')
-    face_prisao(d, (u-.006, v+.093), (u+.009, v+.093), 58, 67, '#263645')
-    bloco(.066, .108, 80, 85, ('#303d49', '#54616a', '#76817f'))
-    bloco(.053, .086, 84, 101, ('#384651', '#52616a', '#596974'))
-    face_prisao(d, (u-.054, v-.069), (u-.054, v+.065), 90, 97, '#202e37')
-    face_prisao(d, (u-.054, v-.032), (u-.054, v+.055), 91, 96, '#788080')
-    for i, j in ((-.045, -.007), (.006, .045)):
-        face_prisao(d, (u+i, v+.087), (u+j, v+.087), 90, 98, '#252e36')
-        face_prisao(d, (u+i+.004, v+.087), (u+j-.004, v+.087), 91, 96,
-                    '#b49c70' if not sombra else '#857e70')
-    bloco(.065, .104, 101, 105, ('#34414d', '#5d6974', '#758089'))
-    return projeta_prisao(u+.051, v+.088, 93)
-
-
-def horizonte():
-    im = Image.new('RGBA', (480, 240))
-    d = ImageDraw.Draw(im)
-    a, b, c, e = (0, 0), (1, 0), (1, 1), (0, 1)
-    rochas = [(-.12, -.08), (.41, -.17), (1.04, -.13), (1.13, .21), (1.10, .86),
-              (1.04, 1.11), (.48, 1.17), (-.10, 1.15), (-.13, .73), (-.11, .09)]
-    plano_prisao(d, [(u, v+.04) for u, v in rochas], -3, '#101d2a')
-    plano_prisao(d, rochas, 2, '#283846', '#1b2937')
-    for u, v, l in [(-.07, .41, .10), (-.10, .8, .10), (.13, 1.10, .14),
-                     (.63, 1.1, .17), (1.02, .72, .08), (1.03, .35, .08)]:
-        plano_prisao(d, [(u, v), (u+l, v-.014), (u+l*.73, v+.025), (u-.03, v+.015)], 4, '#344658')
-    plano_prisao(d, (a, b, c, e), 3, '#283440', '#212d39')
-    for u in (.15, .31, .47, .63, .79):
-        d.line((projeta_prisao(u, 0, 3), projeta_prisao(u, 1, 3)), '#25313e')
-    for v in (.18, .39, .60, .81):
-        d.line((projeta_prisao(0, v, 3), projeta_prisao(1, v, 3)), '#25313e')
-    paleta_fundo = ('#51606a', '#323f4d', '#2e3b49', '#596776')
-    parede_prisao(d, a, b, (0, .043), paleta_fundo, True)
-    parede_prisao(d, b, c, (-.043, 0), paleta_fundo, False)
-    torre_prisao(d, *b, sombra=True)
-    parede_prisao(d, a, e, (.045, 0), ('#55626d', '#414e5e', '#364452', '#65727d'), False)
-    parede_prisao(d, e, c, (0, -.044), ('#5e6d75', '#485766', '#3c4957', '#6b7984'), True)
-    guarda_png(im, 'prisao-distante16')
-
-    torres = Image.new('RGBA', im.size)
-    d = ImageDraw.Draw(torres)
-    luz_esq = torre_prisao(d, *a, sombra=True)
-    luz_dir = torre_prisao(d, *c)
-    torre_prisao(d, *e)
-    guarda_png(torres, 'torres16')
-    return [luz_esq, luz_dir]
-
-
 def barco():
     im = Image.new('RGBA', (164, 66))
     d = ImageDraw.Draw(im)
@@ -356,7 +253,6 @@ def relogio():
 
 def main():
     atlas = personagens()
-    vigias = horizonte()
     barco()
     muralha()
     cais()
@@ -366,7 +262,6 @@ def main():
     relogio()
     dados = '// Gerado por atelie/ep16.py. Cada folha tem quatro direções e uma coluna por pose.\n'
     dados += 'const SPRITES16 = ' + json.dumps(atlas, indent=2) + ';\n'
-    dados += 'const VIGIAS16 = ' + json.dumps(vigias) + ';\n'
     dados += 'MP.terraco16 = ' + json.dumps(mapa) + ';\n'
     (EP / 'dados.js').write_text(dados, encoding='utf-8')
 

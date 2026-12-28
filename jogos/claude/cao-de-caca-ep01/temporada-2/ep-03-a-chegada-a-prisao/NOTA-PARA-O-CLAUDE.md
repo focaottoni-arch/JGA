@@ -15,7 +15,7 @@ Os caminhos abaixo partem da pasta `jogos/claude/cao-de-caca-ep01/`.
 | [cap-02-a-escalada.js](cap-02-a-escalada.js) | Câmera da muralha, controles, HUD e animações sincronizadas. |
 | [ritmo-da-escalada.js](ritmo-da-escalada.js) | Regras de ritmo independentes da tela. |
 | [cap-03-o-guarda.js](cap-03-o-guarda.js) | Encontro, surpresa do guarda, luta, derrota e retomada no terraço. |
-| [as-quatro-horas.js](as-quatro-horas.js) | Guarda respirando, close do relógio e fim da Parte 01. |
+| [acerto-do-relogio.js](acerto-do-relogio.js) | Guarda respirando, close do relógio e fim da Parte 01. |
 | [pecas.js](pecas.js) | Palco, água, luz noturna e seleção das poses em cutscene e combate. |
 | [dados.js](dados.js) e [img/](img/) | Metadados, folhas por personagem e ação, barco, prisão, torres, muralha, ondas, espuma, terraço e relógio. |
 | [atelie/ep16.py](../../atelie/ep16.py) | Gera a arte. Usa as proporções e as cores oficiais do Fantasma Urbano e poses próprias do EP. 03. |
@@ -32,7 +32,7 @@ Os caminhos abaixo partem da pasta `jogos/claude/cao-de-caca-ep01/`.
 
 - `RITMO16` usa quatro trechos de 18 movimentos. O primeiro toque resolve a batida inteira. A mão alterna após acertos e os erros tiram 0,75 de progresso até o início do trecho já alcançado. O percurso no ritmo leva cerca de 80 segundos.
 - A queda do guarda usa a sequência `nocaute` e fica no estado `caido`. O plano seguinte mantém as coordenadas do fim da luta e usa `inconsciente` para a respiração.
-- A Parte 01 grava `S.eps[16].parte01` depois do terraço. A partir da v3.4.8 o relógio é único e começa em 04:00:00 na ativação. Conserve a marca `parcial` enquanto o episódio estiver aberto.
+- A Parte 01 grava `S.eps[16].parte01` depois do terraço. O relógio é único e, desde a v3.5.0, começa em 01:30:00 na ativação. Conserve a marca `parcial` enquanto o episódio estiver aberto.
 - Escolhas visuais desta entrega incluem o terraço com luz quente, o uniforme azul-acinzentado do guarda e as quatro janelas de ritmo. Nenhum diálogo novo, criança em cena, motivo para o prazo ou destino do 17 foi acrescentado.
 - O APK oficial do repositório é o anterior. A prévia Android foi montada com o pacote separado `jogo.caodecaca.introducaot2` da build de teste, pois a chave oficial não está neste ambiente.
 
@@ -60,11 +60,11 @@ O 17 deixa o terraço, surge uniformizado na passarela e entra na galeria. A gal
 | Arquivo | Alteração |
 |---|---|
 | [cap-04-dentro-da-prisao.js](cap-04-dentro-da-prisao.js) | Passarela, atividade no refeitório e entrada do 17 na galeria. |
-| [cap-05-a-procura-de-edgar.js](cap-05-a-procura-de-edgar.js) e [busca-por-edgar.js](busca-por-edgar.js) | Exploração, transições, duas pistas, dedução e encontro sem falas do Edgar. |
+| [cap-05-a-procura-de-edgar.js](cap-05-a-procura-de-edgar.js) e [investigacao.js](investigacao.js) | Exploração, transições, duas pistas, dedução e encontro sem falas do Edgar. |
 | [interior-da-prisao.js](interior-da-prisao.js), [mapas-interior.js](mapas-interior.js) e [atelie/mapa_interno16.py](../../atelie/mapa_interno16.py) | Montagem dos oito setores, profundidade, colisões, móveis, luzes e detalhes animados. |
 | [pessoas-na-prisao.js](pessoas-na-prisao.js), [dados-interior.js](dados-interior.js) e [atelie/pessoas_interno16.py](../../atelie/pessoas_interno16.py) | Rotinas, falas e sprites próprios do 17 uniformizado, Dr. Edgar, guardas e prisioneiros. |
 | [atelie/ep16-interior/](../../atelie/ep16-interior/) e [img/](img/) | Tiras originais por personagem, ação e direção, objetos em PNG individual e atlas usados no jogo. |
-| [relogio-da-missao.js](relogio-da-missao.js), [as-quatro-horas.js](as-quatro-horas.js) e [ferramentas/teste-relogio-ep16.js](../../ferramentas/teste-relogio-ep16.js) | Ativação em 04:00:00, HUD, relógio de pulso, salvamento, migração e testes. |
+| [relogio-da-missao.js](relogio-da-missao.js), [acerto-do-relogio.js](acerto-do-relogio.js) e [ferramentas/teste-relogio-ep16.js](../../ferramentas/teste-relogio-ep16.js) | Ativação, HUD, relógio de pulso, salvamento, migração e testes. |
 | `motor/episodios.js`, `motor/tela.js`, `motor/som.js`, `motor/usos.js`, `motor/pastas.js` e `index.html` | Inclusão de dois capítulos no mesmo episódio, atualização contínua do relógio, renderização e efeitos de ambiente. |
 | `android/AndroidManifest.xml`, `NOTAS-DE-ATUALIZACAO.md`, `atelie/NOTAS.md` e os guias | Versão 3.4.8 e instruções para editar as cenas. |
 
@@ -76,13 +76,13 @@ As pistas do caderno verde, da mesa sob a luminária e as falas do cotidiano for
 
 ### Relógio e retomada
 
-- `S.eps[16].relogio` contém os segundos da missão. Quatro horas correspondem a 20 minutos de jogo ativo. A ativação ocorre no plano do pulso. A cada quadro ativo, diálogos, combates, minigames e transições consultam o mesmo relógio.
+- `S.eps[16].relogio` contém os segundos da missão. São 5.400 segundos (01:30:00), um para um com o tempo real (v3.5.0). A ativação ocorre no plano do pulso. Só conta enquanto a pessoa joga: cutscene, conversa e pausa não gastam.
 - `S.eps[16].relogioV` identifica a mudança do formato anterior. A migração conserva o tempo já gasto e leva quem fechou a Parte 01 à passarela. O replay usa um relógio separado do save.
 - `S.eps[16].busca` grava o último setor, a posição, as pistas e o encontro. A marca `parcial` do episódio permanece. Em 00:00:00, o jogador continua no controle até a decisão do autor sobre a consequência.
 
 ### Conferência da Parte 02
 
-- A versão dos arquivos extraídos do APK de teste foi jogada em 640 × 360, 769 × 360 e 915 × 412. Conferidos toque, partida antes da ativação, 04:00:00 no pulso e no HUD, pausa, retorno de save, mudança de setor durante a contagem, as duas pistas, erro de identificação, encontro e continuidade em 00:00:00.
+- A versão dos arquivos extraídos do APK de teste foi jogada em 640 × 360, 769 × 360 e 915 × 412. Conferidos toque, partida antes da ativação, o prazo no pulso e no HUD, pausa, retorno de save, mudança de setor durante a contagem, as duas pistas, erro de identificação, encontro e continuidade em 00:00:00.
 - Os testes numerados em `ferramentas/` passaram para o ritmo da escalada e o relógio. Foram conferidas 244 tiras do elenco novo correspondentes a 1.648 quadros direcionais. O APK de teste usa a assinatura e o pacote da prévia anterior. A instalação em celular físico mantém-se sem conferência.
 
 ## APK de teste montado pelo Claude · v3.4.8
@@ -92,7 +92,7 @@ Feito sobre o commit `7a56977`, sem mudar o código do jogo nem a história. A h
 | Arquivo | O que é |
 |---|---|
 | [cao-de-caca-teste-ep03.apk](../../cao-de-caca-teste-ep03.apk) | APK de teste. Pacote `jogo.caodecaca.testeep03`: instala ao lado do oficial, com save separado. |
-| [android/montar_teste.py](../../android/montar_teste.py) | Monta esse APK sem o Android SDK. Reaproveita o `classes.dex` e os recursos do APK oficial, então só serve enquanto `Principal.java` e `android/res/` não mudarem. |
+| [android/montar_teste.py](../../android/montar_teste.py) | Monta esse APK sem o Android SDK. Desde a v3.5.0 compila `Principal.java`; os recursos ainda vêm do APK oficial, então só serve enquanto `android/res/` não mudar. |
 | [ferramentas/teste-ep16-completo.js](../../ferramentas/teste-ep16-completo.js) | Robô que joga os cinco capítulos em sequência, incluindo a escalada e a busca. |
 
 - **Conferido:** `confere.sh`, os testes de ritmo e de relógio, a assinatura v2 e uma partida completa em 800 × 360 com os arquivos extraídos do APK, sem erros.
@@ -122,7 +122,7 @@ Pedido do autor: a arte parecia protótipo e, depois da primeira versão, "bonit
 | `img/predio16.png`, `img/moveis16.png`, `img/janela-da-muralha16.png` | Criados. |
 | `img/terraco16.png`, `img/muralha16.png`, `img/cais16.png`, `mapas-interior.js` | Refeitos. |
 | `interior-da-prisao.js`, `cap-04-dentro-da-prisao.js` | Reescritos. |
-| `cap-01-chegada-noturna.js`, `cap-03-o-guarda.js`, `cap-05-a-procura-de-edgar.js`, `busca-por-edgar.js`, `pessoas-na-prisao.js`, `pecas.js`, `atelie/ep16.py`, `motor/usos.js`, `motor/pastas.js`, `motor/tela.js`, `android/AndroidManifest.xml`, `ferramentas/teste-ep16-completo.js` | Ajustados. |
+| `cap-01-chegada-noturna.js`, `cap-03-o-guarda.js`, `cap-05-a-procura-de-edgar.js`, `investigacao.js`, `pessoas-na-prisao.js`, `pecas.js`, `atelie/ep16.py`, `motor/usos.js`, `motor/pastas.js`, `motor/tela.js`, `android/AndroidManifest.xml`, `ferramentas/teste-ep16-completo.js` | Ajustados. |
 
 Para mexer: edite `mobilia()` (posição dos móveis), `luzes()` ou `objetos16.py` e rode `python3 atelie/predio16.py`. Quem senta precisa ter o pé alinhado com a cadeira.
 
@@ -133,13 +133,7 @@ Para mexer: edite `mobilia()` (posição dos móveis), `luzes()` ou `objetos16.p
 - **Não conferido:** celular físico, som e desempenho no aparelho.
 - O APK de teste foi assinado com uma chave nova, porque a anterior não estava neste ambiente. Quem tem a prévia 3.4.8 precisa desinstalar antes.
 
-### O que falta
-
-1. **Decisões do autor, pergunte antes de escrever:** o que acontece depois do encontro com o Edgar, como os dois saem da prisão e o que ocorre quando o relógio chega a 00:00:00.
-2. **Continuar o episódio a partir desta branch.** Ele segue marcado como `dev` e `parcial` em `motor/episodios.js`.
-3. **Branch `claude/ep03-revisao` (commit `ab0f0a0`): não junte como está.** Os 7 capítulos de `ep-03-fuga/` não são carregados pelo `index.html` e chamam funções que não existem no motor (`avancarCapitulo`, `esperarToque`, `fala15`, `mar15`, entre outras). Servem só como ideias, por exemplo a natação com holofotes e a fuga final, se o autor quiser.
-4. **Testar num celular de verdade:** instalação, toque, som e desempenho.
-5. **APK oficial:** só com a chave do autor, por `android/montar.sh`. Com outra chave ele não instala por cima do jogo atual.
+O que falta está no fim desta nota.
 
 ## Unidade 7 · revisão da planta sobre a v3.4.9
 
@@ -147,7 +141,54 @@ Para mexer: edite `mobilia()` (posição dos móveis), `luzes()` ou `objetos16.p
 - Pátio central aberto, com quadra, canteiros, luminárias e a mesa de Omar e Vicente. A circulação da galeria contorna a quadra. A administração fica ao norte, a biblioteca passa para leste e o antigo pátio lateral vira terraço. Refeitório e academia permanecem no lado oeste.
 - As cabines de vigia, muralhas, chegada, escalada e nocaute seguem a v3.4.9. A passarela jogável permanece na posição original em relação ao interior, ao sul. Isolamento e esgoto seguem como referências para a próxima parte.
 - [atelie/predio16.py](../../atelie/predio16.py) é a fonte da planta e gera [mapas-interior.js](mapas-interior.js), [img/predio16.png](img/predio16.png) e [img/moveis16.png](img/moveis16.png). Rode `python3 atelie/predio16.py` dentro da pasta do jogo.
-- [interior-da-prisao.js](interior-da-prisao.js) distingue o pátio dentro da galeria, com luz compartilhada. [pessoas-na-prisao.js](pessoas-na-prisao.js) reposiciona moradores. [busca-por-edgar.js](busca-por-edgar.js) migra a posição de saves antigos para a entrada do setor e mantém as pistas e o relógio. [cap-05-a-procura-de-edgar.js](cap-05-a-procura-de-edgar.js) ajusta a posição de repetição da cena na biblioteca.
+- [interior-da-prisao.js](interior-da-prisao.js) distingue o pátio dentro da galeria, com luz compartilhada. [pessoas-na-prisao.js](pessoas-na-prisao.js) reposiciona moradores. [investigacao.js](investigacao.js) migra a posição de saves antigos para a entrada do setor e mantém as pistas e o relógio. [cap-05-a-procura-de-edgar.js](cap-05-a-procura-de-edgar.js) ajusta a posição de repetição da cena na biblioteca.
 - A história termina na mesa de Edgar, antes da conversa. O episódio segue parcial e o relógio conserva o saldo da missão.
 - Conferência no Chromium a 769 × 360, da chegada até Edgar, coletando as duas pistas. Conferidos também o carregamento de saves da v3.4.9, o contador e o ritmo da escalada.
 - A rodada final a 640 × 360 também passou da chegada até Edgar, com a pista alternativa de Omar no pátio e passagem pelo terraço leste. A retomada dos saves da v3.4.9 passou a 640 × 360 e 769 × 360.
+
+## Unidade 7, investigação, basquete, relógio e controles · v3.5.0
+
+Feito sobre o commit `ebccdc4`. **A história para no mesmo ponto:** o encontro silencioso com o Edgar na biblioteca, com "FIM DA PARTE 02".
+
+### Arquivos
+
+| Arquivo | Situação |
+|---|---|
+| `atelie/unidade7.py`, `atelie/basquete16.py`, `atelie/cenas16.py` | Criados. Planta e salas da Unidade 7; sprites do basquete; lembrança da CCA, mesa de perto e prisão vista do mar |
+| `atelie/predio16.py`, `atelie/pincel16.py`, `atelie/ep16.py` | Ajustados. A prisão distante antiga e as torres saíram de `ep16.py` |
+| `basquete-regras.js`, `basquete-na-prisao.js`, `basquete-cenas.js`, `dados-basquete.js` | Criados |
+| `investigacao.js` (era `busca-por-edgar.js`), `acerto-do-relogio.js` (era `as-quatro-horas.js`) | Renomeados e reescritos |
+| `pistas-da-prisao.js` | Criado |
+| `cap-04`, `cap-05`, `interior-da-prisao.js`, `pessoas-na-prisao.js`, `relogio-da-missao.js`, `mapas-interior.js` | Reescritos para a planta e as regras novas |
+| `cap-01`, `cap-02`, `cap-03`, `pecas.js`, `dados.js` | Ajustados: escala da chegada, comandos e uniforme |
+| `motor/controles.js` | Criado. Toda entrada do jogo passa por ele |
+| `motor/base.js`, `motor/tela.js`, `motor/roteiro.js`, `motor/som.js`, `motor/usos.js`, `motor/pastas.js`, `index.html` | Ajustados |
+| `temporada-1` (EP 01, 05, 09 e 13) e `temporada-2/ep-01` | Só a leitura dos comandos e as instruções na tela. Nada da história mudou |
+| `android/src/jogo/surpresa/Principal.java`, `android/montar.sh`, `android/montar_teste.py`, `android/AndroidManifest.xml` | Ponte dos controles e versão 3.5.0 (código 36) |
+| `ferramentas/teste-pistas-ep16.js` | Criado: 120 ordens das pistas |
+| `ferramentas/teste-relogio-ep16.js`, `ferramentas/teste-ep16-completo.js` | Reescritos |
+
+### Regras que não podem quebrar
+
+- O Edgar só entra em cena com as cinco pistas **e** `busca.deduziu`. Cada pista grava na hora, uma vez.
+- O relógio só existe depois do nocaute (`ROT.relogio16` ou capítulo acima do 3). `ativaRelogio16()` enche o prazo e apaga `busca`: é uma missão nova.
+- `S.eps[16].relogioV` é 3 e `busca.v` é 4. Mudou o formato, suba o número e escreva a migração.
+- Comando novo: use `botaoG(..., 'acao')` e acrescente a ação em `PERFIS`, em `motor/controles.js`. Não leia tecla com `addEventListener` no episódio. Instrução de tela passa por `comoFaz()`.
+
+### Inventado pelo Claude, o autor pode trocar
+
+As escolhas da conversa com o Ivo, os textos das pistas, as fichas do arquivo, a frase do bilhete, a dica do presidiário, as falas da dedução (fora "Agora tudo faz sentido.", que é do autor) e a frase da Inês sobre o fichário.
+
+### Conferência
+
+- `confere.sh`, ritmo, relógio e pistas. Episódio inteiro pelo robô, com pistas em ordens diferentes. Basquete até o fim com toque, controle e teclado com mouse; derrota e revanche.
+- Controles simulados em luta, perseguição, barco, direção, escalada, basquete, menus e quebra-cabeças: conexão, desconexão com o analógico empurrado, reconexão com botão preso, troca de botões e troca de aparelho.
+- **Não conferido:** celular físico, controle físico, som e desempenho no aparelho.
+
+### O que falta
+
+1. **Decisões do autor, pergunte antes de escrever:** o que acontece depois do encontro com o Edgar, como os dois saem da prisão e o que ocorre quando o relógio chega a 00:00:00. Hoje o jogo só continua.
+2. **Imagem da planta.** O autor citou uma foto do mapa, mas nenhum commit tem a imagem, só o texto de `MAPA-UNIDADE-7.md`. A planta foi montada por ele. Quando a imagem chegar, compare.
+3. **Testar controles de verdade** (PlayStation, Xbox, genérico e telescópico, por Bluetooth e USB) e o jogo num celular.
+4. **Branch `claude/ep03-revisao`: não junte.** Decisão do autor.
+5. **APK oficial:** só com a chave do autor, por `android/montar.sh`.
