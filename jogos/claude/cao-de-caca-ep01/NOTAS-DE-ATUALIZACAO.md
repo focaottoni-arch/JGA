@@ -1,8 +1,15 @@
 # Cão de Caça · Notas de atualização
 
-[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. As prévias v3.4.6 e v3.4.7 usam um APK de teste separado.
+[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. As prévias do EP. 03 usam um APK de teste separado.
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
+
+## v3.4.8 · EP. 03, Parte 02 — Dentro da Prisão
+
+- O 17 entra uniformizado pela passarela. A galeria liga o bloco de celas, o refeitório, a biblioteca, a academia, o pátio e a administração.
+- A busca pelo Dr. Edgar passa por conversas e duas pistas. A cena para no primeiro encontro silencioso na biblioteca.
+- A missão começa no acionamento do relógio em 04:00:00. O HUD e o visor consultam o mesmo contador, salvo entre setores.
+- Criados os sprites do 17 uniformizado, do Dr. Edgar e dos demais personagens, com rotinas próprias.
 
 ## v3.4.7 · Torres de vigia da prisão
 
@@ -12,7 +19,7 @@
 ## v3.4.6 · Prévia da Temporada 2, EP. 03, Parte 01
 
 - **A Chegada à Prisão.** Travessia noturna em cutscene e escalada A/B com ritmo, quatro trechos e penalidade parcial.
-- Confronto individual sem armas no terraço. O guarda permanece vivo e o 17 inicia as 15 horas no relógio.
+- Confronto individual sem armas no terraço. O guarda permanece vivo e o 17 ativa o relógio da missão.
 - Sprites inéditos para a sequência. A Parte 01 termina com o episódio em desenvolvimento.
 
 ## v3.4.5

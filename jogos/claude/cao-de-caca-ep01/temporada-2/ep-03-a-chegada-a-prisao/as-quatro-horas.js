@@ -1,4 +1,4 @@
-function* as15Horas16(j, e) {
+function* asQuatroHoras16(j, e) {
   const eu = ator('l16', j.x, j.y, j.dir);
   const guarda = ator('n16', e.x, e.y, e.dir);
   guarda.sobre = -6;
@@ -29,27 +29,16 @@ function* as15Horas16(j, e) {
   eu.an = 'observando_relogio:4';
   yield .36;
 
-  const total = 15 * 60 * 60;
-  const p = { ligado: false, inicio: 0 };
-  let dtRelogio = 0;
+  let tempoPlano = 0;
   cena.tela = dt => {
-    dtRelogio += dt;
-    const z = 2.42 + suave16(cl(dtRelogio / 1.9, 0, 1)) * .3;
-    ret16(0, 0, VW, VH, '#10151f');
-    cx.drawImage(IMG.relogio16, Math.round(VW / 2 - z * 131), Math.round(VH / 2 - z * 63),
-      262 * z, 126 * z);
-    const texto = p.ligado ? textoRelogio16(total - Math.floor(dtRelogio - p.inicio)) : '--:--:--';
-    const x = VW / 2 + z * 4, y = VH / 2 + z * .5;
-    txt(texto, x, y, { t: 59, a: 'center', c: p.ligado ? '#d2f0ac' : '#628371',
-      o: null, w: 94 * z });
+    tempoPlano += dt;
+    pintaPulso16(2.42 + suave16(cl(tempoPlano / 1.9, 0, 1)) * .3);
   };
   yield .55;
-  p.ligado = true;
-  p.inicio = dtRelogio;
+  ativaRelogio16();
   som('relogio16');
   yield 2.55;
   cena.tela = null;
-  const restante = total - Math.max(0, Math.floor(dtRelogio - p.inicio));
   eu.an = 'observando_relogio:2';
   yield .15;
   const dir = eu.x < 668 ? 2 : 3;
@@ -63,16 +52,8 @@ function* as15Horas16(j, e) {
   cam(cl(centro, 90, 770), (eu.y + guarda.y) / 2 - 3, 1.48, 1.1);
   yield junto(passos16(eu, x, destinoY, 1.72, true), depois(1.16, some2(.55)));
   cena.at = cena.at.filter(a => a !== eu);
-  cena.frente = () => txt('FIM DA PARTE 01', VW / 2, VH / 2, { a: 'center', t: 32, c: '#c4d4d3' });
-  yield 1.65;
   if (!REVER) {
-    S.eps[16] = { ...S.eps[16], parte01: 1, relogio: restante };
-    S.fita[ROT.k] = 1;
+    S.eps[16].parte01 = 1;
+    salva();
   }
-  paraMenu();
-}
-
-function textoRelogio16(total) {
-  const t = Math.max(0, total);
-  return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(doisN).join(':');
 }

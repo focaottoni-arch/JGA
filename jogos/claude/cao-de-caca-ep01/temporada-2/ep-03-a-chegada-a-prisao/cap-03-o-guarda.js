@@ -53,7 +53,7 @@ function* guarda16() {
     e.t += .08;
     if (e.t >= .62) muda(e, 'caido');
   }
-  yield* as15Horas16(j, e);
+  yield* asQuatroHoras16(j, e);
 }
 
 function passos16(a, x, y, duracao, corre = false) {

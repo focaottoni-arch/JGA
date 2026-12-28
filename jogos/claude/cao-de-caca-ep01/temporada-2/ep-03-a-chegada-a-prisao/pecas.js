@@ -7,8 +7,8 @@ function sprite16(g, nome, direcao, pose, x, y,
     { zoom = 1, espelho = false, cor: corSprite, k = 1, al = 1 } = {}) {
   const acoes = SPRITES16[nome];
   const [acao, coluna = 0] = pose.split(':');
-  const [arquivo, total] = acoes[acao] || acoes.parado;
-  let sx = 84 * cl(+coluna || 0, 0, total - 1), sy = 80 * direcao;
+  const [arquivo, total, linha = 0] = acoes[acao] || acoes.parado;
+  let sx = 84 * cl(+coluna || 0, 0, total - 1), sy = 80 * (linha + direcao);
   let im = IMG[arquivo];
   if (corSprite) {
     tq.globalCompositeOperation = 'source-over';
@@ -37,8 +37,9 @@ function sprite16(g, nome, direcao, pose, x, y,
 
 function retrato16(e, pose, x, y, t) {
   caixa(x, y, t, t, '#3d4857');
-  const [arquivo] = SPRITES16[e][pose === 'hu' ? 'reacao' : 'parado'];
-  cx.drawImage(IMG[arquivo], 27, 24, 30, 28, x + 4, y + 4, t - 8, t - 8);
+  const acoes = SPRITES16[e];
+  const [arquivo, , linha = 0] = (pose === 'hu' && acoes.reacao) || acoes.parado;
+  cx.drawImage(IMG[arquivo], 27, 24 + linha * 80, 30, 28, x + 4, y + 4, t - 8, t - 8);
 }
 
 const quadroAcao16 = (nome, acao, t, fps = 8) => acao + ':' +

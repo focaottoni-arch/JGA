@@ -8,10 +8,21 @@
 | `cap-02-a-escalada.js` | O jogador alterna A e B no pulso para subir a muralha. Os mesmos botões funcionam no teclado. |
 | `ritmo-da-escalada.js` | Calcula janelas de acerto, pausas, penalidades e retomada por trecho. |
 | `cap-03-o-guarda.js` | Confronto individual, corpo a corpo, no terraço. Uma derrota permite recomeçar neste ponto. |
-| `as-15-horas.js` | O guarda permanece vivo. O relógio parte de 15:00:00 e o 17 segue em frente. |
+| `as-quatro-horas.js` | O guarda permanece vivo. O relógio parte de 04:00:00 quando o 17 o ativa. |
 | `pecas.js` | Desenha as poses, o barco, o mar, a prisão e a iluminação. |
 | `dados.js` e `img/` | Folhas de sprites, cenários e dimensões, gerados pelo ateliê. |
 
-A implementação para ao fim da Parte 01. O contador fica salvo como parte do roteiro. Ele não diminui com o relógio do aparelho.
+## Parte 02 — Dentro da prisão
+
+| Arquivo | Cena ou sistema |
+|---|---|
+| `cap-04-dentro-da-prisao.js` | Continuação do terraço e apresentação do interior com o 17 uniformizado. |
+| `cap-05-a-procura-de-edgar.js` | Exploração, pistas, identificação e encontro silencioso na biblioteca. |
+| `interior-da-prisao.js` e `mapas-interior.js` | Montagem dos oito setores, colisões, portas, iluminação e objetos. |
+| `pessoas-na-prisao.js` e `dados-interior.js` | Aparência, animações, falas e rotinas dos moradores da prisão. |
+| `busca-por-edgar.js` | Pistas, interações e cena do encontro. |
+| `relogio-da-missao.js` | Contador único, persistência, migração de saves e HUD sincronizado com o pulso. |
+
+O 17 encontra Edgar na biblioteca. O episódio segue em desenvolvimento. A missão tem uma hora de jogo para cada cinco minutos reais, com o tempo restante salvo a cada transição e em intervalos durante a partida.
 
 [Nota para o Claude](NOTA-PARA-O-CLAUDE.md)

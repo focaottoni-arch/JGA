@@ -1,6 +1,8 @@
-# Nota para o Claude · EP. 03, Parte 01
+# Nota para o Claude · EP. 03
 
-Trabalho feito sobre o commit `549d36f`, que contém a revisão da Temporada 2 e a nota de animação do Claude. O EP. 03 tem índice interno 16 e só abre depois do EP. 02, seguindo a ordem da campanha. A natação é uma cutscene. A escalada usa alternância A/B com janelas progressivamente mais estreitas. O confronto usa os controles originais e termina em nocaute, sem conotação letal. A última imagem da história é o 17 seguindo em frente depois de acionar o relógio.
+## Parte 01 e base do episódio
+
+Trabalho feito sobre o commit `549d36f`, que contém a revisão da Temporada 2 e a nota de animação do Claude. O EP. 03 tem índice interno 16 e só abre depois do EP. 02, seguindo a ordem da campanha. A natação é uma cutscene. A escalada usa alternância A/B com janelas progressivamente mais estreitas. O confronto usa os controles originais e termina em nocaute, sem conotação letal. Na Parte 01, o 17 segue em frente depois de acionar o relógio.
 
 ## Arquivos criados
 
@@ -8,12 +10,12 @@ Os caminhos abaixo partem da pasta `jogos/claude/cao-de-caca-ep01/`.
 
 | Caminho | O que contém |
 |---|---|
-| [temporada-2/ep-03-a-chegada-a-prisao/](GUIA.md) | Pasta do episódio e guia dos três pontos salvos. |
+| [temporada-2/ep-03-a-chegada-a-prisao/](GUIA.md) | Pasta do episódio e guia dos pontos salvos. |
 | [cap-01-chegada-noturna.js](cap-01-chegada-noturna.js) | Barco à noite, primeira vista da prisão, salto, travessia e saída da água. |
 | [cap-02-a-escalada.js](cap-02-a-escalada.js) | Câmera da muralha, controles, HUD e animações sincronizadas. |
 | [ritmo-da-escalada.js](ritmo-da-escalada.js) | Regras de ritmo independentes da tela. |
 | [cap-03-o-guarda.js](cap-03-o-guarda.js) | Encontro, surpresa do guarda, luta, derrota e retomada no terraço. |
-| [as-15-horas.js](as-15-horas.js) | Guarda respirando, close do relógio e fim da Parte 01. |
+| [as-quatro-horas.js](as-quatro-horas.js) | Guarda respirando, close do relógio e fim da Parte 01. |
 | [pecas.js](pecas.js) | Palco, água, luz noturna e seleção das poses em cutscene e combate. |
 | [dados.js](dados.js) e [img/](img/) | Metadados, folhas por personagem e ação, barco, prisão, torres, muralha, ondas, espuma, terraço e relógio. |
 | [atelie/ep16.py](../../atelie/ep16.py) | Gera a arte. Usa as proporções e as cores oficiais do Fantasma Urbano e poses próprias do EP. 03. |
@@ -30,7 +32,7 @@ Os caminhos abaixo partem da pasta `jogos/claude/cao-de-caca-ep01/`.
 
 - `RITMO16` usa quatro trechos de 18 movimentos. O primeiro toque resolve a batida inteira. A mão alterna após acertos e os erros tiram 0,75 de progresso até o início do trecho já alcançado. O percurso no ritmo leva cerca de 80 segundos.
 - A queda do guarda usa a sequência `nocaute` e fica no estado `caido`. O plano seguinte mantém as coordenadas do fim da luta e usa `inconsciente` para a respiração.
-- A Parte 01 grava `S.eps[16].parte01` e `S.eps[16].relogio`. O valor começa em 54.000 segundos na cena e só avança no tempo narrativo mostrado. Conserve a marca `parcial` enquanto o episódio estiver aberto. Só continue a história quando o autor passar a Parte 02.
+- A Parte 01 grava `S.eps[16].parte01` depois do terraço. A partir da v3.4.8 o relógio é único e começa em 04:00:00 na ativação. Conserve a marca `parcial` enquanto o episódio estiver aberto.
 - Escolhas visuais desta entrega incluem o terraço com luz quente, o uniforme azul-acinzentado do guarda e as quatro janelas de ritmo. Nenhum diálogo novo, criança em cena, motivo para o prazo ou destino do 17 foi acrescentado.
 - O APK oficial do repositório é o anterior. A prévia Android foi montada com o pacote separado `jogo.caodecaca.introducaot2` da build de teste, pois a chave oficial não está neste ambiente.
 
@@ -48,3 +50,37 @@ Dentro da pasta do jogo, rode `python3 atelie/ep16.py` para gerar as tiras e as 
 - `atelie/ep16.py` gera a nova perspectiva e os pontos de luz de `VIGIAS16` em `dados.js`. Refeitos `img/prisao-distante16.png` e `img/torres16.png` na pasta do EP. 03. `pecas.js` ancora os holofotes nas cabines e limita a altura do quadro. `cap-01-chegada-noturna.js` reposiciona a prisão nos planos de chegada.
 - `NOTAS-DE-ATUALIZACAO.md`, `android/AndroidManifest.xml` e `motor/tela.js` identificam o novo APK de teste. O roteiro, a travessia, a escalada e o ponto em que a Parte 01 termina seguem conforme a entrega anterior.
 - A abertura e a transição para a escalada passaram com os arquivos do APK em 640 × 360, 769 × 360, 915 × 412 e 1040 × 360. A assinatura coincide com a da prévia anterior. A instalação em aparelho físico permanece sem conferência.
+
+## Parte 02 · Dentro da prisão · v3.4.8
+
+O 17 deixa o terraço, surge uniformizado na passarela e entra na galeria. A galeria liga o bloco de celas, o refeitório, a biblioteca, a academia, o pátio e a administração. A busca reúne pistas em mais de um caminho e termina quando o 17 reconhece Edgar na mesa do fundo da biblioteca. O último plano mostra os dois em silêncio. A próxima cena deve partir desse encontro e usar o mesmo tempo restante.
+
+### Arquivos desta entrega
+
+| Arquivo | Alteração |
+|---|---|
+| [cap-04-dentro-da-prisao.js](cap-04-dentro-da-prisao.js) | Passarela, atividade no refeitório e entrada do 17 na galeria. |
+| [cap-05-a-procura-de-edgar.js](cap-05-a-procura-de-edgar.js) e [busca-por-edgar.js](busca-por-edgar.js) | Exploração, transições, duas pistas, dedução e encontro sem falas do Edgar. |
+| [interior-da-prisao.js](interior-da-prisao.js), [mapas-interior.js](mapas-interior.js) e [atelie/mapa_interno16.py](../../atelie/mapa_interno16.py) | Montagem dos oito setores, profundidade, colisões, móveis, luzes e detalhes animados. |
+| [pessoas-na-prisao.js](pessoas-na-prisao.js), [dados-interior.js](dados-interior.js) e [atelie/pessoas_interno16.py](../../atelie/pessoas_interno16.py) | Rotinas, falas e sprites próprios do 17 uniformizado, Dr. Edgar, guardas e prisioneiros. |
+| [atelie/ep16-interior/](../../atelie/ep16-interior/) e [img/](img/) | Tiras originais por personagem, ação e direção, objetos em PNG individual e atlas usados no jogo. |
+| [relogio-da-missao.js](relogio-da-missao.js), [as-quatro-horas.js](as-quatro-horas.js) e [ferramentas/teste-relogio-ep16.js](../../ferramentas/teste-relogio-ep16.js) | Ativação em 04:00:00, HUD, relógio de pulso, salvamento, migração e testes. |
+| `motor/episodios.js`, `motor/tela.js`, `motor/som.js`, `motor/usos.js`, `motor/pastas.js` e `index.html` | Inclusão de dois capítulos no mesmo episódio, atualização contínua do relógio, renderização e efeitos de ambiente. |
+| `android/AndroidManifest.xml`, `NOTAS-DE-ATUALIZACAO.md`, `atelie/NOTAS.md` e os guias | Versão 3.4.8 e instruções para editar as cenas. |
+
+### Continuidade do Dr. Edgar
+
+Dr. Edgar tem 50 anos e apenas esse nome. Foi cientista do programa de criação e condicionamento dos agentes da CCA. Depois de desertar e ser perseguido, entregou-se às autoridades para sobreviver. Na prisão usa o uniforme padrão, ocupa uma cela comum e participa da rotina. Nenhum funcionário ou detento sabe de sua ligação com a CCA. A causa exata da deserção segue reservada para a história do autor.
+
+As pistas do caderno verde, da mesa sob a luminária e as falas do cotidiano foram criadas para esta investigação. A origem de Edgar permanece fora dos diálogos desta parte.
+
+### Relógio e retomada
+
+- `S.eps[16].relogio` contém os segundos da missão. Quatro horas correspondem a 20 minutos de jogo ativo. A ativação ocorre no plano do pulso. A cada quadro ativo, diálogos, combates, minigames e transições consultam o mesmo relógio.
+- `S.eps[16].relogioV` identifica a mudança do formato anterior. A migração conserva o tempo já gasto e leva quem fechou a Parte 01 à passarela. O replay usa um relógio separado do save.
+- `S.eps[16].busca` grava o último setor, a posição, as pistas e o encontro. A marca `parcial` do episódio permanece. Em 00:00:00, o jogador continua no controle até a decisão do autor sobre a consequência.
+
+### Conferência da Parte 02
+
+- A versão dos arquivos extraídos do APK de teste foi jogada em 640 × 360, 769 × 360 e 915 × 412. Conferidos toque, partida antes da ativação, 04:00:00 no pulso e no HUD, pausa, retorno de save, mudança de setor durante a contagem, as duas pistas, erro de identificação, encontro e continuidade em 00:00:00.
+- Os testes numerados em `ferramentas/` passaram para o ritmo da escalada e o relógio. Foram conferidas 244 tiras do elenco novo correspondentes a 1.648 quadros direcionais. O APK de teste usa a assinatura e o pacote da prévia anterior. A instalação em celular físico mantém-se sem conferência.
