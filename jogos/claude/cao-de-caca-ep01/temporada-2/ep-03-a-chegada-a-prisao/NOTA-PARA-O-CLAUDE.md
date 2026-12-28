@@ -84,3 +84,25 @@ As pistas do caderno verde, da mesa sob a luminária e as falas do cotidiano for
 
 - A versão dos arquivos extraídos do APK de teste foi jogada em 640 × 360, 769 × 360 e 915 × 412. Conferidos toque, partida antes da ativação, 04:00:00 no pulso e no HUD, pausa, retorno de save, mudança de setor durante a contagem, as duas pistas, erro de identificação, encontro e continuidade em 00:00:00.
 - Os testes numerados em `ferramentas/` passaram para o ritmo da escalada e o relógio. Foram conferidas 244 tiras do elenco novo correspondentes a 1.648 quadros direcionais. O APK de teste usa a assinatura e o pacote da prévia anterior. A instalação em celular físico mantém-se sem conferência.
+
+## APK de teste montado pelo Claude · v3.4.8
+
+Feito sobre o commit `7a56977`, sem mudar o código do jogo nem a história. A história para no mesmo ponto: o encontro silencioso com o Edgar na biblioteca.
+
+| Arquivo | O que é |
+|---|---|
+| [cao-de-caca-teste-ep03.apk](../../cao-de-caca-teste-ep03.apk) | APK de teste. Pacote `jogo.caodecaca.testeep03`: instala ao lado do oficial, com save separado. |
+| [android/montar_teste.py](../../android/montar_teste.py) | Monta esse APK sem o Android SDK. Reaproveita o `classes.dex` e os recursos do APK oficial, então só serve enquanto `Principal.java` e `android/res/` não mudarem. |
+| [ferramentas/teste-ep16-completo.js](../../ferramentas/teste-ep16-completo.js) | Robô que joga os cinco capítulos em sequência, incluindo a escalada e a busca. |
+
+- **Conferido:** `confere.sh`, os testes de ritmo e de relógio, a assinatura v2 e uma partida completa em 800 × 360 com os arquivos extraídos do APK, sem erros.
+- **Não conferido:** instalação em celular físico, som, desempenho e outras larguras de tela.
+- **Chave:** é uma chave de teste e está fora do repositório. O `cao-de-caca.apk` oficial continua sendo o 3.4.5.
+
+### O que falta
+
+1. **Decisões do autor, pergunte antes de escrever:** o que acontece depois do encontro com o Edgar, como os dois saem da prisão e o que ocorre quando o relógio chega a 00:00:00.
+2. **Continuar o episódio a partir desta branch.** Ele segue marcado como `dev` e `parcial` em `motor/episodios.js`.
+3. **Branch `claude/ep03-revisao` (commit `ab0f0a0`): não junte como está.** Os 7 capítulos de `ep-03-fuga/` não são carregados pelo `index.html` e chamam funções que não existem no motor (`avancarCapitulo`, `esperarToque`, `fala15`, `mar15`, entre outras). Servem só como ideias, por exemplo a natação com holofotes e a fuga final, se o autor quiser.
+4. **Testar num celular de verdade:** instalação, toque, som e desempenho.
+5. **APK oficial:** só com a chave do autor, por `android/montar.sh`. Com outra chave ele não instala por cima do jogo atual.
