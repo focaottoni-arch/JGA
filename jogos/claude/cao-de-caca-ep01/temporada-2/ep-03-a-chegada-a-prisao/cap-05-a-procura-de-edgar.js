@@ -4,15 +4,14 @@ function* procuraEdgar16() {
   if (REVER) {
     const t = S.eps[16]?.relogio;
     if (Number.isFinite(t)) REVER.relogio = t;
-    const amb = montaInterior16('biblioteca', 388, 301, 2, true);
+    const amb = montaInterior16(669, 235, 2, true);
     yield abre(.38);
     yield* encontraEdgar16(amb, amb.gente.find(p => p.e === 'edgar16'));
     return;
   }
 
   const busca = progressoEdgar16();
-  const entrada = SETORES16[busca.local] ? busca.local : 'galeria';
-  let amb = montaInterior16(entrada, busca.x, busca.y, busca.d, true);
+  const amb = montaInterior16(busca.x, busca.y, busca.d, true);
   atalhoRelogio16 = false;
   yield abre(.35);
   while (true) {
@@ -29,17 +28,7 @@ function* procuraEdgar16() {
     MODO = 'cut';
     L.j.mov = 0;
 
-    if (pedido.tipo === 'porta') {
-      som('portaInterna16');
-      yield some2(.19);
-      const saida = SETORES16[pedido.alvo];
-      const [x,y] = saida.portas[amb.chave];
-      const d = y < saida.h / 2 ? 0 : 1;
-      amb = montaInterior16(pedido.alvo, x, y + (d ? -16 : 17), d, true);
-      Object.assign(busca, { local:amb.chave, x:L.j.x, y:L.j.y, d });
-      salva();
-      yield abre(.24);
-    } else if (pedido.tipo === 'pulso') {
+    if (pedido.tipo === 'pulso') {
       yield* mostraPulsoDeNovo16(amb);
     } else if (pedido.tipo === 'edgar') {
       if (qtdPistas16(busca) < 2) {
@@ -66,7 +55,7 @@ function* procuraEdgar16() {
       const a = pedido.ator;
       if (a) {
         olha(L.j, a.x-L.j.x, a.y-L.j.y);
-        cam((L.j.x+a.x)/2, (L.j.y+a.y)/2 - 4, 1.05, 4);
+        cam((L.j.x+a.x)/2, (L.j.y+a.y)/2 - 4, 1, 4);
       }
       yield falaInterior16(amb, a, pedido.texto);
       if (pedido.pista && !busca.pistas[pedido.pista]) {

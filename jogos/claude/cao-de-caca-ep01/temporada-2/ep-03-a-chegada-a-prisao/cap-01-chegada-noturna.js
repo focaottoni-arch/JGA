@@ -99,7 +99,7 @@ function* chegada16() {
     const b = suave16(cl((k - .28) / .42, 0, 1));
     const px = VW / 2 - (1 - a) * 102;
     const y = 344 - b * 33;
-    paredao16(0, t, 1.8);
+    paredao16(0, t);
     holofote16(VW * .88, 30, 306, t + 2, .61);
     cx.save();
     if (b < .96) {

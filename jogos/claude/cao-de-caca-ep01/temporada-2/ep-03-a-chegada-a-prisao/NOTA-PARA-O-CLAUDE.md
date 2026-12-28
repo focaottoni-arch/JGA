@@ -99,6 +99,40 @@ Feito sobre o commit `7a56977`, sem mudar o código do jogo nem a história. A h
 - **Não conferido:** instalação em celular físico, som, desempenho e outras larguras de tela.
 - **Chave:** é uma chave de teste e está fora do repositório. O `cao-de-caca.apk` oficial continua sendo o 3.4.5.
 
+## Reformulação da arte · v3.4.9
+
+Pedido do autor: a arte parecia protótipo e, depois da primeira versão, "bonitinha demais" para uma cadeia. A história, as falas, as pistas e o relógio não mudaram. **A história para no mesmo ponto:** o encontro silencioso com o Edgar na biblioteca.
+
+### O que mudou
+
+- **Um prédio só.** Os oito mapas separados viraram uma imagem contínua de 1236 × 860. As coordenadas de `pessoas-na-prisao.js` são do prédio inteiro.
+- **Portas de verdade.** Cada porta tem 7 desenhos, abre quando o 17 chega perto, fecha depois e barra a passagem enquanto está fechada. Não há mais botão IR nem etiqueta de porta.
+- **Penumbra.** As salas onde o 17 não está ficam escuras e acendem quando ele atravessa a porta.
+- **Clima.** Concreto, grade, ferrugem, infiltração, arame farpado e luz fria. Só a biblioteca tem luz quente, por causa da pista da luminária.
+- **Escala.** O jogo usa zoom 1 no interior e no terraço, para o pixel não borrar. O close do encontro usa zoom 2.
+- **Cap. 04** foi remontado: o 17 anda da passarela até a galeria pela porta, com o plano do refeitório no meio.
+- **Saves antigos:** `busca.v` diferente de 2 leva o jogador para a porta do setor em que estava, com as pistas mantidas.
+
+### Arquivos
+
+| Arquivo | Situação |
+|---|---|
+| `atelie/pincel16.py`, `atelie/objetos16.py`, `atelie/predio16.py`, `atelie/terraco16.py` | Criados. Geram toda a arte nova. |
+| `atelie/mapa_interno16.py`, `atelie/ep16-interior/objetos/`, `img/interno-*.png`, `img/objetos-interno16.png` | Removidos. Foram trocados pelos de cima. |
+| `img/predio16.png`, `img/moveis16.png`, `img/janela-da-muralha16.png` | Criados. |
+| `img/terraco16.png`, `img/muralha16.png`, `img/cais16.png`, `mapas-interior.js` | Refeitos. |
+| `interior-da-prisao.js`, `cap-04-dentro-da-prisao.js` | Reescritos. |
+| `cap-01-chegada-noturna.js`, `cap-03-o-guarda.js`, `cap-05-a-procura-de-edgar.js`, `busca-por-edgar.js`, `pessoas-na-prisao.js`, `pecas.js`, `atelie/ep16.py`, `motor/usos.js`, `motor/pastas.js`, `motor/tela.js`, `android/AndroidManifest.xml`, `ferramentas/teste-ep16-completo.js` | Ajustados. |
+
+Para mexer: edite `mobilia()` (posição dos móveis), `luzes()` ou `objetos16.py` e rode `python3 atelie/predio16.py`. Quem senta precisa ter o pé alinhado com a cadeira.
+
+### Conferência
+
+- `confere.sh`, ritmo e relógio passaram. O robô jogou o episódio inteiro, visitando os oito ambientes, em 640, 769 e 915 de largura, e até a luta em 1040.
+- Conferidos também: save antigo nos oito setores, porta fechada barrando e aberta deixando passar, e o replay do encontro.
+- **Não conferido:** celular físico, som e desempenho no aparelho.
+- O APK de teste foi assinado com uma chave nova, porque a anterior não estava neste ambiente. Quem tem a prévia 3.4.8 precisa desinstalar antes.
+
 ### O que falta
 
 1. **Decisões do autor, pergunte antes de escrever:** o que acontece depois do encontro com o Edgar, como os dois saem da prisão e o que ocorre quando o relógio chega a 00:00:00.

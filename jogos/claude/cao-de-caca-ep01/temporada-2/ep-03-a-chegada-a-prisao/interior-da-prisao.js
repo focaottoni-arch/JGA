@@ -1,8 +1,4 @@
-const PASSAGENS16 = {
-  entrada: 'Passarela do mar', galeria: 'Galeria central', celas: 'Bloco de celas',
-  refeitorio: 'Refeitório', biblioteca: 'Biblioteca', academia: 'Academia',
-  patio: 'Pátio', administracao: 'Administração',
-};
+// O interior é um prédio só (mapas-interior.js): anda-se de uma sala para a outra passando pelas portas.
 const ACOES_AMBIENTE16 = {
   entrada: { som: 'marNoAlto16', passo: 6, oceano: 1 },
   galeria: { som: 'corredorInterno16', passo: 7 },
@@ -13,117 +9,175 @@ const ACOES_AMBIENTE16 = {
   patio: { som: 'marNoAlto16', passo: 5.7, oceano: 1 },
   administracao: { som: 'arquivoInterno16', passo: 6.4 },
 };
-const faseAmbiente16 = ids => ids.map(id => {
-  const [arquivo] = ELENCO_INTERNO16[id].parado;
-  return arquivo;
+// x, y e direção de quem retoma um save antigo em cada setor.
+const CHEGADA16 = {
+  galeria: [690, 496, 1], celas: [402, 238, 1], biblioteca: [608, 238, 1], administracao: [815, 238, 1],
+  refeitorio: [328, 458, 3], patio: [890, 458, 2], academia: [430, 636, 0], entrada: [690, 636, 0],
+};
+const MAR_EM_VOLTA16 = [[0, 592, 96, 268], [96, 816, 388, 44], [484, 784, 364, 76], [848, 698, 388, 162], [1097, 0, 139, 260]];
+const TRANSPARENTES16 = new Set(['arvore', 'posto', 'varal', 'cesta']);
+
+const salaEm16 = (x, y) => Object.keys(PREDIO16.salas).find(k => {
+  const [a, b, c, d] = PREDIO16.salas[k].r;
+  return x >= a && x < c && y >= b && y < d;
 });
 
-function figuraInterior16(g, nome, x, y, t) {
-  const [sx, sy] = OBJETOS_INTERNOS16[nome];
-  let desloca = 0;
-  if (nome === 'saco') desloca = Math.round(Math.sin(t * 1.17) * 2);
-  if (nome === 'arvore') desloca = Math.round(Math.sin(t * 1.35 + x * .013));
-  g.drawImage(IMG['objetos-interno16'], sx, sy, 112, 96,
-    Math.round(x - 56 + desloca), Math.round(y - 82), 112, 96);
-  if (nome === 'monitor') {
-    g.fillStyle = t % 1.3 > .65 ? '#bbd6c7' : '#6e9698';
-    g.fillRect(Math.round(x + 3), Math.round(y - 32), 3, 1);
-  } else if (nome === 'ventilador') {
-    g.fillStyle = '#8ab3ad';
-    for (let i = 0; i < 3; i++) {
-      const a = 2.094 * i + t * 9;
-      g.fillRect(Math.round(x - 1 + 7 * Math.cos(a)), Math.round(y - 33 + 7 * Math.sin(a)), 2, 2);
-    }
-  } else if (nome === 'chaleira') {
-    for (let i = 0; i < 3; i++) {
-      const v = (t * .5 + i * .35) % 1;
-      g.fillStyle = `rgba(225,212,178,${.18 * (1 - v)})`;
-      g.fillRect(Math.round(x - 5 + 4 * Math.sin(t + i)), Math.round(y - 30 - v * 20), 3, 2);
+function peca16(g, i, quadro, x, y, al = 1) {
+  const p = PREDIO16.pecas[i], im = IMG.moveis16;
+  if (!im) return;
+  const [sx, sy, w, h, dx, dy] = p[quadro % p.length];
+  if (x + dx > MW / cena.cam.z + 4 || x + dx + w < -4) return;
+  const X = Math.round(x + dx), Y = Math.round(y + dy), copa = al < 1 ? Math.round(h * .56) : 0;
+  if (copa) {   // só a parte de cima fica transparente
+    g.globalAlpha = al;
+    g.drawImage(im, sx, sy, w, copa, X, Y, w, copa);
+    g.globalAlpha = 1;
+  }
+  g.drawImage(im, sx, sy + copa, w, h - copa, X, Y + copa, w, h - copa);
+}
+
+function pintaMar16(g, ox, t) {
+  const im = IMG.moveis16, oy = cena.cam.oy, vw = MW / cena.cam.z, vh = MH / cena.cam.z;
+  if (!im) return;
+  const q = PREDIO16.pecas[PREDIO16.mar], [sx, sy, w, h] = q[Math.floor(t * 4) % q.length];
+  for (const [x, y, lw, lh] of MAR_EM_VOLTA16) {
+    for (let Y = y; Y < y + lh; Y += h) {
+      if (Y > oy + vh || Y + h < oy) continue;
+      for (let X = x; X < x + lw; X += w) {
+        if (X > ox + vw || X + w < ox) continue;
+        const a = Math.min(w, x + lw - X), b = Math.min(h, y + lh - Y);
+        g.drawImage(im, sx, sy, a, b, X - ox, Y, a, b);
+      }
     }
   }
 }
 
-function montaInterior16(chave, x, y, d = 1, jogador = false, surpresa = false) {
-  const setor = SETORES16[chave];
-  const rotinas = PESSOAS_INTERIOR16[chave] || [];
-  const ids = [...new Set([...rotinas.map(a => a.id), 'u16', ...(surpresa ? ['edgar16'] : [])])];
-  cenario(setor.img, x, y - 8, .91);
-  pedeImg([setor.img, 'objetos-interno16', 'relogio16', ...faseAmbiente16(ids)]);
-  Som.mar(ACOES_AMBIENTE16[chave].oceano ? .28 : .022);
-  Som.brisa(ACOES_AMBIENTE16[chave].oceano ? .37 : .05);
-  const amb = { chave, setor, t: 0, proximo: 1.1, gente: [] };
-  const escala = () => cena.cam.z;
-  cena.mais = setor.obj.map(([n, px, py, prof]) => [py + prof, (g, ox) => {
-    if (px - ox < -85 || px - ox > MW / escala() + 85) return;
-    figuraInterior16(g, n, px - ox, py, amb.t);
+function montaInterior16(x, y, d = 1, jogador = false) {
+  cenario('predio16', x, y - 8, 1);
+  const amb = { chave: salaEm16(x, y) || 'galeria', t: 0, proximo: 1.1, gente: [], foco: { x, y }, escuro: {}, imgs: '', espera: 0 };
+  for (const k in PREDIO16.salas) amb.escuro[k] = k === amb.chave ? 0 : 1;
+  amb.portas = PREDIO16.portas.map(p => ({ ...p, k: 0, aberta: false, chapa: [...p.s] }));
+  const quadro = m => Math.floor(amb.t * m[4] + m[5]);
+  const some = new Map();
+  cena.mais = PREDIO16.moveis.map(m => [m[2] + m[3], (g, ox) => {
+    let al = 1;
+    if (TRANSPARENTES16.has(m[6])) {   // copa e varal ficam transparentes quando alguém passa atrás
+      const [, , w, h, dx, dy] = PREDIO16.pecas[m[0]][0], f = L?.j || amb.foco;
+      const atras = f.y < m[2] - 6 && f.y > m[2] + dy + 4 && f.x > m[1] + dx - 4 && f.x < m[1] + dx + w + 4 && f.y - 46 < m[2] + dy + h * .62;
+      al = some.get(m) ?? 1;
+      al += ((atras ? .42 : 1) - al) * .14;
+      if (al > .99) al = 1;
+      some.set(m, al);
+    }
+    peca16(g, m[0], quadro(m), m[1] - ox, m[2], al);
   }]);
+  for (const p of amb.portas) {
+    const folha = [p.y, (g, ox) => peca16(g, p.q, Math.round(p.k), p.x - ox, p.y)];
+    p.folha = folha;
+    cena.mais.push(folha);
+    if (p.v != null) cena.mais.push([p.y + 1, (g, ox) => peca16(g, p.v, 0, p.x - ox, p.y)]);
+  }
+  cena.piso = (g, ox) => pintaMar16(g, ox, amb.t);
   cena.extra = (g, ox) => {
-    // Cada luminária tem cor e posição próprias em vez de um filtro global.
-    g.save();
-    g.globalCompositeOperation = 'screen';
-    for (const [x0,y0,rgb] of setor.lamp) {
-      const x = x0 - ox, y = y0 + 33;
-      if (x < -112 || x > MW / escala() + 112) continue;
-      const r = 104, a = .15 + Math.sin(amb.t * 1.5 + x0) * .022;
-      const luz = g.createRadialGradient(x, y - 12, 2, x, y, r);
-      luz.addColorStop(0, `rgba(${rgb.join(',')},${a + .05})`);
-      luz.addColorStop(.45, `rgba(${rgb.join(',')},${a})`);
-      luz.addColorStop(1, `rgba(${rgb.join(',')},0)`);
-      g.fillStyle = luz;
-      g.fillRect(x - r, y - r, r * 2, r * 2);
+    // As outras salas ficam na penumbra e acendem quando a porta é atravessada.
+    for (const k in PREDIO16.salas) {
+      const v = amb.escuro[k];
+      if (v < .02) continue;
+      const [a, b, c, e] = PREDIO16.salas[k].r;
+      g.fillStyle = `rgba(9,11,28,${(.66 * v).toFixed(3)})`;
+      g.fillRect(a - 1 - ox, b - 65, c - a + 2, e - b + 66);
     }
-    g.restore();
+    pintaAr16(g, ox, amb);
   };
-  cena.piso = (g, ox) => {
-    g.fillStyle = 'rgba(15,22,24,.30)';
-    for (const [n, x, y, prof] of setor.obj) {
-      if (prof || x < ox - 80 || x > ox + MW / escala() + 80) continue;
-      const [, , dx, dy, w] = OBJETOS_INTERNOS16[n];
-      const px = Math.round(x - ox + dx), py = Math.round(y + dy);
-      g.beginPath();
-      g.ellipse(px, py, w * .49, Math.min(7, w * .105), 0, 0, Math.PI * 2);
-      g.fill();
-    }
-    if (!ACOES_AMBIENTE16[chave].oceano) return;
-    for (let i = 0; i < 33; i++) {
-      const k = ((i * 97 - amb.t * (11 + i % 9)) % setor.w + setor.w) % setor.w;
-      const y = 22 + (i * 31 % 26);
-      g.fillStyle = i % 5 ? '#3f6476' : '#6b8c98';
-      g.fillRect(Math.round(k - ox), y, 5 + i % 8, 1);
-    }
-  };
-  for (const item of rotinas) amb.gente.push(pessoaInterior16(item));
-  if (surpresa) amb.gente.push(pessoaInterior16({ id:'edgar16', x: 389, y: 229, d: 1, a: 'comendo' }));
+  for (const [sala, itens] of Object.entries(PESSOAS_INTERIOR16)) for (const item of itens) amb.gente.push(pessoaInterior16(item, sala));
 
   if (jogador) {
     HEROI = 'u16';
     J(x, y, d);
+    for (const p of amb.portas) L.sol.push(p.chapa);
     if (bate(L, x, y)) {
-      for (const [dx,dy] of [[0,20],[0,-20],[26,0],[-26,0],[0,39],[0,-39],[42,0],[-42,0]]) {
-        if (bate(L,x+dx,y+dy)) continue;
-        L.j.x = x + dx;
-        L.j.y = y + dy;
-        break;
+      busca: for (let r = 8; r < 120; r += 8) for (let i = 0; i < 16; i++) {
+        const X = x + Math.cos(i * Math.PI / 8) * r, Y = y + Math.sin(i * Math.PI / 8) * r;
+        if (!salaEm16(X, Y) || bate(L, X, Y)) continue;
+        L.j.x = X; L.j.y = Y;
+        break busca;
       }
     }
     cena.calma = .8;
     L.cam12 = c => {
-      c.ax = L.j.x + (L.j.mov ? L.j.ux * 11 : 0);
-      c.ay = L.j.y + 3 + (L.j.mov ? L.j.uy * 8 : 0);
-      c.az = .91;
+      c.ax = L.j.x + (L.j.mov ? L.j.ux * 14 : 0);
+      c.ay = L.j.y + 3 + (L.j.mov ? L.j.uy * 10 : 0);
+      c.az = 1;
     };
   }
+  arrumaInterior16(amb, 0);
+  Som.mar(ACOES_AMBIENTE16[amb.chave].oceano ? .28 : .022);
+  Som.brisa(ACOES_AMBIENTE16[amb.chave].oceano ? .37 : .05);
   return amb;
 }
 
-function animaInterior16(amb, dt) {
+function pintaAr16(g, ox, amb) {
+  const [a, b, c, e] = PREDIO16.salas[amb.chave].r, t = amb.t;
+  if (amb.chave === 'patio') {   // vaga-lumes
+    for (let i = 0; i < 9; i++) {
+      const v = Math.sin(t * 1.7 + i * 2.1);
+      if (v < 0) continue;
+      const x = a + (i * 83 + 40 + Math.sin(t * .4 + i) * 22) % (c - a), y = b + (i * 61 + 30 + Math.cos(t * .5 + i * 2) * 14) % (e - b);
+      g.fillStyle = v > .6 ? '#f4eea0' : '#93a35a';
+      g.fillRect(Math.round(x - ox), Math.round(y - 14), v > .6 ? 2 : 1, 1);
+    }
+  } else if (amb.chave !== 'entrada') {   // poeira na luz
+    for (let i = 0; i < 12; i++) {
+      const v = (t * .06 + i / 12) % 1;
+      g.fillStyle = `rgba(255,240,205,${(.34 * Math.sin(v * Math.PI)).toFixed(3)})`;
+      g.fillRect(Math.round(a + (i * 97) % (c - a) + Math.sin(t * .5 + i) * 9 - ox), Math.round(b + (i * 47) % (e - b) - 34 + v * 30), 1, 1);
+    }
+  }
+}
+
+// Sala atual, penumbra, portas, quem está perto e as folhas de imagem que precisam ficar abertas.
+function arrumaInterior16(amb, dt) {
+  const f = L?.j || amb.foco, sala = salaEm16(f.x, f.y);
+  if (sala && sala !== amb.chave) {
+    amb.chave = sala;
+    amb.proximo = amb.t + 1.2;
+    Som.mar(ACOES_AMBIENTE16[sala].oceano ? .28 : .022);
+    Som.brisa(ACOES_AMBIENTE16[sala].oceano ? .37 : .05);
+  }
+  for (const k in amb.escuro) {
+    const alvo = k === amb.chave ? 0 : 1, v = amb.escuro[k];
+    amb.escuro[k] = v + cl(alvo - v, -dt * 3.2, dt * 3.2);
+  }
+  const quem = L?.j || amb.anda;
+  for (const p of amb.portas) {
+    const [a, b, c, d] = p.z;
+    const perto = quem && (p.lado ? quem.x > a - 34 && quem.x < c + 34 && quem.y > b - 12 && quem.y < d + 12
+      : quem.x > a - 10 && quem.x < c + 10 && quem.y > b - 30 && quem.y < d + 34);
+    if (!!perto !== p.aberta) { p.aberta = !!perto; som('portaInterna16', perto ? 1 : .6); }
+    p.k = cl(p.k + (p.aberta ? 1 : -1) * dt * 20, 0, 6);
+    const livre = p.k > 3;
+    p.chapa.splice(0, 4, ...(livre ? [-9, -9, -9, -9] : p.s));
+    p.folha[0] = p.lado && p.k < 3 ? d : p.y;
+  }
+  const c = cena.cam, vw = MW / c.z / 2 + 70, vh = MH / c.z / 2 + 90;
+  const visto = a => Math.abs(a.x - c.x) < vw && Math.abs(a.y - c.y) < vh;
+  cena.at = cena.at.filter(a => !a.ambiente).concat(amb.gente.filter(visto));
+  if ((amb.espera -= dt) > 0) return;
+  amb.espera = .4;
+  const nomes = ['u16', ...amb.gente.filter(a => Math.abs(a.x - c.x) < vw + 150 && Math.abs(a.y - c.y) < vh + 110).map(a => a.e)];
+  const lista = [...new Set(['predio16', 'moveis16', 'relogio16', ...nomes.map(id => ELENCO_INTERNO16[id].parado[0])])], junta = lista.join();
+  if (junta !== amb.imgs) { amb.imgs = junta; pedeImg(lista); }
+}
+
+function animaInterior16(amb, dt, menos) {
   amb.t += dt;
+  arrumaInterior16(amb, dt);
   if (amb.t >= amb.proximo) {
-    const {som: efeito, passo} = ACOES_AMBIENTE16[amb.chave];
+    const { som: efeito, passo } = ACOES_AMBIENTE16[amb.chave];
     som(efeito, .67);
     amb.proximo = amb.t + passo;
   }
-  for (const pessoa of amb.gente) animaPessoaInterior16(pessoa, dt);
+  for (const pessoa of amb.gente) if (pessoa !== menos) animaPessoaInterior16(pessoa, dt);
 }
 
 function esperaInterior16(amb, segundos) {

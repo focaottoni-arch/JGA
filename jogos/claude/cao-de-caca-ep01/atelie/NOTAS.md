@@ -206,6 +206,6 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 
 ## Temporada 2 · EP 03 — Dentro da prisão, Parte 02
 
-- `atelie/mapa_interno16.py` gera oito fundos, móveis e plantas com colisão. `atelie/pessoas_interno16.py` gera folhas por personagem e tiras de origem separadas por ação e direção. O material de origem fica em `atelie/ep16-interior/`.
+- `atelie/predio16.py` gera o prédio inteiro da prisão (pisos, paredes, portas, luz, móveis e colisão). `atelie/objetos16.py` desenha cada objeto e seus quadros. `atelie/pincel16.py` guarda paletas, pincéis e letras. `atelie/terraco16.py` gera o terraço, a muralha, o cais e a janela. `atelie/pessoas_interno16.py` gera folhas por personagem e tiras de origem separadas por ação e direção. O material de origem fica em `atelie/ep16-interior/`.
 - O Dr. Edgar tem 50 anos, cabelo branco rente, óculos retangulares e uniforme de detento. O passado dele é mantido em continuidade na nota para o Claude. A cena da biblioteca termina antes do diálogo com 17.
 - O tempo do episódio usa `relogio-da-missao.js` depois do acionamento, com valor inicial de 04:00:00 e ritmo de 12 segundos de missão por segundo real. O relógio trava em 00:00:00, e o jogo segue à espera da decisão do autor sobre essa consequência.

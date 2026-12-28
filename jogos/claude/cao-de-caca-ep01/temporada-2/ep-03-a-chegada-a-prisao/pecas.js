@@ -180,8 +180,8 @@ function barco16(x, y, escala, t, pose, rastro = 1) {
   espuma16(x + 22 * escala, y + 57 * escala + balanco, t, 136 * escala, .54);
 }
 
-function paredao16(altura, t, zoom = 1.8, desloca = 0) {
-  const largura = 480 * zoom, x = Math.round((VW - largura) / 2 + desloca);
+function paredao16(altura, t, zoom = 2, desloca = 0) {
+  const largura = 640 * zoom, x = Math.round((VW - largura) / 2 + desloca);
   const nivel = 298 + altura;
   const bordo = nivel - 1550;
   for (let y = nivel - Math.ceil(nivel / (240 * zoom)) * 240 * zoom;
@@ -200,13 +200,7 @@ function paredao16(altura, t, zoom = 1.8, desloca = 0) {
     ret16(0, y - 3, VW, 9, '#2e3c4b');
     ret16(0, y - 4, VW, 3, '#697580');
     ret16(0, y + 5, VW, 2, '#455461');
-    const vx = VW * (direita ? .78 : .22);
-    ret16(vx - 36, y - 57, 72, 53, '#222f3f');
-    ret16(vx - 30, y - 51, 60, 43, '#121e2b');
-    for (let i = -24; i <= 24; i += 12) ret16(vx + i, y - 49, 3, 39, '#384653');
-    ret16(vx - 41, y - 61, 82, 6, '#63707a');
-    ret16(vx - 21, y - 35, 6, 3, '#877a64');
-    ret16(vx + 14, y - 35, 6, 3, '#877a64');
+    cx.drawImage(IMG['janela-da-muralha16'], Math.round(VW * (direita ? .78 : .22)) - 50, y - 70, 100, 80);
   }
   if (bordo > 0) {
     ret16(0, bordo - 14, VW, 16, '#263240');
@@ -215,18 +209,25 @@ function paredao16(altura, t, zoom = 1.8, desloca = 0) {
   }
   if (nivel < VH + 30) {
     mar16(nivel + 10, t, VH + 32);
-    cx.drawImage(IMG.cais16, x, nivel - 14, largura, 59 * zoom * .64);
+    cx.drawImage(IMG.cais16, x, nivel - 14, largura, 38 * zoom);
     espuma16(VW * .06, nivel + 26, t, VW * .4, .39);
     espuma16(VW * .55, nivel + 24, t + .2, VW * .41, .34);
   }
 }
 
-function luzTerraco16(g, ox) {
-  for (const x of [150, 708]) {
-    const u = x - ox, y = 72, brilho = g.createRadialGradient(u, y + 34, 10, u, y + 34, 127);
-    brilho.addColorStop(0, 'rgba(218,194,144,.24)');
-    brilho.addColorStop(1, 'rgba(218,194,144,0)');
-    g.fillStyle = brilho;
-    g.fillRect(u - 127, y - 48, 254, 180);
+function luzTerraco16(g, ox) {   // facho da torre varrendo o piso, em faixas de pixel
+  const x = Math.round(430 + Math.sin(tempo * .45) * 330 - ox), y = Math.round(214 + Math.cos(tempo * .31) * 30);
+  g.save();
+  g.beginPath();
+  g.rect(13 - ox, 121, 834, 190);
+  g.clip();
+  g.globalCompositeOperation = 'lighter';
+  for (const [r, a] of [[78, .05], [62, .05], [44, .06]]) {
+    g.fillStyle = `rgba(214,226,235,${a})`;
+    for (let i = -r * .42; i < r * .42; i += 2) {
+      const w = Math.round(r * Math.sqrt(1 - (i / (r * .42)) ** 2) / 2) * 2;
+      g.fillRect(x - w, Math.round(y + i), w * 2, 2);
+    }
   }
+  g.restore();
 }

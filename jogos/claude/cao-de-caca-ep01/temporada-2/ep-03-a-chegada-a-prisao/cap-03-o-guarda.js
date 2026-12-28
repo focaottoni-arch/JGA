@@ -1,6 +1,6 @@
 // O confronto usa o motor do jogo, sem armas. O ponto salvo é o terraço.
 function* guarda16() {
-  cenario('terraco16', 423, 203, .88);
+  cenario('terraco16', 423, 203, 1);
   Som.musica(null);
   Som.mar(.035);
   Som.brisa(.49);
@@ -11,9 +11,9 @@ function* guarda16() {
   L.semFoco = 1;
   HEROI = 'l16';
   L.cam12 = c => {
-    c.ax = 432 + (j.x - 432) * .36;
-    c.ay = 204 + (j.y - 212) * .2;
-    c.az = .87;
+    c.ax = 432 + (j.x - 432) * .62;
+    c.ay = 204 + (j.y - 212) * .6;
+    c.az = 1;
   };
   const e = poe(L, 'n16', 526, 216);
   e.dir = 3;

@@ -4,6 +4,14 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.4.9 · EP. 03, reformulação da arte
+
+- A prisão virou um prédio só. O 17 passa de um ambiente para o outro por portas de verdade, que abrem e fecham. Saíram o botão IR, os símbolos no chão e as etiquetas de porta.
+- Os oito ambientes foram refeitos com clima de cadeia: concreto manchado, tinta descascada, grades, arame farpado, posto de controle, detector de metais e luz fria. A biblioteca é o único lugar com luz quente.
+- Placas presas nas paredes, móveis redesenhados na proporção dos personagens e objetos animados quadro a quadro.
+- Terraço da luta, muralha, cais e janelas da escalada também foram refeitos.
+- História, falas, pistas e relógio de quatro horas continuam iguais.
+
 ## v3.4.8 · EP. 03, Parte 02 — Dentro da Prisão
 
 - O 17 entra uniformizado pela passarela. A galeria liga o bloco de celas, o refeitório, a biblioteca, a academia, o pátio e a administração.

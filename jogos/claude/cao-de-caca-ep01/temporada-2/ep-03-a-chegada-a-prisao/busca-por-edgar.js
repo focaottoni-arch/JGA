@@ -5,7 +5,12 @@ const OBJETIVO_INTERIOR16 = {
 
 function progressoEdgar16() {
   const dados = S.eps[16];
-  return dados.busca ||= { local: 'galeria', x: 100, y: 288, d: 1, pistas: {}, achou: false };
+  const busca = dados.busca ||= { local: 'galeria', x: 690, y: 496, d: 1, v: 2, pistas: {}, achou: false };
+  if (busca.v !== 2) {  // save de quando cada setor era um mapa separado: volta para a porta do mesmo setor
+    const [x, y, d] = CHEGADA16[busca.local] || CHEGADA16.galeria;
+    Object.assign(busca, { x, y, d, v: 2 });
+  }
+  return busca;
 }
 
 function qtdPistas16(busca) {
@@ -14,10 +19,9 @@ function qtdPistas16(busca) {
 
 function acoesInterior16(amb, busca) {
   const j = L.j;
-  const acoes = Object.entries(amb.setor.portas).map(([alvo, [x,y]]) => ({
-    x, y, alvo, tipo:'porta', titulo:PASSAGENS16[alvo], s:'IR', alcance:39,
-  }));
+  const acoes = [];
   for (const a of amb.gente) {
+    if (a.sala !== amb.chave) continue;
     const { fala: texto, pista } = a.ambiente;
     if (texto) acoes.push({ x:a.x, y:a.y, tipo:'pessoa', ator:a, texto, pista,
       titulo:NOMES[a.e], s:'FALAR', alcance:38 });
@@ -27,7 +31,7 @@ function acoesInterior16(amb, busca) {
     }
   }
   if (amb.chave === 'biblioteca') acoes.push({
-    x:238, y:167, tipo:'livro', s:'LER', titulo:'Estante de devoluções', alcance:38,
+    x:574, y:162, tipo:'livro', s:'LER', titulo:'Estante de devoluções', alcance:32,
     texto:'Um atlas de marés, três revistas e um bilhete: “deixei o caderno verde na mesa do fundo”.',
     pista:'caderno',
   });
@@ -37,19 +41,11 @@ function acoesInterior16(amb, busca) {
 function painelInterior16(amb, busca, acoes) {
   const x=12, w = Math.min(176, VW/2 - 84);
   caixa(x,6,w,36,'#202b31',{a:.95});
-  txt(amb.setor.nome.toUpperCase(),x+9,17,{t:19,w:w-18,c:'#e1e8d8'});
+  txt(PREDIO16.salas[amb.chave].nome.toUpperCase(),x+9,17,{t:19,w:w-18,c:'#e1e8d8'});
   txt(busca.achou ? 'Edgar localizado' : 'Dr. Edgar  ·  Pistas ' + qtdPistas16(busca) + '/2',
     x+9,32,{t:15,w:w-18,c:'#b9cfc2'});
-  for (const a of acoes) {
-    if (a.tipo !== 'porta' || a.d > 198) continue;
-    const [px, py] = naTela(a.x, a.y-33);
-    if (px < 40 || px > VW-40 || py < 53 || py > VH-48) continue;
-    const w = Math.min(134, larg(a.titulo, 15)+16);
-    caixa(px-w/2,py-10,w,20,'#243236',{a:a.d < 80 ? .98 : .74});
-    txt(a.titulo,px,py,{t:15,a:'center',w:w-8,c:a.d < a.alcance ? '#e8cb8e' : '#d0dbcc'});
-  }
   const a = acoes.find(p => p.d <= p.alcance);
-  if (a && a.tipo !== 'porta') {
+  if (a) {
     const quem = a.ator || a;
     const [px, py] = naTela(quem.x, quem.y-51);
     if (px > 60 && px < VW-60 && py > 53 && py < VH-48)
@@ -60,7 +56,9 @@ function painelInterior16(amb, busca, acoes) {
 function buscaFrame16(amb, busca, manda) {
   return dt => {
     animaInterior16(amb, dt);
+    const mudou = busca.local !== amb.chave;
     busca.local = amb.chave; busca.x = L.j.x; busca.y = L.j.y; busca.d = L.j.dir;
+    if (mudou) salva();
     if (atalhoRelogio16 && !VOZ.atual) {
       atalhoRelogio16 = false;
       manda({tipo:'pulso'});
@@ -91,15 +89,14 @@ function* encontraEdgar16(amb, a) {
   const dx = a.x - j.x, dy = a.y - j.y;
   olha(j, dx, dy);
   a.d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 3 : 2) : dy > 0 ? 1 : 0;
-  cam((j.x + a.x) / 2, (j.y + a.y) / 2 + 1, 1.32, 3.8);
+  cam((j.x + a.x) / 2, (j.y + a.y) / 2 - 8, 2, 3.2);
   // Mantém os capítulos anteriores na mesma posição e conduz a pausa pela
   // expressão do Edgar. O encontro acaba antes de qualquer fala entre os dois.
   let t = 0;
   yield {
     p(dt) {
       t += dt;
-      for (const other of amb.gente) if (other !== a) animaPessoaInterior16(other, dt);
-      amb.t += dt;
+      animaInterior16(amb, dt, a);
       let acao = 'lendo', inicio = 0, fps = 5;
       if (t >= 1.92) { acao = 'serio'; inicio = 1.92; fps = 4; }
       else if (t >= .77) { acao = 'oculos'; inicio = .77; }

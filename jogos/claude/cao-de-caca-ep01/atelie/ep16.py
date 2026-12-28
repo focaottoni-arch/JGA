@@ -288,86 +288,20 @@ def barco():
 
 
 def muralha():
-    rng = Random(16)
-    im = Image.new('RGB', (480, 240), '#485361')
-    d = ImageDraw.Draw(im)
-    for y in range(0, 240, 24):
-        for x in range(-52 if y % 48 else -9, 480, 86):
-            n = rng.randint(-7, 7)
-            caixa(d, (x, y, x+84, y+22), (69+n, 78+n, 91+n))
-            d.line((x+2, y+1, x+81, y+1), (88+n, 95+n, 105+n))
-            d.line((x+1, y+2, x+1, y+19), (73+n, 84+n, 95+n))
-            d.line((x+4, y+22, x+80, y+22), (48+n, 56+n, 68+n))
-            for _ in range(13):
-                a, b = x+rng.randrange(6, 80), y+rng.randrange(3, 21)
-                d.line((a, b, a+rng.randrange(1, 6), b), (64+n, 74+n, 87+n))
-    for x, w in ((10, 65), (211, 58), (402, 64)):
-        caixa(d, (x, 0, x+w, 239), '#344051')
-        caixa(d, (x+9, 0, x+w-5, 239), '#56616b')
-        for y in range(0, 240, 24):
-            d.line((x+9, y, x+w-5, y), '#404b56', 2)
-    # Juntas e lascas no trecho central da subida.
-    for y in range(12, 240, 24):
-        x = 244 + int(math.sin(y/19)*12)
-        caixa(d, (x-6, y, x+13, y+2), '#334050')
-        d.line((x-4, y-1, x+11, y-1), '#6a747e')
-    guarda_png(im, 'muralha16')
+    # A arte da muralha, do cais e das janelas fica em terraco16.py.
+    from terraco16 import muralha as nova
+    nova()
 
 
 def cais():
-    im = Image.new('RGB', (480, 59), '#192632')
-    d = ImageDraw.Draw(im)
-    d.polygon([(0, 29), (480, 20), (480, 40), (0, 52)], fill='#101c29')
-    d.polygon([(0, 17), (480, 12), (480, 32), (0, 42)], fill='#394851')
-    d.line([(0, 17), (480, 13)], '#76807b', 2)
-    for x in range(-22, 481, 53):
-        y = 28-x//65
-        d.line((x+29, y-5, x+8, y+12), '#25323e', 1)
-        d.polygon([(x+13,y+12),(x+28,y+10),(x+31,y+13),(x+16,y+15)], '#2b3541')
-    guarda_png(im, 'cais16')
+    pass  # gerado junto com a muralha
 
 
 def arena():
+    # A arte do terraço fica em terraco16.py, com os pincéis do prédio.
+    from terraco16 import gera
+    gera()
     w, h = 860, 416
-    im = Image.new('RGB', (w, h), '#111a28')
-    d = ImageDraw.Draw(im)
-    rng = Random(1603)
-    for y in range(95, 350, 31):
-        for x in range(4, w, 47):
-            n = rng.randint(-6, 6)
-            caixa(d, (x, y, x+45, y+29), (62+n, 67+n, 73+n))
-            d.line((x, y, x+44, y), (75+n, 79+n, 84+n))
-            d.line((x+2, y+29, x+44, y+29), '#333d48')
-            for _ in range(9):
-                u, v = x+rng.randrange(3, 40), y+rng.randrange(2, 27)
-                d.line((u, v, u+2, v), (56+n, 62+n, 68+n))
-    caixa(d, (0, 87, w, 112), '#4a5461', '#242d3c')
-    caixa(d, (0, 89, w, 93), '#69727a')
-    caixa(d, (0, 320, w, 358), '#293545', '#151e2a')
-    caixa(d, (0, 318, w, 324), '#636b70')
-    d.line((1, 326, 859, 326), '#404a59', 3)
-    for x in range(0, w, 67):
-        caixa(d, (x, 329, x+5, 350), '#414f5a')
-    for x in (150, 708):
-        caixa(d, (x-3, 61, x+4, 101), '#272e38')
-        caixa(d, (x-10, 64, x+11, 71), '#b5a183', '#252e36')
-        caixa(d, (x-8, 65, x+9, 67), '#e2c695')
-    for x, y, sw, sh in ((353, 177, 20, 2), (353, 177, 2, 15), (485, 177, 20, 2),
-                       (503, 177, 2, 15), (353, 247, 20, 2), (353, 234, 2, 15),
-                       (485, 247, 20, 2), (503, 234, 2, 15)):
-        caixa(d, (x, y, x+sw, y+sh), '#777565')
-    for x, y in ((113, 243), (691, 233), (757, 177)):
-        caixa(d, (x, y, x+27, y+10), '#283441', '#56636b')
-        for u in range(x+4, x+26, 5):
-            d.line((u, y+2, u, y+8), '#495864')
-    for x in range(57, 819, 25):
-        caixa(d, (x, 57, x+2, 89), '#343f4d')
-    d.line((14, 57, 845, 57), '#58616a', 2)
-    d.line((14, 67, 845, 67), '#323f4e', 1)
-    for x in (43, 750):
-        caixa(d, (x, 105, x+55, 123), '#26313c', '#171e28')
-        caixa(d, (x+1, 104, x+50, 110), '#636b6a')
-    guarda_png(im, 'terraco16')
     return dict(w=w, h=h, s=[[0, 0, w, 121], [0, 310, w, h],
                               [0, 0, 13, h], [w-13, 0, w, h]])
 

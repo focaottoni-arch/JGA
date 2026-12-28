@@ -1,4 +1,5 @@
 // As rotinas são civis. As falas conhecem somente o cotidiano local.
+// x, y e caminho usam as coordenadas do prédio inteiro (mapas-interior.js). Quem senta tem o pé alinhado com a cadeira de atelie/predio16.py.
 Object.assign(NOMES, {
   u16:'17', ramos16:'RAMOS', lidia16:'LÍDIA', ines16:'INÊS', nilo16:'NILO',
   ivo16:'IVO', bento16:'BENTO', rui16:'RUI', dario16:'DARIO', omar16:'OMAR',
@@ -7,45 +8,46 @@ Object.assign(NOMES, {
 
 const PESSOAS_INTERIOR16 = {
   entrada: [
-    { id:'ramos16', x:226, y:184, d:2, a:'radio', caminho:[[365,183],[226,184]],
+    { id:'ramos16', x:760, y:678, d:3, a:'radio', caminho:[[624,678],[760,678]],
       fala:'O vento vai virar. Já dá pra ouvir no vidro da passagem.' },
   ],
   galeria: [
-    { id:'lidia16', x:307, y:164, d:0, a:'anotando', caminho:[[318,227],[307,164]],
+    { id:'lidia16', x:786, y:440, d:0, a:'anotando', caminho:[[720,484],[786,440]],
       fala:'As placas levam a todos os setores. No pátio agora tem gente do bloco de cima.' },
   ],
   celas: [
-    { id:'nilo16', x:278, y:204, d:0, a:'parado', caminho:[[278,147],[276,209],[401,211],[278,204]],
+    { id:'nilo16', x:268, y:212, d:0, a:'parado', caminho:[[268,182],[352,190],[352,214],[268,212]],
       pista:'mesa', fala:'O Edgar? Prefere a mesa do fundo da biblioteca. Diz que ali a lâmpada não reflete nos óculos.' },
   ],
   refeitorio: [
-    { id:'ivo16', x:137, y:232, d:1, a:'comendo', fala:'O Edgar saiu apressado. Um caderno verde debaixo do braço, como sempre.', pista:'caderno' },
-    { id:'bento16', x:165, y:232, d:1, a:'comendo', volta:'sentado', fase:3,
+    { id:'ivo16', x:78, y:463, d:1, a:'comendo', fala:'O Edgar saiu apressado. Um caderno verde debaixo do braço, como sempre.', pista:'caderno' },
+    { id:'bento16', x:120, y:463, d:1, a:'comendo', volta:'sentado', fase:3,
       fala:'Hoje o caldo veio quente. Ontem a gente teve que fingir que era salada.' },
   ],
   biblioteca: [
-    { id:'rui16', x:115, y:229, d:2, a:'lendo', fala:'O pessoal devolve os livros no balcão. O de capa verde fica lá na mesa, com quem escreveu.' },
-    { id:'edgar16', x:431, y:279, d:3, a:'lendo', volta:'pensativo' },
+    { id:'rui16', x:506, y:221, d:2, a:'lendo', fala:'O pessoal devolve os livros no balcão. O de capa verde fica lá na mesa, com quem escreveu.' },
+    { id:'edgar16', x:712, y:213, d:3, a:'lendo', volta:'pensativo' },
   ],
   academia: [
-    { id:'dario16', x:287, y:217, d:0, a:'treino',
+    { id:'dario16', x:290, y:704, d:0, a:'treino',
       fala:'O segredo é não contar em voz alta. O Nilo sempre inventa duas repetições a mais.' },
   ],
   patio: [
-    { id:'omar16', x:134, y:207, d:2, a:'sentado', volta:'conversa-sentado', fase:2,
+    { id:'omar16', x:942, y:546, d:2, a:'sentado', volta:'conversa-sentado', fase:2,
       pista:'mesa', fala:'No pátio ele fica só um pouco. Quando o vento aperta, vai escrever embaixo daquela luz no fundo da biblioteca.' },
-    { id:'vicente16', x:161, y:209, d:3, a:'conversa-sentado', volta:'sentado', fase:5,
+    { id:'vicente16', x:978, y:546, d:3, a:'conversa-sentado', volta:'sentado', fase:5,
       fala:'O Omar diz que sabe o barulho de cada onda. Eu digo que sabe o de cada banco rangendo.' },
   ],
   administracao: [
-    { id:'ines16', x:195, y:173, d:3, a:'anotando',
+    { id:'ines16', x:930, y:204, d:3, a:'anotando',
       pista:'caderno', fala:'O Edgar pegou o caderno de capa verde e foi pra leitura. O livro dele ficou no balcão.' },
   ],
 };
 
-function pessoaInterior16(info) {
+function pessoaInterior16(info, sala) {
   const a = ator(info.id, info.x, info.y, info.d, { t: info.fase || 0, an: info.a + ':0' });
   a.ambiente = info;
+  a.sala = sala;
   a.fase = info.fase || 0;
   a.alvo = 0;
   a.espera = 2.2 + a.fase * .4;

@@ -113,10 +113,10 @@ const USOS = {
   '15.6': 'gente15 rua15d avenida15 carlado15 roda14 carros14 fundomanha15 bustos9 bustos9r bustos15 bustos15r',
   '15.7': 'objetos objetos2 objetos3 objetos4 objetos6 objetos7 objetos9 objetos15 gente15b praca15 fundopraca15 bustos14 bustos14r bustos15 bustos15r',
   '15.8': 'ceu14 barco14 popa14 gaivota14 gente14m bustos14 bustos14r fundomar14 predios0 predios1 ceu',
-  '16.0': '17-no_barco16 17-andando16 17-pulando16 17-nadando16 17-saindo_da_agua16 17-parado16 barco16 cais16 muralha16 prisao-distante16 torres16 ondas16 espuma-016 espuma-116 espuma-216 espuma-316',
-  '16.1': '17-parado16 17-pausa16 17-bracos16 17-pernas16 17-escalando16 17-borda16 muralha16 cais16 ondas16 espuma-016 espuma-116 espuma-216 espuma-316',
+  '16.0': '17-no_barco16 17-andando16 17-pulando16 17-nadando16 17-saindo_da_agua16 17-parado16 barco16 cais16 muralha16 janela-da-muralha16 prisao-distante16 torres16 ondas16 espuma-016 espuma-116 espuma-216 espuma-316',
+  '16.1': '17-parado16 17-pausa16 17-bracos16 17-pernas16 17-escalando16 17-borda16 muralha16 janela-da-muralha16 cais16 ondas16 espuma-016 espuma-116 espuma-216 espuma-316',
   '16.2': '17-parado16 17-andando16 17-correndo16 17-vigia16 17-chute16 17-reacao16 17-defesa16 17-esquiva16 17-observando_relogio16 guarda-parado16 guarda-andando16 guarda-correndo16 guarda-surpresa16 guarda-combate16 guarda-reacao16 guarda-nocaute16 guarda-inconsciente16 terraco16 relogio16',
-  '16.3': 'interno-entrada16 interno-galeria16 interno-refeitorio16 objetos-interno16 pessoa-17-uniformizado16 pessoa-ramos16 pessoa-lidia16 pessoa-ivo16 pessoa-bento16 pessoa-dr-edgar16 relogio16',
-  '16.4': 'interno-galeria16 objetos-interno16 pessoa-17-uniformizado16 pessoa-lidia16 relogio16'
+  '16.3': 'predio16 moveis16 pessoa-17-uniformizado16 pessoa-ramos16 pessoa-lidia16 pessoa-ivo16 pessoa-bento16 pessoa-dr-edgar16 relogio16',
+  '16.4': 'predio16 moveis16 pessoa-17-uniformizado16 pessoa-lidia16 relogio16'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');
