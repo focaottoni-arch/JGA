@@ -224,7 +224,7 @@ function arrumaInterior16(amb, dt) {
   cena.at = cena.at.filter(a => !a.ambiente).concat(amb.gente.filter(a => !a.oculto && visto(a)));
   if ((amb.espera -= dt) > 0) return;
   amb.espera = .4;
-  const nomes = ['u16', ...amb.gente.filter(a => Math.abs(a.x - c.x) < vw + 150 && Math.abs(a.y - c.y) < vh + 110).map(a => a.e)];
+  const nomes = ['u16', ...amb.gente.filter(a => Math.abs(a.x - c.x) < vw + 60 && Math.abs(a.y - c.y) < vh + 40).map(a => a.e)];
   const lista = [...new Set(['predio16', 'moveis16', 'relogio16', ...nomes.map(id => SPRITES16[id].parado[0]), ...(amb.extras || [])])], junta = lista.join();
   if (junta !== amb.imgs) { amb.imgs = junta; pedeImg(lista); }
 }
@@ -237,7 +237,7 @@ function animaInterior16(amb, dt, menos) {
     som(efeito, .67);
     amb.proximo = amb.t + passo;
   }
-  for (const pessoa of amb.gente) if (pessoa !== menos) animaPessoaInterior16(pessoa, dt);
+  for (const pessoa of amb.gente) if (pessoa !== menos) animaPessoaInterior16(pessoa, dt, amb);
 }
 
 function esperaInterior16(amb, segundos) {

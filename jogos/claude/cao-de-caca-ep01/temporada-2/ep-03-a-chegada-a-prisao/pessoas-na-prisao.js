@@ -60,20 +60,32 @@ function pessoaInterior16(info, sala) {
   return a;
 }
 
-function animaPessoaInterior16(a, dt) {
-  const info = a.ambiente;
+function animaPessoaInterior16(a, dt, amb) {
+  const info = a.ambiente, j = L?.j;
   if (a.parado || a.preso) { a.an = quadroAcao16(a.e, 'conversando', VOZ.atual?.e === a.e ? tempo : 0, 5); return; }
   let k = info.a;
   if (VOZ.atual?.e === a.e) {
     k = a.acaoAtual.includes('sentado') ? 'conversa-sentado' : 'conversando';
     if (!ELENCO_INTERNO16[a.e][k]) k = 'conversando';
+    if (j && info.figurante && k === 'conversando' && ELENCO_INTERNO16[a.e].conversando[2] !== ELENCO_INTERNO16[a.e]['conversa-sentado']?.[2]) {   // em pé, vira para quem fala com ele
+      const dx = j.x - a.x, dy = j.y - a.y;
+      a.d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 3) : dy > 0 ? 0 : 1;
+      a.virou = 1;
+    }
+  } else if (amb?.fixo && (ELENCO_INTERNO16[a.e].torcendo || ELENCO_INTERNO16[a.e].vibra)) {   // tem jogo na quadra
+    a.d = info.olha ?? info.d;
+    a.virou = 1;
+    k = (a.t + (info.fase || 0)) % 5 < 2.2 ? (ELENCO_INTERNO16[a.e].vibra ? 'parado' : 'sentado') : ELENCO_INTERNO16[a.e].vibra ? 'vibra' : 'torcendo';
   } else if (info.caminho && a.espera <= 0) {
-    const [x, y] = info.caminho[a.alvo];
+    const [x, y, vira] = info.caminho[a.alvo];
     const dx = x - a.x, dy = y - a.y;
     const d = Math.hypot(dx, dy);
     const passo = 34 * dt;
-    if (d <= passo) {
+    if (info.figurante && j && d > passo && Math.hypot(j.x - a.x, j.y - a.y) < 26 && (j.x - a.x) * dx + (j.y - a.y) * dy > 0) {
+      k = 'parado';   // espera o 17 sair da frente
+    } else if (d <= passo) {
       a.x = x; a.y = y;
+      if (vira != null) a.d = vira;
       a.alvo = (a.alvo + 1) % info.caminho.length;
       a.espera = 3.3;
     } else {
@@ -84,6 +96,7 @@ function animaPessoaInterior16(a, dt) {
     }
   } else {
     a.espera -= dt;
+    if (a.virou) { a.virou = 0; a.d = info.caminho?.[(a.alvo + info.caminho.length - 1) % info.caminho.length][2] ?? info.d; }
     if (info.volta && (a.t + (info.fase || 0)) % 10 > 6) k = info.volta;
   }
   if (a.acaoAtual !== k) {

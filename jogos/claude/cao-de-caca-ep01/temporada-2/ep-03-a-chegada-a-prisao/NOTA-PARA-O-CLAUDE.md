@@ -202,3 +202,12 @@ O autor mandou vídeos em que o 17 ficava invisível em movimentos inteiros (`17
 3. **Testar controles de verdade** (PlayStation, Xbox, genérico e telescópico, por Bluetooth e USB) e o jogo num celular.
 4. **Branch `claude/ep03-revisao`: não junte.** Decisão do autor.
 5. **APK oficial:** só com a chave do autor, por `android/montar.sh`.
+
+### v3.5.3: lotação da Unidade 7
+
+Pedido do autor: "coloca mais pessoas nas fases, mais npc". **Só nas fases da cadeia**; os outros episódios ficam como estão.
+
+- `multidao-na-prisao.js` guarda quem está em cada sala; `atelie/multidao16.py` desenha. Depois do gerador, rode `python3 ferramentas/recorta.py` e registre folha nova em `motor/pastas.js`.
+- Figurante não dá pista e não conta história: a fala é só do dia a dia. **As falas e os nomes foram inventados** e o autor pode trocar.
+- `figurante: 1` faz a pessoa virar para o 17 na conversa e esperar quando ele está na frente. `olha` é o lado para onde ela vira quando há partida (`amb.fixo`), com a ação `torcendo` (sentada) ou `vibra` (em pé).
+- Pessoas não entram na colisão, então nenhuma trava porta, pista ou corredor.

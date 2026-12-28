@@ -10,7 +10,7 @@ from PIL import Image
 EP = Path(__file__).resolve().parents[1] / 'temporada-2/ep-03-a-chegada-a-prisao'; ARQ = EP / 'recortes.js'; W, H = 84, 80
 modo = sys.argv[1] if len(sys.argv) > 1 else 'corta'
 R = json.loads(re.search(r'\{.*\}', ARQ.read_text(encoding='utf-8'), re.S)[0]) if ARQ.exists() else {}
-usadas = set(re.findall(r'"([\w-]+16)"', (EP / 'dados.js').read_text(encoding='utf-8') + (EP / 'dados-basquete.js').read_text(encoding='utf-8')))
+usadas = set(re.findall(r'"([\w-]+16)"', ''.join((EP / f).read_text(encoding='utf-8') for f in ('dados.js', 'dados-basquete.js', 'dados-interior.js', 'dados-multidao.js'))))
 ruim = 0
 for n in sorted(usadas):
     f = EP / 'img' / (n + '.png')

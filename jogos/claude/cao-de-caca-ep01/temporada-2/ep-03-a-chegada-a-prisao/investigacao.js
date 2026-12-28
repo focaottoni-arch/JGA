@@ -67,7 +67,7 @@ function acoesInterior16(amb, busca) {
     if (a.sala !== amb.chave || a.oculto) continue;
     const { fala: texto, evento, dica } = a.ambiente;
     if (a.e === 'edgar16') acoes.push({ x: a.x - 43, y: a.y + 22, tipo: 'edgar', ator: a, titulo: 'Dr. Edgar', s: 'VER', alcance: 28 });
-    else if (evento || texto) acoes.push({ x: a.x, y: a.y, tipo: evento && !(evento === 'ivo' && busca.pistas.caderno) ? evento : 'pessoa', ator: a, texto, dica, titulo: NOMES[a.e], s: evento === 'quadra' ? 'FALAR' : 'FALAR', alcance: 40 });
+    else if (evento || texto) acoes.push({ x: a.x, y: a.y, tipo: evento && !(evento === 'ivo' && busca.pistas.caderno) ? evento : 'pessoa', ator: a, texto, dica, titulo: NOMES[a.e], s: 'FALAR', alcance: a.ambiente.alcance || 40, fundo: a.ambiente.figurante });
   }
   const feita = id => busca.pistas[id];
   if (amb.chave === 'biblioteca') {
@@ -79,7 +79,7 @@ function acoesInterior16(amb, busca) {
   if (amb.chave === 'controle') acoes.push({ x: 624, y: 482, tipo: feita('documentos') ? 'livro' : 'documentos', s: 'PROCURAR', titulo: 'Fichário de circulação', alcance: 32,
     texto: 'A ficha 0417 voltou para a gaveta. Carimbo da biblioteca, óculos, caderno verde.' });
   if (amb.chave === 'galeria' || amb.chave === 'isolamento') acoes.push({ x: 804, y: 1282, tipo: 'livro', s: 'VER', titulo: 'Porta do isolamento', alcance: 26, texto: 'Alta segurança. Trancada por dentro.' });
-  return acoes.map(a => ({ ...a, d: Math.hypot(j.x - a.x, j.y - a.y) })).sort((a, b) => a.d - b.d);
+  return acoes.map(a => ({ ...a, d: Math.hypot(j.x - a.x, j.y - a.y) })).sort((a, b) => a.d + (a.fundo ? 14 : 0) - b.d - (b.fundo ? 14 : 0));   // entre um figurante e uma pista, a pista vence
 }
 
 function painelInterior16(amb, busca, acoes, abre16) {

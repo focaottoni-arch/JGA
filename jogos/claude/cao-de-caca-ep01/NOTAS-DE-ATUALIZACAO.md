@@ -4,6 +4,13 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.5.3 · Unidade 7 lotada
+
+- **79 pessoas novas na prisão**, com rosto, nome, rotina e uma fala curta cada uma. Antes eram 12, e oito setores estavam vazios. Agora há presos atrás das grades, mesas cheias e fila no refeitório, cozinheiros, guardas em ronda, gente no telefone, enfermeira, laboratório, vigilância e academia.
+- **Torcida na quadra:** quem está nos bancos e em volta da linha vira para o jogo e vibra durante a partida.
+- Quem está em pé vira para o 17 na conversa, e quem está andando espera ele sair da frente. Ninguém bloqueia o caminho. Entre um figurante e uma pista, o botão escolhe a pista.
+- **Memória:** só abre a folha de quem está perto da tela, e as folhas dos moradores antigos também foram cortadas. Na quadra o pico ficou em 61 MB, o mesmo de antes.
+
 ## v3.5.2 · Fim do basquete em duas cenas e menos memória
 
 - **Com 5 pontos**, a cesta de 2 que decide vira duas cenas: a bandeja, em que o 17 passa pelo presidiário, troca a bola de lado no ar e usa a tabela (5 para 6), e depois a enterrada (6 para 7).

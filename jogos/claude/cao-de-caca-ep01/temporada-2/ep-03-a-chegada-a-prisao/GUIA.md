@@ -20,6 +20,7 @@
 | `cap-04-dentro-da-prisao.js` | Continuação do terraço e apresentação do interior com o 17 uniformizado. |
 | `cap-05-a-procura-de-edgar.js` | Exploração, pistas, identificação e encontro silencioso na biblioteca. |
 | `interior-da-prisao.js` e `mapas-interior.js` | Montagem da Unidade 7, colisões, portas, iluminação e objetos. |
+| `multidao-na-prisao.js` e `dados-multidao.js` | A lotação: 79 pessoas de fundo, com lugar, rotina e fala. |
 | `pessoas-na-prisao.js` e `dados-interior.js` | Aparência, animações, falas e rotinas dos moradores da prisão. |
 | `investigacao.js` | As cinco pistas, painel, dedução e cena do encontro. |
 | `pistas-da-prisao.js` | As atividades: conversa com o Ivo, mesa, bilhete e fichas. |
