@@ -1,60 +1,121 @@
 const DIALOGUE_STEPS = [
   {
-    id: 0,
-    fala17: 'Você está disposto a cooperar comigo?',
-    opcoes: [
-      { texto: 'Sim, confio em você.', pts: 1 },
-      { texto: 'Não confio em você.', pts: 0 },
-      { texto: 'Depende do que querem.', pts: 0 },
-    ],
+    "id": 0,
+    "fala17": "O que perguntar?",
+    "decisiva": false,
+    "opcoes": [
+      {
+        "texto": "Por que a equipe 7 era diferente?",
+        "resposta": "Vocês desenvolveram algo que a CCA não esperava: personalidade e vontade própria.",
+        "pts": 0
+      },
+      {
+        "texto": "O que vocês esperavam de nós?",
+        "resposta": "Obediência absoluta. Mas a equipe 7 contrariou nossas expectativas.",
+        "pts": 0
+      }
+    ]
   },
   {
-    id: 1,
-    fala17: 'O que aconteceu com a Equipe 7?',
-    opcoes: [
-      { texto: 'Foram treinados demais.', pts: 1 },
-      { texto: 'Foram deserdados.', pts: 0 },
-      { texto: 'Foram mortos.', pts: 0 },
-    ],
-    decisiva: true,
+    "id": 1,
+    "fala17": "O que perguntar?",
+    "decisiva": true,
+    "opcoes": [
+      {
+        "texto": "Por que eliminaram meus companheiros?",
+        "resposta": "A CCA temia que vocês se voltassem contra a própria organização.",
+        "pts": 1
+      },
+      {
+        "texto": "Não me interessa o destino dos outros.",
+        "resposta": "Então talvez você ainda pense como eles ensinaram.",
+        "pts": 0
+      },
+      {
+        "texto": "Quem autorizou as eliminações?",
+        "resposta": "Não posso confirmar quem tomou essa decisão.",
+        "pts": 0
+      }
+    ]
   },
   {
-    id: 2,
-    fala17: 'Onde está Michael Aurora?',
-    opcoes: [
-      { texto: 'Não sei.', pts: 0 },
-      { texto: 'Pode estar em Nova York.', pts: 1 },
-      { texto: 'Estava lá.', pts: 1 },
-    ],
-    decisiva: true,
+    "id": 2,
+    "fala17": "O que perguntar?",
+    "decisiva": false,
+    "opcoes": [
+      {
+        "texto": "Por que eu e o 02 éramos diferentes?",
+        "resposta": "Vocês dois demonstravam a obediência que a organização desejava.",
+        "pts": 0
+      },
+      {
+        "texto": "Todos estavam na lista de eliminação?",
+        "resposta": "Até mesmo aqueles considerados obedientes.",
+        "pts": 0
+      }
+    ]
   },
   {
-    id: 3,
-    fala17: 'E Brayan?',
-    opcoes: [
-      { texto: 'Não sei.', pts: 0 },
-      { texto: 'Foi o primeiro.', pts: 1 },
-      { texto: 'Foi o último.', pts: 1 },
-    ],
+    "id": 3,
+    "fala17": "O que perguntar?",
+    "decisiva": false,
+    "opcoes": [
+      {
+        "texto": "Brayan estava dizendo a verdade?",
+        "resposta": "Ele descobriu informações que jamais deveria ter visto.",
+        "pts": 0
+      },
+      {
+        "texto": "Por que Brayan abandonou a CCA?",
+        "resposta": "Ele percebeu que a organização havia se voltado contra a própria equipe.",
+        "pts": 0
+      },
+      {
+        "texto": "O que aconteceu com os outros?",
+        "resposta": "Alguns foram eliminados pela CCA. Sobre os demais, não tenho certeza.",
+        "pts": 0
+      }
+    ]
   },
   {
-    id: 4,
-    fala17: 'Você sabe onde é a sede da CCA?',
-    opcoes: [
-      { texto: 'Não.', pts: 0 },
-      { texto: 'Em algum lugar.', pts: 1 },
-      { texto: 'Está perto de Nova York.', pts: 1 },
-    ],
+    "id": 4,
+    "fala17": "O que perguntar?",
+    "decisiva": true,
+    "opcoes": [
+      {
+        "texto": "Quero impedir que outras crianças passem pelo mesmo.",
+        "resposta": "Talvez você realmente tenha mudado desde aquela época.",
+        "pts": 1
+      },
+      {
+        "texto": "Só quero encontrar a CCA.",
+        "resposta": "Entendo. Mas não conheço suas verdadeiras intenções.",
+        "pts": 0
+      },
+      {
+        "texto": "Não preciso que confie em mim.",
+        "resposta": "Nesse caso, também não espere que eu conte tudo.",
+        "pts": 0
+      }
+    ]
   },
   {
-    id: 5,
-    fala17: 'Qual é o seu plano agora?',
-    opcoes: [
-      { texto: 'Ajudar 17.', pts: 1 },
-      { texto: 'Manter distância.', pts: 0 },
-      { texto: 'Não sei ainda.', pts: 0 },
-    ],
-  },
+    "id": 5,
+    "fala17": "O que perguntar?",
+    "decisiva": false,
+    "opcoes": [
+      {
+        "texto": "Você conhece alguém que possa me ajudar?",
+        "resposta": "Existe alguém que talvez tenha as respostas que procura.",
+        "pts": 0
+      },
+      {
+        "texto": "Onde posso continuar minha investigação?",
+        "resposta": "Há uma pessoa que você precisa encontrar.",
+        "pts": 0
+      }
+    ]
+  }
 ];
 
 function* entrevista17() {
@@ -64,6 +125,8 @@ function* entrevista17() {
   for (const [i, etapa] of DIALOGUE_STEPS.entries()) {
     const escolha = yield falaInterior16(amb, eu, etapa.fala17, etapa.opcoes.map(o => o.texto));
     escolhas.push(escolha);
+    yield falaInterior16(amb, eu, etapa.opcoes[escolha].texto);
+    yield falaInterior16(amb, edgar, etapa.opcoes[escolha].resposta);
     if (i === 1 || i === 4) pontos += etapa.opcoes[escolha].pts;
   }
   const final = ['desconfianca','negocios','confianca'][pontos];
@@ -81,7 +144,7 @@ function* entrevista17() {
   yield falaInterior16(amb, edgar, f[1]);
 
   // Última pergunta obrigatória
-  yield falaInterior16(amb, null, 'Só mais uma pergunta... Por que a equipe 7 era chamada de Equipe Perfeita?');
+  yield falaInterior16(amb, eu, 'Só mais uma pergunta... Por que a equipe 7 era chamada de Equipe Perfeita?');
 
   // Resposta de Edgar depende do final
   const respostas = {
