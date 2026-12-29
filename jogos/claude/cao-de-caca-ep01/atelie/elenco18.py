@@ -8,6 +8,7 @@ from ep16 import BASE, FANTASMA, passos
 from pessoas_interno16 import SENTADO
 
 CAB_OFICIAL = rig6.cabeca
+rig6.VIS['e'] = 180   # lado esquerdo desenhado de verdade, sem espelhar a luz
 
 
 def solto(a, b, k):
@@ -40,12 +41,14 @@ def mira(sp, p, **alvos):
 def rosto18(s, x, y, sp, vis, ro, ex):
     """rosto do Edgar jovem: o mesmo do Dr. Edgar do EP. 03 (armação e lentes), sem as marcas da idade. Os demais usam o rosto oficial."""
     if not sp.get('jovem'):
-        CAB_OFICIAL(s, x, y, sp, vis, ro, 'n' if ex in 'afwb' else ex)
-        if vis == 'c' or ex not in 'afwb': return
+        CAB_OFICIAL(s, x, y, sp, vis, ro, 'n' if ex in 'afwbq' or ex[0] == 'o' else ex)
+        if vis == 'c' or not (ex in 'afwbq' or ex[0] == 'o'): return
         m = -1 if vis == 'e' else 1; c, n = math.cos(math.radians(ro)), math.sin(math.radians(ro)); px = lambda a, b, cor: s.px(x + m * a * c - b * n, y + m * a * n + b * c, cor); lado = vis in 'le'; b0 = 5 if lado else 0; pl = sp['pele']; es = (3.6,) if lado else (-2.7, 2.7)
         if ex == 'a': [(px(e, -1, '#f4f0ec'), px(e, 0, '#1c1620'), px(e, 1, '#1c1620'), px(e + 1, 0, '#f4f0ec')) for e in es]; [px(b0 + i, 3.6 + j, '#5c1c28') for i in ((0, 1) if not lado else (0,)) for j in (0, 1)]
         elif ex == 'f': [px(b0 + i, 3.6, '#5c1c28') for i in ((-1, 0, 1) if not lado else (-1, 0))]; px(b0, 4.4, '#a4505a')
         elif ex == 'w': [px(e + i, -2.4 - (.9 if i * (1 if e > 0 else -1) < 0 else 0), sp.get('sob', '#241f28')) for e in es for i in (-1, 0, 1)]; [px(b0 + i, 3.6 + (.9 if i else 0), esc(pl, .5)) for i in ((-1, 0, 1) if not lado else (-1, 0))]
+        elif ex == 'q': [px(e + i, j, pl) for e in es for i in (-1, 0, 1) for j in (-1, 0, 1)]; [px(e + i, .4, '#1c1620') for e in es for i in (-1, 0, 1)]; [px(e + i, -1.4, esc(pl, .3)) for e in es for i in (-1, 0, 1)]
+        elif ex[0] == 'o': gx, gy = map(float, ex[1:].split(',')); [px(e + i, j, '#f1ece6') for e in es for i in (-1, 0, 1) for j in (-1, 0, 1)]; [px(e + gx, j, sp.get('olho', '#1c1620')) for e in es for j in ((-1, 0) if gy < 0 else (0, 1) if gy > 0 else (0, -1))]; [px(e + gx, gy or 0, '#17121c') for e in es]; [px(e + i, -2, '#2a2028') for e in es for i in (-1, 0, 1)]
         elif ex == 'b': [(px(e, 0, pl), px(e + 1, 0, pl), px(e, 1, '#1c1620'), px(e + 1, 1, '#1c1620')) for e in es]
         return
     CAB_OFICIAL(s, x, y, {**sp, 'h': None, 'oculos': None, 'olho': sp['pele'], 'sob': sp['pele']}, vis, ro, 'z')
@@ -135,5 +138,5 @@ def q(sp, lado, p, pes=False):
     PELE[0] = sp['pele']
     if sp.get('jovem'): p = {**p, '_vis': rig6.VIS[lado]}; p['obj'] = varios(jaleco(sp, p), p['obj']) if p.get('obj') else jaleco(sp, p)
     cx = CX
-    if pes: J = pontos(p, sp.get('z', 1), sp.get('alt', 0)); cx = CX + (PES * sp.get('z', 1) - (J['fd'][0] + J['fe'][0]) / 2)
+    if pes: J = pontos(p, sp.get('z', 1), sp.get('alt', 0)); cx = CX + (-1 if lado == 'e' else 1) * (PES * sp.get('z', 1) - (J['fd'][0] + J['fe'][0]) / 2)
     return Image.fromarray(figura(sp, lado, p, cx=cx))
