@@ -1,8 +1,15 @@
 # Cão de Caça · Notas de atualização
 
-[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. As prévias do EP. 03 usam um APK de teste separado.
+[Baixar o APK oficial do repositório](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk). Instala por cima da antiga. A versão aparece dentro do jogo. As prévias dos EPs 03 e 04 usam APKs de teste separados.
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
+
+## v3.5.4 · A Fuga
+
+- Prévia jogável do EP. 04 com dez capítulos, três desfechos na entrevista e captura quando o prazo de cinco minutos se esgota.
+- Quatro cenários e nove folhas de sprites da prévia. O pacote de 11 personagens enviado depois pelo autor está inventariado e aguarda integração.
+- Testes de ponta a ponta em navegador, com arquivos extraídos do APK na rodada final. A conferência em Android físico segue pendente.
+- [Guia do EP. 04](temporada-2/ep-04-a-fuga/GUIA.md) · [APK de teste](Cao-de-Caca-T2-v3.5.4-EP04-A-Fuga.apk)
 
 ## v3.5.3 · Unidade 7 lotada
 

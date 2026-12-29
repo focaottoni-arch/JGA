@@ -23,3 +23,11 @@ Prévia jogável sobre a v3.5.3, commit `a350ecd`. Roteiro adaptado de `CAO_DE_C
 - Instalação no Android e controles físicos ainda precisam de conferência em aparelho.
 - Os três resultados da entrevista foram exercitados. A última rodada de ponta a ponta usou os arquivos extraídos do APK a 769 × 360 e voltou ao menu sem erro de JavaScript. A assinatura foi comparada à prévia Android anterior.
 - APK desta entrega na pasta do jogo, `Cao-de-Caca-T2-v3.5.4-EP04-A-Fuga.apk`. Para abrir o capítulo em uma instalação de teste, escolha Temporada 2 e EP. 04 após encontrar Edgar no EP. 03, ou use Ajustes → Liberar capítulos.
+
+## Sprites enviados pelo autor após a prévia
+
+O pacote recebido é `sprites-ep18.tar.gz`. Em `ep18-export/` há 11 folhas PNG de 672 × 960, o índice `dados.json` e 924 PNGs individuais em `quadros/<personagem>/<ação>/`. Cada personagem tem quatro direções, com seis quadros de parado, oito de andando e sete de conversando por direção.
+
+Identificadores do pacote: `c1-01-7`, `brayan-12-7`, `17-jovem`, `p17`, `t17`, `v17`, `instrutor`, `guarda`, `presidiario`, `c1-exame` e `edgar-jovem`.
+
+Estado da entrega: pacote inventariado e integração pendente. O APK v3.5.4 usa as nove folhas anteriores da prévia. Para ligar o novo pacote, use os quadros individuais ou confira as linhas e sobreposições da folha contra `dados.json`, alinhe os pés ao motor e teste cada direção em cena. O pacote traz três ações por personagem. As animações de natação e luta continuam com os recursos da prévia até existir uma substituição específica.
