@@ -116,10 +116,12 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             if g('cargo') and (abs(st) > .55 or (Q[q][2] > Q['q'][2])):
                 s.lin([md(q, j, .36), md(q, j, .69)], [4.9 * z, 4.5 * z], g('cargo'), linha=0)
                 faixa_(s, md(q, j, .39), md(q, j, .47), 2.5 * z, cla(g('cargo'), .14))
-        add(prof(q, j, f) - .3, perna)
+        # EP. 04 (roupa_cobre): com a coxa para baixo, a roupa passa por cima da perna. As folhas antigas não usam esta opção.
+        cobre = g('roupa_cobre') and J[q][2] - J[j][2] > 3.6; fundo = min(prof('t', 'q'), prof('q')) - 2.2 + .05 * prof(q, j, f)
+        add(fundo if cobre else prof(q, j, f) - .3, perna)
         def pe_(f=f, n=n):
             v = J['v' + n] / np.linalg.norm(J['v' + n]); d = V_(-v[2], 0, v[0]); d = d if d[0] > -.2 or v[2] > -.2 else -d; f0 = J[f]; a = pr(f0 + v * 1.2 - d * .8); b = pr(f0 + v * 1.4 + d * 3.); s.lin([a[:2], b[:2]], [3.8 * z, 3.2 * z], g('sap', pl)); (s.lin([xy(f), md(f, 'j' + n, .4)], 4.5 * z, g('sap')) if g('bota') else None)
-        add(prof(f) - .2, pe_); o, m, h_ = 'o' + n, 'c' + n, 'm' + n; mg = g('manga', c)
+        add(fundo + .02 if cobre else prof(f) - .2, pe_); o, m, h_ = 'o' + n, 'c' + n, 'm' + n; mg = g('manga', c)
         def braco(o=o, m=m, h_=h_, n=n):
             s.lin([xy(o), xy(m)], [4.8 * z * g('zb', 1), 4.2 * z * g('zb', 1)], mg); s.lin([xy(m), md(m, h_, .9)], [4.2 * z * g('zb', 1), g('mboca', 3.2) * z * g('zb', 1)], g('ante', mg), linha=0)
             if g('braca'): s.lin([md(o, m, .45), md(o, m, .7)], 4.6 * z, g('braca'), linha=0)
@@ -161,7 +163,7 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             else: s.pol([u(-3 * z, 0, .98), u(1, 0, 1.0), u(3.4 * z, 0, .86), u(3.6 * z, 0, .1), u(-3.2 * z, 0, .1)], k, linha=0); s.pol([u(.6, 0, .42), u(3.4, 0, .42), u(3.4, 0, .12), u(.6, 0, .12)], k2, linha=0); s.px(*u(2, 0, .74), '#b8bcc8'); s.px(*u(3, 0, .74), '#b8bcc8')
         if g('capa'): pass
         s.pol(casco([X('qd', 2.7 * z), X('qe', 2.7 * z)]), pn if not g('aba') else c, linha=0)
-        if g('aba'): s.pol(casco([X('qd', 2.9 * z), X('qe', 2.9 * z), (*md('qd', 'jd', .34), 2.7 * z), (*md('qe', 'je', .34), 2.7 * z)]), c, linha=0)
+        if g('aba'): s.pol(casco([X('qd', 2.9 * z), X('qe', 2.9 * z), (*md('qd', 'jd', g('barra_aba', .34)), 2.7 * z), (*md('qe', 'je', g('barra_aba', .34)), 2.7 * z)]), c, linha=0)
         if g('cinto'):
             y = [u(0, -3.6 * z, .06), u(0, 3.6 * z, .06)] if abs(st) > .7 else [u(-3.2 * z, 0, .06), u(3.2 * z, 0, .06)]; s.lin(y, g('ecinto', 2.2), g('cinto'), linha=0)
             if not de: q = u(3, .6, .02); s.lin([q, (q[0] - 1.6, q[1] + 5)], 1.6, g('cinto'), linha=0); s.lin([q, (q[0] + 1.8, q[1] + 4.4)], 1.6, esc(g('cinto'), .16), linha=0)
@@ -196,6 +198,7 @@ def figura(sp, L, p, w=W, h=H, cx=CX, pe=PE):
             a_, b_ = p['lam']; v = r_(V_(sn(a_) * cs(b_), sn(b_), -cs(a_) * cs(b_))); m_ = J['md']; ponta = m_ + v * 21
             def lamina(): L2(m_ - v * 4, m_ + v * 1.6, 2, '#e4dcc8'); L2(m_ + v * 2.6, ponta, 1.5, '#e8eef4'); L2(m_ + v * 1.8, m_ + v * 2.6, 3.8, '#c49a48', linha=0); s.px(*pr(ponta)[:2], '#ffffff')
             add(pr(m_ + v * 6)[2] + (1.4 if pr(m_)[2] > prof('t') else -.8), lamina)
+    if p.get('obj'): p['obj'](s, J, pr, add, prof)   # objeto preso à mão, desenhado junto com o corpo (EP. 04)
     # cabeça: inclinação na tela e lado que ela mostra
     a, b = xy('t'), xy('k'); ro = math.degrees(math.atan2(b[0] - a[0], a[1] - b[1])) if abs(b[0] - a[0]) + abs(b[1] - a[1]) > 3 else 0; ro *= 1 if p.get('inv') or p.get('pi') or abs(ro) > 40 else .45; t2 = (th + p.get('tw', 0) * .3 + p.get('hy', 0)) % 360; vis = 'l' if t2 < 45 or t2 > 315 else 'b' if t2 < 135 else 'e' if t2 < 225 else 'c'
     add(prof('k') + (.9 if st > -.3 else .3), lambda: (s.lin([xy('t'), md('t', 'k', .5)], 4 * z, esc(pl, .12), linha=0), cabeca(s, *xy('k'), sp, vis, ro, p.get('exp', 'n')))); [f() for _, _, f in sorted(F, key=lambda q: q[:2])]; return s.fim(cor='#120c18')
