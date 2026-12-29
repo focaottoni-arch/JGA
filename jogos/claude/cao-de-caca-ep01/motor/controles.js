@@ -183,7 +183,7 @@ const Entrada = (() => {
     if (PAUSA || MODO === 'menu' || REVER) return 'menu';
     if (VOZ.atual) return VOZ.atual.op ? 'menu' : 'fala';
     if (MODO === 'basquete16') return 'basquete';
-    if (MODO === 'escalada16') return 'escalada';
+    if (MODO === 'escalada16' || MODO === 'ritmo17') return 'escalada';
     if (MODO === 'direcao14' && usaDir > 0) return 'direcao';
     if (usaDir > 0) return { luta: 'luta', caca: 'caca', ilha: 'ilha', anda: 'anda' }[MODO] || 'anda';
     return 'menu';

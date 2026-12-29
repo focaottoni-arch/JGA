@@ -117,7 +117,7 @@ function painel(dt) {
 const CAPS = () => EP().caps; let ABA = 0;
 function pintaMenu(dt) {
   if (!cena.menu) { limpa(); cena.menu = 1; cena.bg = 'cidade'; cena.w = 1e6; cena.cam.x = cena.cam.ax = 4000; Som.musica('tensao'); } cena.cam.ax += dt * 14; cena.cam.x = cena.cam.ax; pintaMundo(dt); copia(); const e = 1.9; if (EP().temporada) fundoT2(dt); else { chove(cx, VW, VH, dt * .7, 1.5, 70); mostraGrande(VW - 150, VH + 26, e); } const g = cx.createLinearGradient(0, 0, VW * .7, 0); g.addColorStop(0, 'rgba(8,6,12,.82)'); g.addColorStop(1, 'rgba(8,6,12,0)'); cx.fillStyle = g; cx.fillRect(0, 0, VW, VH); const x = Math.max(24, VW * .06); cx.fillStyle = '#c02c44'; cx.fillRect(x, 34, 6, 70); txt('CÃO DE CAÇA', x + 18, 60, { t: 60 }); txt((EP().temporada ? 'TEMPORADA ' + EP().temporada + '  ·  EP ' + doisN(EP().episodio) : 'EP ' + doisN(EP().n)) + '  ·  ' + EP().titulo + (epFeito(EP().n) ? '  ·  CONCLUÍDO' : EP().dev && S.pos >= CAPS().length ? '  ·  EM DESENVOLVIMENTO' : ''), x + 20, 96, { t: 22, c: '#f05068' });
-  if (PAUSA) return; const novo = () => { if ((S.max > 0 || S.ep) && !cena.certeza) { cena.certeza = 1; return; } if (S.ep) trocaEp(0); S.pos = 0; for (const k in S.eps) S.eps[k].pos = 0; S.est = { quedas: 0, golpes: 0, perf: 0, t: 0 }; salva(); comeca(0); }; txt('v3.5.3' + (MEM.refeitas ? ' · imagens refeitas: ' + MEM.refeitas : '') + (DIARIO.antes ? ' · fechou em: ' + DIARIO.antes : ''), VW - 12, VH - 12, { t: 15, w: VW - 24, a: 'right', c: '#8c8498' }); let y = 124;
+  if (PAUSA) return; const novo = () => { if ((S.max > 0 || S.ep) && !cena.certeza) { cena.certeza = 1; return; } if (S.ep) trocaEp(0); S.pos = 0; for (const k in S.eps) S.eps[k].pos = 0; S.est = { quedas: 0, golpes: 0, perf: 0, t: 0 }; salva(); comeca(0); }; txt('v3.5.4' + (MEM.refeitas ? ' · imagens refeitas: ' + MEM.refeitas : '') + (DIARIO.antes ? ' · fechou em: ' + DIARIO.antes : ''), VW - 12, VH - 12, { t: 15, w: VW - 24, a: 'right', c: '#8c8498' }); let y = 124;
   const t2 = EPISODIOS.findIndex(ep => ep.temporada === 2);
   const novoEp = epNovo();
   const chamada = novoEp && novoEp !== t2 && !(S.pos >= CAPS().length && novoEp === S.ep + 1);
@@ -175,6 +175,7 @@ function quadro0(t) {
   const dt0 = dt;
   antes = t;
   passoRelogio16(dtReal);
+  passoRelogio17(dtReal);
   if (pronto && !EMPE) Entrada.passo(dt0);
   HIT = []; cx.setTransform(ESC, 0, 0, ESC, 0, 0); cx.globalAlpha = 1;
   if (EMPE) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#0c0a12'; cx.fillRect(0, 0, cv.width, cv.height); const k = cv.width / 360; cx.setTransform(k, 0, 0, k, 0, 0); txt0('Vire o celular de lado', 180, 300, { t: 34, a: 'center' }); return; }
@@ -188,10 +189,10 @@ function quadro0(t) {
       caixa(VW - 44, 8, 34, 32, '#3c3848', { press: p ? 2 : 0 });
       cx.fillStyle = '#fff'; cx.fillRect(VW - 33, 16, 4, 14); cx.fillRect(VW - 25, 16, 4, 14);
     }
-    painel(dt); hudRelogio16(); pintaVoz(dt); if (REVER) pintaFita(dt, dt0); else if (MODO === 'cut' && ROT && !missao16EmCurso() && !ROT.semPular && !ROT.novo) bot(VW - 92, 6, 84, 32, 'PULAR', () => { ROT.pula = 1; }, { t: 19, c: '#2c2834' });
+    painel(dt); hudRelogio16(); hudFuga17(); pintaVoz(dt); if (REVER) pintaFita(dt, dt0); else if (MODO === 'cut' && ROT && !missao16EmCurso() && !ROT.semPular && !ROT.novo) bot(VW - 92, 6, 84, 32, 'PULAR', () => { ROT.pula = 1; }, { t: 19, c: '#2c2834' });
   } if (brilho > 0) { cx.globalAlpha = Math.min(1, brilho); cx.fillStyle = '#fff'; cx.fillRect(0, 0, VW, VH); cx.globalAlpha = 1; brilho -= dt * 2.6; }
   Entrada.pinta(dt0);
 }
-function pausaAuto() { salva(); DIARIO.t = 0; anotaDiario(''); soltaImg(1); PUB6 = null; if (REVER) REVER.para = 1; if ((missao16EmCurso() || ['luta', 'anda', 'caca', 'ilha', 'direcao14', 'escalada16', 'basquete16', 'pista16'].includes(MODO)) && !PAUSA) PAUSA = 'pausa'; DEDOS.clear(); STK = null; C.dx = C.dy = 0; Voz.cala(); Som.volumes(); return true; }
+function pausaAuto() { salva(); DIARIO.t = 0; anotaDiario(''); soltaImg(1); PUB6 = null; if (REVER) REVER.para = 1; if ((naFuga17() || missao16EmCurso() || ['luta', 'anda', 'caca', 'ilha', 'direcao14', 'escalada16', 'basquete16', 'pista16', 'ritmo17'].includes(MODO)) && !PAUSA) PAUSA = 'pausa'; DEDOS.clear(); STK = null; C.dx = C.dy = 0; Voz.cala(); Som.volumes(); return true; }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausaAuto(); });
 function voltarAndroid() { if (REVER) { fimFita(); return true; } if (PAUSA) { PAUSA = PAUSA === 'pausa' || MODO === 'menu' ? null : 'pausa'; return true; } if (MODO === 'menu') return false; PAUSA = 'pausa'; if (missao16EmCurso()) salva(); return true; }

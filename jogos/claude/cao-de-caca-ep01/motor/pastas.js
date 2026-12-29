@@ -1,5 +1,6 @@
 // Gerado por ferramentas/pastas.py: em que pasta está cada imagem.
 const PASTAS = {
+  'temporada-2/ep-04-a-fuga/img/': 'cais-fuga elenco-fuga-0 elenco-fuga-1 elenco-fuga-2 elenco-fuga-3 elenco-fuga-4 elenco-fuga-5 elenco-fuga-6 elenco-fuga-7 elenco-fuga-8 enfermaria-fuga galeria-fuga patio-cca-fuga',
   'motor/img/': 'ala arena arena6 armaz12 atores atores2 balcao6 bar6 barco14 beco8 bonecos bonecos2 bonecos3 bonecos4 bonecos5 bunker bustos11 bustos11r bustos14 bustos14r bustos6 bustos6r bustos7 bustos7r bustos8 bustos8r bustos9 bustos9r camera carros14 cartucho ceu ceu14 corte6 costas escadaria escola estudio fabrica fone7 fundoarena fundoarm12 fundobar fundobeco fundomar14 gaivota14 galpao gente14m gente6 gente7 grade60 grade61 homens8 jornal jornal2 lut_b12 lut_bcc lut_bra lut_imp lut_impr lut_l12 lut_l17 lut_l8 lut_sam lut_tit mao6 mesa objetos objetos10 objetos12 objetos2 objetos3 objetos4 objetos5 objetos6 objetos7 objetos9 oculos6 patio12 pistola policia policia2 popa14 praca9 predios0 predios1 quarto roda14 rua rua7 rua8 ruafab sala torcida viatura',
   'temporada-1/ep-01-o-piloto/img/': 'cozinha restaurante servico',
   'temporada-1/ep-03-primeiro-o-trafico/img/': 'atores3 cabeca17 entrada frente17 frentefab sentado',

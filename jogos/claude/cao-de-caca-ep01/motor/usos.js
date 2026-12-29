@@ -120,3 +120,13 @@ const USOS = {
   '16.4': 'predio16 moveis16 pessoa-17-uniformizado16 presidiario16 relogio16'
 };
 for (const k in USOS) USOS[k] = USOS[k].split(' ');
+
+USOS['17.0'] = USOS['17.2'] = USOS['16.4'];
+USOS['17.1'] = 'enfermaria-fuga elenco-fuga-0 elenco-fuga-4 elenco-fuga-5 elenco-fuga-6';
+USOS['17.3'] = 'galeria-fuga pessoa-17-uniformizado16';
+USOS['17.4'] = 'galeria-fuga elenco-fuga-7 elenco-fuga-3 elenco-fuga-5 17-andando16 17-parado16';
+USOS['17.5'] = 'patio-cca-fuga elenco-fuga-0 elenco-fuga-1 elenco-fuga-2 elenco-fuga-3';
+USOS['17.6'] = 'cais-fuga barco16 elenco-fuga-8';
+USOS['17.7'] = 'cais-fuga';
+USOS['17.8'] = 'galeria-fuga elenco-fuga-7';
+USOS['17.9'] = 'barco16 17-no_barco16 espuma-016 espuma-116 espuma-216 espuma-316';
