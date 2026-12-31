@@ -5,13 +5,13 @@ O jogo está separado por temporada, episódio e capítulo. Cada pasta de episó
 | Pasta ou arquivo | O que tem |
 |---|---|
 | [temporada-1/](temporada-1/GUIA.md) | EP 01 ao EP 13 |
-| [temporada-2/](temporada-2/GUIA.md) | EP 01 e EP 02 |
+| [temporada-2/](temporada-2/GUIA.md) | EP 01 ao EP 04 |
 | [motor/](motor/GUIA.md) | O que serve para o jogo inteiro: luta, tela, som, menu, galeria e imagens divididas entre episódios |
 | [atelie/](atelie/NOTAS.md) | Os programas em Python que desenham os personagens, mapas e objetos |
 | ferramentas/ | `robo.js` joga um capítulo sozinho para testar, `novo_ep.py` cria a pasta de um episódio novo, `pastas.py` guarda as imagens no lugar, `confere.sh` procura erro de escrita |
 | android/ | O que transforma o jogo em APK |
 | fonte/ | As letras usadas no jogo e as licenças delas |
-| `cao-de-caca.apk` | O jogo pronto para instalar |
+| `Cao-de-Caca-T2-v3.5.4-EP04-A-Fuga.apk` | APK v3.5.4, com a Temporada 2 até o EP 04 |
 | `index.html` | Abre o jogo no navegador e carrega os arquivos na ordem certa |
 | [NOTAS-DE-ATUALIZACAO.md](NOTAS-DE-ATUALIZACAO.md) | O que mudou em cada versão |
 | [NOTA-PARA-O-CODEX.md](NOTA-PARA-O-CODEX.md) | Erros de animação já cometidos e como evitar |
