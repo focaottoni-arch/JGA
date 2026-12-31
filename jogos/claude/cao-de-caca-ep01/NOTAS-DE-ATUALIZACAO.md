@@ -4,6 +4,12 @@
 
 > **Aviso:** as notas contam partes da história, principalmente dos EPs 12 e 13.
 
+## v3.5.4 — Temporada 2 · EP 04: A Fuga
+
+- O jogo agora inclui o EP 03, **A Chegada à Prisão** (ainda em desenvolvimento), e o EP 04, **A Fuga**.
+- O EP 04 tem dez capítulos, de "O cientista" a "Conclusão".
+- APK desta versão: [Cao-de-Caca-T2-v3.5.4-EP04-A-Fuga.apk](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/Cao-de-Caca-T2-v3.5.4-EP04-A-Fuga.apk).
+
 ## v3.4.5
 
 Revisão da temporada 2:

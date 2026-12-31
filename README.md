@@ -17,6 +17,6 @@
 | [Jogo Surpresa 8](jogos/claude/jogo-surpresa-8/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/jogo-surpresa-8/jogo-surpresa-8.apk) |
 | [Invoca TD](jogos/claude/invoca-td/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/invoca-td/invoca-td.apk) |
 | [Cristal Sem Fim](jogos/claude/cristal-sem-fim/) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cristal-sem-fim/cristal-sem-fim.apk) |
-| [Cão de Caça — Temporada 1 e introdução da Temporada 2](jogos/claude/cao-de-caca-ep01/) · [guia das pastas](jogos/claude/cao-de-caca-ep01/GUIA.md) · [notas de atualização](jogos/claude/cao-de-caca-ep01/NOTAS-DE-ATUALIZACAO.md) | [APK](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/cao-de-caca.apk) |
+| [Cão de Caça — Temporadas 1 e 2, até o EP 04](jogos/claude/cao-de-caca-ep01/) · [guia das pastas](jogos/claude/cao-de-caca-ep01/GUIA.md) · [notas de atualização](jogos/claude/cao-de-caca-ep01/NOTAS-DE-ATUALIZACAO.md) | [APK v3.5.4 · EP 04](https://github.com/focaottoni-arch/JGA/raw/refs/heads/main/jogos/claude/cao-de-caca-ep01/Cao-de-Caca-T2-v3.5.4-EP04-A-Fuga.apk) |
 
 [Anotações](ANOTACOES.md) · [Academia de jogos](ACADEMIA.md) · [Como criar jogos](COMO-CRIAR-JOGOS.md) · [A protagonista](personagens/PROTAGONISTA.md)

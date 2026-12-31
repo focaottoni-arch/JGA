@@ -24,9 +24,10 @@ function fere(L, e, d, emp, cai, ux, uy, foco) {  // 17 acerta um inimigo
   if (e.T.f7 && !foco && defende7(L, e, d, cai, ux, uy)) return 1;
   if (e.T.esc && !foco && !e.semEsc && deFrente && ['anda', 'prepara'].includes(e.st)) { e.seg = (e.seg || 0) + (cai ? 3 : 1); aviso(L, 'bloqueou', { x: e.x - ux * 12, y: e.y - uy * 8, e }); L.para = .05; e.piscar = .05; if (e.seg >= 3) { e.seg = 0; e.semEsc = 2.4; muda(e, 'tonto'); e.dur = 1.6; aviso(L, 'abriu', { x: e.x, y: e.y }); } return 1; }
   if (e.T.lutador && !foco && reageCareca(L, e, d, cai, ux, uy)) return 1; if (L.mult) d *= L.mult; if (L.ch.forca) d *= 5; if (e.st === 'tonto') d *= 1.5; d = Math.round(d * rnd(.92, 1.08)); e.hp -= d; L.est.golpes++; if (!foco) L.j.foco = Math.min(100, L.j.foco + 3.4); e.piscar = .07; const ult = e.hp <= 0; aviso(L, 'acerta', { x: e.x - ux * 5, y: e.y - uy * 3, z: e.z + 26, d, forte: cai || ult, ux, uy }); L.para = Math.max(L.para, ult ? .1 : cai ? .075 : .04);
+  if (e.T.naoLetal && ult) { e.hp = 0; e.vx = e.vy = e.z = e.vz = 0; muda(e, 'nocaute'); return 1; }
   if (e.T.lutador) { const lim = e.piso ?? 0; if (e.hp <= lim) { e.hp = lim; e.inv = 9; muda(e, 'fim'); L.proj = []; aviso(L, 'vence', { e }); } else if (e.fase === 1 && e.hp < e.max * .35) { e.fase = 2; e.inv = 1.2; muda(e, 'furia'); aviso(L, 'panico', { e }); } else if (!['agarra', 'rodada', 'investe'].includes(e.st) && (cai || (e.quebra += d) > 120)) { e.quebra = 0; muda(e, 'dor'); e.vx = ux * 130; e.vy = uy * 130; } return 1; }
   if (e.T.chefe) { if (ult) { e.hp = 0; muda(e, 'fim'); L.proj = []; L.zona = []; aviso(L, 'vence', { e }); return 1; } e.quebra += d; const f = e.hp < e.max * .33 ? 2 : e.hp < e.max * .66 ? 1 : 0; if (f > e.fase) { e.fase = f; e.quebra = 0; e.inv = 1.4; muda(e, 'furia'); L.proj = []; aviso(L, 'furia', { e }); } else if (e.quebra > 190 && e.st !== 'investe') { e.quebra = 0; muda(e, 'tonto'); e.dur = 1.3; aviso(L, 'quebra', { e }); } return 1; }
-  e.solto = 0; if (bate(L, e.x, e.y)) e.solto = 1; const p = e.T.peso || 1; if (ult || cai) { muda(e, 'voa'); e.vz = 110; e.z = Math.max(1, e.z); e.vx = ux * Math.max(130, emp); e.vy = uy * Math.max(130, emp); } else if (e.st !== 'prepara' || e.t < e.T.pre * (e.T.soco ? .15 : .55)) { muda(e, 'dor'); e.vx = ux * emp * p; e.vy = uy * emp * p; } olha(e, -ux, -uy); if (ult) aviso(L, 'cai', { e }); return 1;
+  e.solto = 0; if (bate(L, e.x, e.y)) e.solto = 1; const p = e.T.peso || 1; if ((ult || cai) && !e.T.naoLetal) { muda(e, 'voa'); e.vz = 110; e.z = Math.max(1, e.z); e.vx = ux * Math.max(130, emp); e.vy = uy * Math.max(130, emp); } else if (e.st !== 'prepara' || e.t < e.T.pre * (e.T.soco ? .15 : .55)) { muda(e, 'dor'); e.vx = ux * emp * p; e.vy = uy * emp * p; } olha(e, -ux, -uy); if (ult) aviso(L, 'cai', { e }); return 1;
 }
 function apanha(L, d, x, y, forte, e) {  // 17 leva um golpe vindo de x,y; devolve 1 se acertou
   const j = L.j; if (j.hp <= 0 || j.st === 'foco') return 0; let ux = j.x - x, uy = j.y - y; const n = hyp(ux, uy) || 1; ux /= n; uy /= n;
@@ -45,7 +46,7 @@ function guarda(L, c, dt) { const j = L.j; for (const k of ['soco', 'chute', 'es
 function jogador(L, c, dt) {
   const j = L.j; j.t += dt; j.inv -= dt; j.seqT -= dt; j.esqCd -= dt; j.piscar = Math.max(0, (j.piscar || 0) - dt); if (L.ch.foco) j.foco = 100; if (j.st === 'preso') { preso6(L, c, dt); return; } const usa = k => j.buf === k && (j.buf = null, 1); let mx = 0, my = 0; const n = hyp(c.dx, c.dy);
   if (['livre', 'defesa'].includes(j.st) || (j.st === 'golpe' && j.t > GOLPES[j.g].h[0])) {
-    if (j.foco >= 100 && perto(L, 260) && usa('foco')) { muda(j, 'foco'); j.foco = 0; j.fi = -1; aviso(L, 'foco'); return; }
+    if (!L.semFoco && j.foco >= 100 && perto(L, 260) && usa('foco')) { muda(j, 'foco'); j.foco = 0; j.fi = -1; aviso(L, 'foco'); return; }
     if (j.esqCd <= 0 && usa('esq')) { muda(j, 'esquiva'); j.perf = 0; if (n > .3) olha(j, c.dx, c.dy); j.ex = j.ux; j.ey = j.uy; j.esqCd = .55; aviso(L, 'esquiva', { x: j.x, y: j.y }); }
   }
   if (j.st === 'livre' || j.st === 'defesa') {
@@ -72,6 +73,7 @@ function capanga(L, e, dt) {
   } else if (e.st === 'prepara') { if (e.t < T.pre * .6) olha(e, dx, dy); if (e.t > T.pre) { muda(e, 'ataca'); e.vx = e.ux * 110; e.vy = e.uy * 110; aviso(L, 'vento'); } } else if (e.st === 'ataca') { fisica(L, e, dt); if (!e.feito && e.t < .14 && d < T.al && (d < 14 || dx * e.ux + dy * e.uy > d * .5)) { if (apanha(L, T.d, e.x, e.y, T.peso ? 1 : 0, e)) e.feito = 1; else if (j.st === 'defesa' || j.st === 'esquiva') e.feito = 1; } if (e.st === 'ataca' && e.t > .5) { muda(e, 'anda'); e.cd = rnd(.5, 1.3); } }
   else if (e.st === 'dor') { fisica(L, e, dt); if (e.t > .36) { muda(e, 'anda'); e.cd = Math.min(e.cd, rnd(0, .35)); } } else if (e.st === 'tonto') { fisica(L, e, dt); if (e.t > e.dur) { muda(e, 'anda'); e.cd = 1; } }
   else if (e.st === 'voa') { if (fisica(L, e, dt)) { aviso(L, 'baque', { x: e.x, y: e.y }); if (e.hp <= 0) { if (T.f7) { e.sobre = 0; muda(e, 'caido'); } else { muda(e, 'morto'); aviso(L, 'some', { e }); } } else muda(e, 'chao'); } } else if (e.st === 'chao') { fisica(L, e, dt); e.inv = .1; if (e.t > .7) { muda(e, 'anda'); e.inv = .45; e.cd = rnd(0, .5); } } else if (e.st === 'morto' || e.st === 'caido') { fisica(L, e, dt); if (e.st === 'morto' && !L.oct && e.t < .6) for (const q of [-1, 1]) if (bate(L, e.x + q * 24, e.y) && !bate(L, e.x - q * 24, e.y)) { e.x -= q * 70 * dt; break; } }  // quem cai encostado escorrega para não ficar deitado dentro da parede
+  else if (e.st === 'nocaute') { if (e.t >= .62) muda(e, 'caido'); }
   else if (e.st === 'bloq7') { fisica(L, e, dt); if (e.t > .42) { muda(e, 'anda'); e.cd = 0; } }
 }
 const descansa = (e, f) => { muda(e, 'anda'); e.cd = rnd(.35, .85) - f * .12; };

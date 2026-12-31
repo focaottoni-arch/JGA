@@ -197,3 +197,7 @@ Não revelar onde está #12-7, não decidir o destino dele, não mudar a persona
 - **Inventado (o autor pode trocar):** Cícero Vance (3 estrelas) e a cela E5, a van da lavanderia, o Daniel ser "o da A3", o carro azul, o café, o sorvete, as falas, e o 17 pedir um barco.
 - **Não revelar:** o conteúdo da carta, o que o Daniel fazia na prisão, o passado dele, o destino do barco. A cena do alvo termina fora do quadro.
 - Aliado: `ally15`/`passoAlly15` (segue, vai a um ponto combinado em `A15.alvo` ou briga ao lado). O robô (`ferramentas/robo.js`) agora sabe explorar.
+
+## Recuperação do APK v3.5.4
+- Os arquivos executáveis do EP 03, **A Chegada à Prisão**, e do EP 04, **A Fuga**, foram recuperados dos assets do APK v3.5.4 adicionado no commit `70d73ab`.
+- O APK contém o JavaScript e as imagens usados pelo jogo, mas não inclui os scripts originais do `atelie/` nem o projeto Android completo. O arquivo `.7z` de fontes ainda é necessário para reconstruir esses materiais.
